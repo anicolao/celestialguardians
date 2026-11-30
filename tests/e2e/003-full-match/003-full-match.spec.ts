@@ -155,7 +155,24 @@ test('four anonymous humans play all four hands through the table controls', asy
           jobs.push(() => activate(p.getByRole('button', { name: 'Skip exchange', exact: true })));
       }
       if (jobs.length) {
-        for (const job of jobs) await job();
+        for (const job of jobs) {
+          await job();
+          // A gesture returns before its async commit. Wait for all four views to
+          // acknowledge that event before deciding the next legal gesture.
+          await expect
+            .poll(async () => {
+              const views = await Promise.all(
+                pages.map((p) =>
+                  p.evaluate(() => ({
+                    busy: document.querySelector('.game-surface')?.getAttribute('aria-busy'),
+                    revision: document.querySelector('[data-testid="phase"]')?.textContent,
+                  })),
+                ),
+              );
+              return views.every((v) => v.busy === 'false' && v.revision === views[0].revision);
+            })
+            .toBe(true);
+        }
       } else
         await expect
           .poll(async () =>
