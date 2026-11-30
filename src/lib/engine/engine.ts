@@ -71,11 +71,16 @@ export function initialState(owner: string, name: string): State {
     ready: [],
     swift: null,
     drawn: null,
+    winningTiles: [],
     provenance: 'opening',
     results: [],
     log: [],
     hints: true,
   };
+}
+function acquisition(s: State, tiles: Tile[], append = false) {
+  s.winningTiles = append ? [...s.winningTiles, ...tiles] : tiles;
+  s.drawn = s.winningTiles.at(-1) ?? null;
 }
 function notice(s: State, message: string) {
   s.log.push(message);
@@ -123,6 +128,7 @@ function acquire(s: State, p: Player, tail = false): Tile | null {
 function kongReplacement(s: State, p: Player) {
   const flowers = p.flowers.length;
   s.drawn = acquire(s, p, true);
+  acquisition(s, s.drawn === null ? [] : [s.drawn]);
   s.provenance = p.flowers.length > flowers ? 'flower' : 'replacement';
   if (s.drawn === null) finish(s, null);
 }
@@ -150,6 +156,7 @@ function drawNormal(s: State, p: Player) {
   } else {
     const flowers = p.flowers.length;
     s.drawn = acquire(s, p);
+    acquisition(s, s.drawn === null ? [] : [s.drawn]);
     s.provenance = p.flowers.length > flowers ? 'flower' : 'normal';
     if (s.drawn === null) finish(s, null);
     else s.phase = 'discard';
@@ -167,6 +174,7 @@ function deal(s: State) {
   s.ready = [];
   s.swift = null;
   s.drawn = null;
+  s.winningTiles = [];
   s.turn = s.handNumber;
   s.turnNumber = 0;
   s.provenance = 'opening';
@@ -186,7 +194,7 @@ function deal(s: State) {
   }
   for (let n = 0; n < 13; n++)
     for (let offset = 0; offset < 4; offset++) acquire(s, s.players[(s.handNumber + offset) % 4]);
-  acquire(s, s.players[s.turn]);
+  acquisition(s, [acquire(s, s.players[s.turn])!]);
   const offers = shuffle(
     Array.from({ length: 12 }, (_, i) => i),
     random,
@@ -194,7 +202,11 @@ function deal(s: State) {
   s.players.forEach((p, i) => (p.offers = offers.slice(i * 3, i * 3 + 3)));
   if (ruleId(s) === 1) {
     for (let offset = 0; offset < 4; offset++)
-      for (let n = 0; n < 3; n++) acquire(s, s.players[(s.handNumber + offset) % 4]);
+      for (let n = 0; n < 3; n++) {
+        const index = (s.handNumber + offset) % 4,
+          tile = acquire(s, s.players[index]);
+        if (index === s.turn && tile !== null) acquisition(s, [tile], true);
+      }
     s.phase = 'opening';
   } else if (ruleId(s) === 5) s.phase = 'opening';
   else {
@@ -215,9 +227,11 @@ function nextTurn(s: State, index: number) {
   s.turnNumber++;
   s.phase = 'pre-draw';
   s.drawn = null;
+  s.winningTiles = [];
   s.provenance = 'normal';
 }
 function publicDiscard(s: State, tile: Tile, index: number) {
+  acquisition(s, []);
   s.discards.push({ tile, actor: index, sequence: s.discards.length + 1, claimed: false });
 }
 function openClaim(
@@ -263,8 +277,14 @@ function use(s: State, p: Player) {
 function win(s: State, index: number, tile?: Tile, illusion?: { tile: Tile; delta: number }) {
   const p = s.players[index];
   if (illusion) requireRule(p.mystic === 11 && !p.used, 'Illusion is unavailable.');
+  if (illusion)
+    requireRule(
+      p.hand.includes(illusion.tile) || (tile !== undefined && tile === illusion.tile),
+      'Illusion cannot change an exposed meld.',
+    );
   const score = scorePlayer(s, index, tile, illusion);
   requireRule(score.valid, score.reason);
+  if (tile === undefined) s.drawn = score.winningTile ?? s.drawn;
   if (illusion) use(s, p);
   const discarder = tile === undefined ? undefined : s.claim!.actor;
   if (tile !== undefined) {
@@ -327,6 +347,7 @@ function closeClaims(s: State) {
     s.turn = i;
     s.turnNumber++;
     s.drawn = null;
+    s.winningTiles = [];
     s.claim = null;
     s.provenance = 'recovered';
     if (r.kind === 'kong') {
@@ -373,7 +394,7 @@ function activate(s: State, p: Player, c: Extract<Command, { type: 'power' }>) {
       requireRule(discards.length === 1, 'Choose one discard.');
       takeDiscard(s, discards);
       p.hand.push(discards[0]);
-      s.drawn = discards[0];
+      acquisition(s, [discards[0]]);
       s.provenance = 'recovered';
       s.phase = 'discard';
       use(s, p);
@@ -391,6 +412,7 @@ function activate(s: State, p: Player, c: Extract<Command, { type: 'power' }>) {
       requireRule(candidateCount(s) >= 3, 'Not enough wall tiles.');
       const bonus = inspect(s, 3);
       p.hand.push(...bonus);
+      acquisition(s, bonus);
       s.buffer = { kind: 'abundance', tiles: [] };
       s.phase = 'draw-choice';
       s.provenance = 'power';
@@ -401,7 +423,9 @@ function activate(s: State, p: Player, c: Extract<Command, { type: 'power' }>) {
       use(s, p);
       drawNormal(s, p);
       if ((s as State).phase === 'discard') {
-        p.hand.push(...inspect(s, 1));
+        const extra = inspect(s, 1);
+        p.hand.push(...extra);
+        acquisition(s, extra, true);
         s.buffer = { kind: 'reserve', tiles: [] };
         s.phase = 'draw-choice';
       } else if (s.buffer) s.buffer.kind = 'spring';
@@ -480,7 +504,7 @@ function activate(s: State, p: Player, c: Extract<Command, { type: 'power' }>) {
       use(s, p);
       if (found !== null) {
         p.hand.push(found);
-        s.drawn = found;
+        acquisition(s, [found]);
         s.phase = 'discard';
         s.provenance = 'power';
       } else drawNormal(s, p);
@@ -537,9 +561,17 @@ export function applyCommand(state: State, actor: string, command: Command): Sta
     if (s.players.every((p) => s.opening[p.id])) {
       const chosen = s.players.map((p) => s.opening[p.id]);
       for (let i = 0; i < 4; i++) remove(s.players[i].hand, chosen[i]);
-      if (ruleId(s) === 5)
-        for (let i = 0; i < 4; i++) s.players[(i + 1) % 4].hand.push(...chosen[i]);
-      else for (const x of chosen) s.wall.push(...x);
+      if (ruleId(s) === 5) {
+        for (let i = 0; i < 4; i++) {
+          const to = (i + 1) % 4;
+          s.players[to].hand.push(...chosen[i]);
+          if (to === s.turn) acquisition(s, chosen[i], true);
+        }
+      } else for (const x of chosen) s.wall.push(...x);
+      acquisition(
+        s,
+        s.winningTiles.filter((t) => s.players[s.turn].hand.includes(t)),
+      );
       s.opening = {};
       s.phase = 'selection';
     }
@@ -618,7 +650,7 @@ export function applyCommand(state: State, actor: string, command: Command): Sta
           requireRule(tiles.length === 1 && b.tiles.includes(tiles[0]), 'Keep one of these tiles.');
           p.hand.push(tiles[0]);
           s.wall.push(...b.tiles.filter((t) => t !== tiles[0]));
-          s.drawn = tiles[0];
+          acquisition(s, [tiles[0]]);
           s.phase = 'discard';
           s.buffer = null;
           if (
@@ -628,7 +660,9 @@ export function applyCommand(state: State, actor: string, command: Command): Sta
             p.reserve === null &&
             p.reserveTurn === 0
           ) {
-            p.hand.push(...inspect(s, 1));
+            const extra = inspect(s, 1);
+            p.hand.push(...extra);
+            acquisition(s, extra, true);
             s.buffer = { kind: 'reserve', tiles: [] };
             s.phase = 'draw-choice';
           } else if (b.kind === 'deep') s.provenance = 'power';
@@ -641,7 +675,7 @@ export function applyCommand(state: State, actor: string, command: Command): Sta
           );
           p.hand.push(tiles[0]);
           s.wall.unshift(...tiles.slice(1));
-          s.drawn = tiles[0];
+          acquisition(s, [tiles[0]]);
           s.provenance = 'power';
           s.buffer = null;
           s.phase = 'discard';
@@ -656,7 +690,10 @@ export function applyCommand(state: State, actor: string, command: Command): Sta
             p.reserveTurn = s.turnNumber + 1;
             s.provenance = 'power';
           } else s.wall.push(...tiles);
-          s.drawn = p.hand[p.hand.length - 1];
+          acquisition(
+            s,
+            s.winningTiles.filter((t) => p.hand.includes(t)),
+          );
           s.buffer = null;
           s.phase = 'discard';
         }
@@ -699,7 +736,7 @@ export function applyCommand(state: State, actor: string, command: Command): Sta
           p.hand.push(command.discard);
           s.market.splice(at, 1);
           if (candidateCount(s)) s.market.splice(at, 0, ...inspect(s, 1));
-          s.drawn = command.discard;
+          acquisition(s, [command.discard]);
           s.provenance = 'recovered';
           s.phase = 'discard';
         } else if (rule === 6) {
@@ -707,7 +744,7 @@ export function applyCommand(state: State, actor: string, command: Command): Sta
           requireRule(t !== undefined, 'No discard remains.');
           takeDiscard(s, [t]);
           p.hand.push(t);
-          s.drawn = t;
+          acquisition(s, [t]);
           s.provenance = 'recovered';
           s.phase = 'discard';
         } else if (rule === 9) {
@@ -721,7 +758,7 @@ export function applyCommand(state: State, actor: string, command: Command): Sta
           remove(p.hand, ts);
           takeDiscard(s, [t]);
           addMeld(s, p, [...ts, t], true);
-          s.drawn = null;
+          acquisition(s, [t]);
           s.provenance = 'recovered';
           s.phase = 'discard';
         } else if (rule === 7) {
@@ -743,6 +780,8 @@ export function applyCommand(state: State, actor: string, command: Command): Sta
           remove(p.hand, [command.tile]);
           const replacement = inspect(s, 1);
           p.hand.push(...replacement);
+          acquisition(s, replacement);
+          s.provenance = 'power';
           s.wall.push(command.tile);
         }
         s.phase = 'discard';

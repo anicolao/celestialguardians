@@ -62,6 +62,7 @@ export interface Award {
   count: number;
 }
 export interface Score {
+  winningTile?: Tile;
   valid: boolean;
   shape: boolean;
   qualifying: number;
@@ -107,6 +108,7 @@ export interface State {
   ready: string[];
   swift: number | null;
   drawn: Tile | null;
+  winningTiles: Tile[];
   provenance: 'normal' | 'replacement' | 'flower' | 'recovered' | 'power' | 'opening';
   results: Result[];
   log: string[];

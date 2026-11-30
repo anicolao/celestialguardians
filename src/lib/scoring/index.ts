@@ -38,6 +38,7 @@ const ids = [
 const winds = [WIND.TON, WIND.NAN, WIND.SHA, WIND.PEI];
 const jp = (t: Tile) => new Janpai(ids[face(t)]);
 export interface ScoreInput {
+  forcedMeld?: Meld;
   tiles: Tile[];
   melds: Meld[];
   winning: Tile;
@@ -66,6 +67,7 @@ export function scoreHand(input: ScoreInput): Score {
     excluded: [],
     grouping: [],
     reason: 'Complete a legal fourteen-tile-equivalent hand.',
+    winningTile: input.winning,
   };
   if (!Number.isInteger(base.flowers) || base.flowers < 0 || base.flowers > 8)
     return { ...base, reason: 'Choose zero to eight flowers.' };
@@ -90,6 +92,7 @@ export function scoreHand(input: ScoreInput): Score {
       f = face(tile),
       i = tiles.indexOf(tile);
     if (
+      input.forcedMeld?.tiles.includes(tile) ||
       i < 0 ||
       f >= 27 ||
       Math.abs(delta) !== 1 ||
@@ -131,18 +134,64 @@ export function scoreHand(input: ScoreInput): Score {
     winds[input.seat ?? 0],
     type,
   );
+  const exposure = !!input.exposure || input.melds.some((m) => m.exposed) || !!input.forcedMeld,
+    exposed = input.melds.filter((m) => m.exposed).length + (input.forcedMeld ? 1 : 0);
+  class ContextScorer extends McrUtil {
+    static _fullChowsYakuList(h: Hand, t: Janpai) {
+      const found = super._fullChowsYakuList(h, t);
+      return exposure && found.some((y) => y.englishName === 'Nine Gates')
+        ? [MCR_YAKU.FULL_FLUSH, MCR_YAKU.NO_HONORS]
+        : found;
+    }
+    static _beingWholeYakuList(h: Hand, c: CompleteInfo) {
+      let found = super._beingWholeYakuList(h, c);
+      if (exposure) {
+        found = found.filter(
+          (y) => y !== MCR_YAKU.CONCEALED_HAND && y !== MCR_YAKU.FULLY_CONCEALED_HAND,
+        );
+        if (c.type.tsumo && !found.includes(MCR_YAKU.SELF_DRAWN)) found.push(MCR_YAKU.SELF_DRAWN);
+      }
+      return found;
+    }
+  }
   const patterns = completePatternList(hand, info);
   const options: { raw: McrYaku[]; ys: McrYaku[]; grouping: string[]; chows: number }[] = [];
   for (const pattern of patterns) {
+    if (input.forcedMeld) {
+      const forced = input.forcedMeld,
+        expected = forced.tiles
+          .map((t) => jp(t).id)
+          .sort()
+          .join(',');
+      const at = pattern.mentsuList.findIndex(
+        (m) =>
+          !hand.fixedList.includes(m) &&
+          m.janpaiList
+            .map((j) => j.id)
+            .sort()
+            .join(',') === expected &&
+          (forced.kind === 'chow' ? m.chow : m.pung),
+      );
+      if (at < 0) continue;
+      const first = jp([...forced.tiles].sort((a, b) => face(a) - face(b))[0]);
+      pattern.mentsuList[at] =
+        forced.kind === 'chow'
+          ? Mentsu.createChowMentsu(first, false)
+          : Mentsu.createPungMentsu(first, false);
+    }
     const raw = [
       ...McrUtil._honorTilesYakuList(pattern, info),
       ...McrUtil._numberTilesYakuList(pattern),
       ...McrUtil._pungsYakuList(pattern),
     ];
+    if (exposure) {
+      const at = raw.indexOf(MCR_YAKU.FOUR_CONCEALED_PUNGS);
+      if (at >= 0) raw.splice(at, 1);
+    }
     McrUtil._push(raw, McrUtil._allInvolvedYaku(pattern));
     McrUtil._push(raw, McrUtil._waitYaku(pattern, info.janpai, hand.completableList));
     McrUtil._removeWaitYaku(raw, pattern.knittedChowList, info.janpai);
-    class GroupScorer extends McrUtil {
+    class GroupScorer extends ContextScorer {
       static _mentsuYakuList() {
         return raw;
       }
@@ -157,8 +206,8 @@ export function scoreHand(input: ScoreInput): Score {
       chows: pattern.chowList.length,
     });
   }
-  if (!patterns.length || sevenPairs(janpaiListWith(hand, info.janpai))) {
-    class PairScorer extends McrUtil {
+  if (!input.forcedMeld && (!patterns.length || sevenPairs(janpaiListWith(hand, info.janpai)))) {
+    class PairScorer extends ContextScorer {
       static _mentsuYakuList() {
         return sevenPairs(janpaiListWith(hand, info.janpai))
           ? [McrUtil._sevenPairsYaku(janpaiListWith(hand, info.janpai))]
@@ -172,8 +221,6 @@ export function scoreHand(input: ScoreInput): Score {
       chows: 0,
     });
   }
-  const exposure = input.exposure ?? input.melds.some((m) => m.exposed),
-    exposed = input.melds.filter((m) => m.exposed).length;
   const scored = options.map((option) => {
     const result: Score = {
       ...base,
@@ -183,15 +230,6 @@ export function scoreHand(input: ScoreInput): Score {
       grouping: option.grouping,
     };
     let ys = option.ys;
-    if (exposure && !input.melds.some((m) => m.exposed)) {
-      ys = ys.filter(
-        (y) =>
-          !['Concealed Hand', 'Fully Cncealed Hand', 'Four Concealed Pungs', 'Nine Gates'].includes(
-            y.englishName,
-          ),
-      );
-      if (input.selfDraw && !ys.includes(MCR_YAKU.SELF_DRAWN)) ys.push(MCR_YAKU.SELF_DRAWN);
-    }
     for (const y of ys) {
       const name = y.englishName.replace('Cncealed', 'Concealed'),
         existing = result.awards.find((a) => a.name === name);
@@ -244,31 +282,48 @@ export function scorePlayer(
   illusion?: { tile: Tile; delta: number },
 ): Score {
   const p = s.players[index],
-    selfDraw = tile === undefined,
-    winning = tile ?? s.drawn ?? p.hand[p.hand.length - 1];
+    selfDraw = tile === undefined;
+  const candidates = selfDraw
+    ? s.winningTiles.length
+      ? s.winningTiles
+      : s.drawn === null
+        ? []
+        : [s.drawn]
+    : [tile!];
   const visible = [
     ...s.discards.filter((d) => !d.claimed).map((d) => d.tile),
     ...s.players.flatMap((p) => p.melds.filter((m) => m.exposed).flatMap((m) => m.tiles)),
     ...s.market,
   ];
-  return scoreHand({
-    tiles: selfDraw ? p.hand : [...p.hand, tile!],
-    melds: p.melds,
-    winning,
-    selfDraw,
-    seat: (index - s.handNumber + 4) % 4,
-    prevailing: s.handNumber,
-    flowers: p.flowers.length,
-    rule: s.handNumber * 4 + s.rules[s.handNumber],
-    exposure: p.exposure,
-    lastWall: selfDraw
-      ? s.wall.length === 0 && ['normal', 'replacement', 'flower'].includes(s.provenance)
-      : s.claim?.lastWall,
-    replacement: s.provenance === 'replacement' && selfDraw,
-    robbing: !selfDraw && s.claim?.robbing,
-    lastCopy: visible.filter((t) => face(t) === face(winning) && t !== tile).length === 3,
-    illusion,
+  const scores = candidates.map((winning) => {
+    const forced = selfDraw ? p.melds.find((m) => m.tiles.includes(winning)) : undefined;
+    const scoringFace = illusion?.tile === winning ? face(winning) + illusion.delta : face(winning);
+    return scoreHand({
+      tiles: selfDraw ? (forced ? [...p.hand, ...forced.tiles] : p.hand) : [...p.hand, winning],
+      melds: forced ? p.melds.filter((m) => m !== forced) : p.melds,
+      forcedMeld: forced,
+      winning,
+      selfDraw,
+      seat: (index - s.handNumber + 4) % 4,
+      prevailing: s.handNumber,
+      flowers: p.flowers.length,
+      rule: s.handNumber * 4 + s.rules[s.handNumber],
+      exposure: p.exposure,
+      lastWall: selfDraw
+        ? s.wall.length === 0 && ['normal', 'replacement', 'flower'].includes(s.provenance)
+        : s.claim?.lastWall,
+      replacement: s.provenance === 'replacement' && selfDraw,
+      robbing: !selfDraw && s.claim?.robbing,
+      lastCopy: visible.filter((t) => face(t) === scoringFace && t !== winning).length === 3,
+      illusion,
+    });
   });
+  return (
+    scores.sort((a, b) => Number(b.valid) - Number(a.valid) || b.total - a.total)[0] ?? {
+      ...scoreHand({ tiles: p.hand, melds: p.melds, winning: -1, selfDraw: true }),
+      reason: 'A newly acquired winning tile is required before declaring Mahjong.',
+    }
+  );
 }
 export function payments(winner: number, total: number, discarder?: number) {
   return Array.from({ length: 4 }, (_, i) =>

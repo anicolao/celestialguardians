@@ -228,6 +228,9 @@
           >{#if r.score}<p>
               {r.score.qualifying} qualifying + {r.score.flowers} flowers = {r.score.total} points
             </p>
+            {#if r.score.winningTile !== undefined}<p class="status">
+                Winning tile: {tileName(r.score.winningTile)}
+              </p>{/if}
             <ul>
               {#each r.score.awards as a}<li>{a.name}: {a.points} × {a.count}</li>{/each}
             </ul>

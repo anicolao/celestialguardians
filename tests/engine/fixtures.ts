@@ -22,6 +22,7 @@ export function fixture(
   s.opening = {};
   s.choices = {};
   s.drawn = null;
+  s.winningTiles = [];
   s.swift = null;
   const remaining = deck(),
     alloc = (f: number) => {
