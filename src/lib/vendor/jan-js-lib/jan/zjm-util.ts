@@ -32,7 +32,7 @@ export default class ZjmUtil {
             return undefined;
         }
     }
-    
+
     static _dragonsYaku(completePattern: CompletePattern) {
         switch (completePattern.dragonCount) {
         case 3:
@@ -45,7 +45,7 @@ export default class ZjmUtil {
             return undefined;
         }
     }
-    
+
     static _honorTilesYakuList(completePattern: CompletePattern) {
         const yakuList: ZjmYaku[] = [];
         this._push(yakuList, this._dragonsYaku(completePattern));
@@ -55,7 +55,7 @@ export default class ZjmUtil {
         }
         return yakuList;
     }
-    
+
     static _kongYaku(completePattern: CompletePattern) {
         switch (completePattern.kongCount) {
         case 4:
@@ -70,7 +70,7 @@ export default class ZjmUtil {
             return undefined;
         }
     }
-    
+
     static _mentsuYakuList(completePattern: CompletePattern) {
         const yakuList: ZjmYaku[] = [];
         yakuList.push(...ZjmUtil._honorTilesYakuList(completePattern));
@@ -104,7 +104,7 @@ export default class ZjmUtil {
         ZjmUtil._push(yakuList, YakuUtil.terminalsYaku(completePattern));
         return yakuList;
     }
-    
+
     static _prevNumberMentsuYaku(callBack: (mentsuList: Mentsu[], ...janpai: Janpai[]) => ZjmYaku | undefined,
                                  mentsuList: Mentsu[], head: Janpai | undefined) {
         for (let i = 0; i < mentsuList.length; i++) {
@@ -123,13 +123,13 @@ export default class ZjmUtil {
         }
         return undefined;
     }
-    
+
     static _push(yakuList: ZjmYaku[], yaku: ZjmYaku | undefined) {
         if (yaku) {
             yakuList.push(yaku);
         }
     }
-    
+
     static _smallThreeSimilarTriplets(twoPungs: Mentsu[], head: Janpai) {
         if (YakuUtil.doublePung(twoPungs) &&
             twoPungs[0].head.number === head.number) {
@@ -137,7 +137,7 @@ export default class ZjmUtil {
         }
         return undefined;
     }
-    
+
     static _threeChowsYaku(threeChows: Mentsu[]) {
         if (YakuUtil.pureTripleChow(threeChows)) {
             return ZJM_YAKU.THREE_INDENTICAL_SEQUENCES;
@@ -150,7 +150,7 @@ export default class ZjmUtil {
         }
         return undefined;
     }
-    
+
     static _threePungsYaku(threePungs: Mentsu[]) {
         if (YakuUtil.triplePung(threePungs)) {
             return ZJM_YAKU.THREE_SIMILAR_TRIPLETS;
@@ -160,7 +160,7 @@ export default class ZjmUtil {
         }
         return undefined;
     }
-    
+
     static _tripletsAndKongYakuList(completePattern: CompletePattern) {
         const yakuList = [];
         if (completePattern.pungList.length === 4) {
@@ -170,14 +170,14 @@ export default class ZjmUtil {
         this._push(yakuList, this._kongYaku(completePattern));
         return yakuList;
     }
-    
+
     static _twoIndenticalSequences(twoChows: Mentsu[]) {
         if (YakuUtil.pureDoubleChow(twoChows)) {
             return ZJM_YAKU.TWO_INDENTICAL_SEQUENCES;
         }
         return undefined;
     }
-    
+
     static _twoMentsuYakuWithFourMentsu(callBack: (mentsuList: Mentsu[], ...head: Janpai[]) => ZjmYaku | undefined,
                                         fourMentsu: Mentsu[], head: Janpai | undefined) {
         for (let i = 0; i < fourMentsu.length; i++) {
@@ -200,7 +200,7 @@ export default class ZjmUtil {
         }
         return undefined;
     }
-    
+
     static _windsYaku(completePattern: CompletePattern) {
         switch (completePattern.windCount) {
         case 4:
@@ -218,7 +218,7 @@ export default class ZjmUtil {
             return undefined;
         }
     }
-    
+
     static _yakuWithFourChows(fourChows: Mentsu[]) {
         if (YakuUtil.quadrupleChow(fourChows)) {
             return ZJM_YAKU.FOUR_INDENTICAL_SEQUENCES;
@@ -234,7 +234,7 @@ export default class ZjmUtil {
         const callBack = this._twoIndenticalSequences;
         return this._twoMentsuYakuWithFourMentsu(callBack, fourChows, undefined);
     }
-    
+
     static _yakuWithFourPungs(fourPungs: Mentsu[], head: Janpai) {
         if (YakuUtil.fourPureShiftedPungs(fourPungs)) {
             return ZJM_YAKU.FOUR_CONSECUTIVE_TRIPLETS;
@@ -247,7 +247,7 @@ export default class ZjmUtil {
         const callBack = this._smallThreeSimilarTriplets;
         return this._twoMentsuYakuWithFourMentsu(callBack, fourPungs, head);
     }
-    
+
     static _yakuWithThreeChows(threeChows: Mentsu[]) {
         const yaku = this._threeChowsYaku(threeChows);
         if (yaku) {
@@ -256,7 +256,7 @@ export default class ZjmUtil {
         const callBack = this._twoIndenticalSequences;
         return this._prevNumberMentsuYaku(callBack, threeChows, undefined);
     }
-    
+
     static _yakuWithThreePungs(threePungs: Mentsu[], head: Janpai) {
         const yaku = this._threePungsYaku(threePungs);
         if (yaku) {
@@ -265,5 +265,5 @@ export default class ZjmUtil {
         const callBack = this._smallThreeSimilarTriplets;
         return this._prevNumberMentsuYaku(callBack, threePungs, head);
     }
-    
+
 }

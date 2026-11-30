@@ -24,9 +24,9 @@ import {Mentsu} from '../../src/lib/vendor/jan-js-lib/jan/mentsu';
 import {MENTSU_TYPE} from '../../src/lib/vendor/jan-js-lib/jan/mentsu-type';
 
 describe('HandTest', () => {
-    
+
     describe('completableList()', () => {
-        
+
         it('is 5th janpai bugfix.', () => {
             const janpaiList = [
                 new Janpai(JANPAI_ID.MAN_01),
@@ -50,7 +50,7 @@ describe('HandTest', () => {
             ];
             assert.deepEqual(hand.completableList, chowableList);
         });
-        
+
         it('is full flush bugfix.', () => {
             const janpaiList = [
                 new Janpai(JANPAI_ID.MAN_02),
@@ -76,11 +76,11 @@ describe('HandTest', () => {
             ];
             assert.deepEqual(hand.completableList, chowableList);
         });
-        
+
     });
-    
+
     describe('toObject()', () => {
-        
+
         it('has fixedList, janpaiList, and waitTable.', () => {
             const janpaiList = [
                 new Janpai(JANPAI_ID.MAN_02),
@@ -138,11 +138,11 @@ describe('HandTest', () => {
             };
             assert.deepStrictEqual(hand.toObject(), expected);
         });
-        
+
     });
-    
+
     describe('updateWaitTable()', () => {
-        
+
         it('has first half janpaiList.', () => {
             const janpaiList = [
                 new Janpai(JANPAI_ID.MAN_02),
@@ -176,7 +176,7 @@ describe('HandTest', () => {
             ];
             assert.deepEqual(hand.waitTable[CALL_TYPE.CHI], chowableList);
         });
-        
+
         it('has latter half janpaiList.', () => {
             const janpaiList = [
                 new Janpai(JANPAI_ID.MAN_06),
@@ -210,13 +210,13 @@ describe('HandTest', () => {
             ];
             assert.deepEqual(hand.waitTable[CALL_TYPE.CHI], chowableList);
         });
-        
+
     });
-    
-    
-    
+
+
+
     function createHand() {
         return new Hand();
     }
-    
+
 });

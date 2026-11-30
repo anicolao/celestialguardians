@@ -27,7 +27,7 @@ import * as YakuUtil from './yaku-util';
 import {ZJM_YAKU} from './zjm-yaku';
 
 export default class McrUtil {
-    
+
     static complete(hand: Hand, completeInfo: CompleteInfo) {
         const yakuList = [];
         const janpaiList = HandUtil.janpaiListWith(hand, completeInfo.janpai);
@@ -55,14 +55,14 @@ export default class McrUtil {
         this._specialYakuList(yakuList, hand, completeInfo.janpai);
         return new McrComplete(this._removeExcludeYaku(yakuList, completeInfo));
     }
-    
-    
-    
+
+
+
     static _allChows(completePattern: CompletePattern) {
         const length = completePattern.chowList.length + completePattern.knittedChowList.length;
         return length === 4 && !completePattern.head.ji;
     }
-    
+
     static _allInvolvedYaku(completePattern: CompletePattern) {
         switch (YakuUtil.terminalsYaku(completePattern)) {
         case ZJM_YAKU.PURE_LESSER_TERMINALS:
@@ -72,12 +72,12 @@ export default class McrUtil {
         // 全大、全中、全小、大于五、小于五、断幺は_limitedNumberYakuList()で判定
         return YakuUtil.allFives(completePattern) ? MCR_YAKU.ALL_FIVES : undefined;
     }
-    
+
     static _allEvenPungs(completePattern: CompletePattern) {
         return completePattern.head.even &&
                toJanpaiList(completePattern.mentsuList).every((j) => { return j.even });
     }
-    
+
     static _beingWholeYakuList(hand: Hand, completeInfo: CompleteInfo) {
         const yakuList: McrYaku[] = YakuUtil.incidentalBonusesYakuList(completeInfo).map((y) => {
             switch(y) {
@@ -112,7 +112,7 @@ export default class McrUtil {
         // 待ち類は_mentsuYakuList()で判定
         return yakuList;
     }
-    
+
     static _brokenYakuList(janpaiList: Janpai[]) {
         if (YakuUtil.greaterHonorsAndKnittedTiles(janpaiList)) {
             return [ MCR_YAKU.GREATER_HONORS_AND_KNITTED_TILES ];
@@ -123,7 +123,7 @@ export default class McrUtil {
         }
         return yakuList;
     }
-    
+
     static _concealedPungsAndKongsYakuList(completePattern: CompletePattern) {
         const yakuList: McrYaku[] = [];
         this._push(yakuList, this._concealedPungsYaku(completePattern));
@@ -133,7 +133,7 @@ export default class McrUtil {
         }
         return yakuList;
     }
-    
+
     static _concealedPungsYaku(completePattern: CompletePattern) {
         switch (completePattern.concealedPungCount) {
         case 4:
@@ -145,7 +145,7 @@ export default class McrUtil {
         }
         return undefined;
     }
-    
+
     static _dragonsYaku(completePattern: CompletePattern) {
         switch (completePattern.dragonCount) {
         case 3:
@@ -162,7 +162,7 @@ export default class McrUtil {
         }
         return undefined;
     }
-    
+
     static _fullChowsYakuList(hand: Hand, janpai: Janpai) {
         if (YakuUtil.nineGates(hand.janpaiList)) {
             return [ MCR_YAKU.NINE_GATES ];
@@ -189,13 +189,13 @@ export default class McrUtil {
         }
         return yakuList;
     }
-    
+
     static _higherYakuList(yakuList: McrYaku[], newYakuList: McrYaku[]) {
         const complete = new McrComplete(yakuList);
         const newComplete = new McrComplete(newYakuList);
         return complete.point > newComplete.point ? yakuList : newYakuList;
     }
-    
+
     static _honorTilesYakuList(completePattern: CompletePattern, completeInfo: CompleteInfo) {
         const yakuList = [];
         // 字一色はyakuList()で判定
@@ -203,7 +203,7 @@ export default class McrUtil {
         this._push(yakuList, this._dragonsYaku(completePattern));
         return yakuList;
     }
-    
+
     static _kongsYakuList(completePattern: CompletePattern) {
         switch (completePattern.kongCount) {
         case 4:
@@ -232,7 +232,7 @@ export default class McrUtil {
         }
         return [];
     }
-    
+
     static _limitedNumberYakuList(janpaiList: Janpai[]) {
         const yakuList = [];
         if (YakuUtil.upperTiles(janpaiList)) {
@@ -255,7 +255,7 @@ export default class McrUtil {
         }
         return yakuList;
     }
-    
+
     static _mentsuYakuList(hand: Hand, completeInfo: CompleteInfo) {
         const janpaiList = HandUtil.janpaiListWith(hand, completeInfo.janpai);
         let yakuList: McrYaku[] = YakuUtil.sevenPairs(janpaiList) ? [ this._sevenPairsYaku(janpaiList) ] :
@@ -275,7 +275,7 @@ export default class McrUtil {
         });
         return yakuList;
     }
-    
+
     static _numberTilesYakuList(completePattern: CompletePattern) {
         const yakuList = [];
         if (this._allChows(completePattern)) {
@@ -301,13 +301,13 @@ export default class McrUtil {
         }
         return yakuList;
     }
-    
+
     static _pungsOfTerminalsOrHonors(completePattern: CompletePattern) {
         return completePattern.pungList.filter((p) => {
             return p.hasYao;
         }).map((_) => { return MCR_YAKU.PUNG_OF_TERMINALS_OR_HONORS });
     }
-    
+
     static _pungsYakuList(completePattern: CompletePattern) {
         const yakuList: McrYaku[] = [];
         const pungList = completePattern.pungList;
@@ -332,7 +332,7 @@ export default class McrUtil {
         yakuList.push(...this._concealedPungsAndKongsYakuList(completePattern));
         return yakuList;
     }
-    
+
     static _pureTerminalChows(fourChows: Mentsu[], head: Janpai) {
         const yakuList = this._twoMentsuYakuList(fourChows, 4);
         const expectedYakuList = [ MCR_YAKU.PURE_DOUBLE_CHOW, MCR_YAKU.TWO_TERMINAL_CHOWS,
@@ -340,13 +340,13 @@ export default class McrUtil {
         return expectedYakuList.every((y, i) => { return y === yakuList[i] }) &&
                head.five && fourChows[0].suit === head.suit;
     }
-    
+
     static _push(yakuList: McrYaku[], yaku: McrYaku | undefined) {
         if (yaku) {
             yakuList.push(yaku);
         }
     }
-    
+
     static _removeExcludeYaku(yakuList: McrYaku[], completeInfo: CompleteInfo) {
         let excludedYakuList = [...yakuList];
         yakuList.forEach((yaku) => {
@@ -439,7 +439,7 @@ export default class McrUtil {
         });
         return this._removeExcludeYakuWithCombined(excludedYakuList);
     }
-    
+
     static _removeExcludeYakuWithCombined(yakuList: McrYaku[]) {
         const excludedYakuList = [...yakuList];
         if (yakuList.includes(MCR_YAKU.ALL_GREEN) && yakuList.includes(MCR_YAKU.SEVEN_PAIRS)) {
@@ -448,7 +448,7 @@ export default class McrUtil {
         }
         return excludedYakuList;
     }
-    
+
     static _removePureDoubleChow(chowList: Mentsu[]) {
         return chowList.slice(0, -1).some((m1, i) => {
             return chowList.slice(i + 1).some((m2) => {
@@ -460,7 +460,7 @@ export default class McrUtil {
             });
         });
     }
-    
+
     static _removeWaitYaku(yakuList: McrYaku[], knittedChowList: Mentsu[], janpai: Janpai) {
         if (yakuList.includes(MCR_YAKU.ALL_CHOWS) && yakuList.includes(MCR_YAKU.KNITTED_STRAIGHT) &&
             hasJanpai(toJanpaiList(knittedChowList), janpai)) {
@@ -469,21 +469,21 @@ export default class McrUtil {
             this._removeYaku(yakuList, MCR_YAKU.SINGLE_WAIT);
         }
     }
-    
+
     static _removeYaku(yakuList: McrYaku[], yaku: McrYaku) {
         const index = yakuList.indexOf(yaku);
         if (index >= 0) {
             yakuList.splice(index, 1);
         }
     }
-    
+
     static _sevenPairsYaku(janpaiList: Janpai[]) {
         if (YakuUtil.sevenShiftedPairs(janpaiList)) {
             return MCR_YAKU.SEVEN_SHIFTED_PAIRS;
         }
         return MCR_YAKU.SEVEN_PAIRS;
     }
-    
+
     static _specialYakuList(yakuList: McrYaku[], hand: Hand, janpai: Janpai) {
         // 十三幺はyakuList()で判定
         if (YakuUtil.reversibleTiles(HandUtil.allJanpaiListWith(hand, janpai))) {
@@ -496,7 +496,7 @@ export default class McrUtil {
         }
         // 花牌は未実装
     }
-    
+
     static _terminalsOrHonorsYaku(janpaiList: Janpai[]) {
         if (YakuUtil.allTerminals(janpaiList)) {
             return MCR_YAKU.ALL_TERMINALS;
@@ -504,7 +504,7 @@ export default class McrUtil {
         return YakuUtil.allTerminalsAndHonors(janpaiList) ? MCR_YAKU.ALL_TERMINALS_AND_HONORS :
                                                             undefined;
     }
-    
+
     static _threeChowsYaku(threeChows: Mentsu[]) {
         if (YakuUtil.pureTripleChow(threeChows)) {
             return MCR_YAKU.PURE_TRIPLE_CHOW;
@@ -526,7 +526,7 @@ export default class McrUtil {
         }
         return undefined;
     }
-    
+
     static _threeMentsuYakuListWithFourMentsu(fourMentsu: Mentsu[], chow = true) {
         let yakuList: McrYaku[] = [];
         const threeMentsuCallBack = chow ? this._threeChowsYaku : this._threePungsYaku;
@@ -553,7 +553,7 @@ export default class McrUtil {
         });
         return yakuList;
     }
-    
+
     static _threePungsYaku(threePungs: Mentsu[]) {
         if (YakuUtil.pureShiftedPungs(threePungs)) {
             return MCR_YAKU.PURE_SHIFTED_PUNGS;
@@ -566,7 +566,7 @@ export default class McrUtil {
         }
         return undefined;
     }
-    
+
     static _threeSuitedTerminalChows(fourChows: Mentsu[], head: Janpai) {
         const yakuList = this._twoMentsuYakuList(fourChows, 4);
         const expectedYakuList = [ MCR_YAKU.TWO_TERMINAL_CHOWS, MCR_YAKU.MIXED_DOUBLE_CHOW,
@@ -574,7 +574,7 @@ export default class McrUtil {
         return expectedYakuList.every((y, i) => { return y === yakuList[i] }) &&
         head.five && fourChows[0].suit !== head.suit && fourChows[2].suit !== head.suit;
     }
-    
+
     static _twoChowsYaku(twoChows: Mentsu[]) {
         if (YakuUtil.pureDoubleChow(twoChows)) {
             return MCR_YAKU.PURE_DOUBLE_CHOW;
@@ -590,7 +590,7 @@ export default class McrUtil {
         }
         return undefined;
     }
-    
+
     static _twoMentsuYakuList(mentsuList: Mentsu[], max: number, chow = true) {
         const yakuList: McrYaku[] = [];
         const callBack = chow ? this._twoChowsYaku : this._twoPungsYaku;
@@ -609,14 +609,14 @@ export default class McrUtil {
         });
         return yakuList;
     }
-    
+
     static _twoPungsYaku(twoPungs: Mentsu[]) {
         if (YakuUtil.doublePung(twoPungs)) {
             return MCR_YAKU.DOUBLE_PUNG;
         }
         return undefined;
     }
-    
+
     static _waitYaku(completePattern: CompletePattern, janpai: Janpai, completableList: Janpai[]) {
         if (completableList.length !== 1) {
             return undefined;
@@ -630,7 +630,7 @@ export default class McrUtil {
         return YakuUtil.singleWait(completePattern, janpai) ? MCR_YAKU.SINGLE_WAIT :
                                                               undefined;
     }
-    
+
     static _windsYakuList(completePattern: CompletePattern, completeInfo: CompleteInfo) {
         const yakuList = [];
         switch (completePattern.windCount) {
@@ -651,7 +651,7 @@ export default class McrUtil {
         });
         return yakuList;
     }
-    
+
     static _yakuListWithFourChows(fourChows: Mentsu[], head: Janpai) {
         if (this._pureTerminalChows(fourChows, head)) {
             return [ MCR_YAKU.PURE_TERMINAL_CHOWS ];
@@ -671,7 +671,7 @@ export default class McrUtil {
         }
         return this._twoMentsuYakuList(fourChows, 3);
     }
-    
+
     static _yakuListWithFourPungs(fourPungs: Mentsu[]) {
         if (YakuUtil.fourPureShiftedPungs(fourPungs)) {
             return [ MCR_YAKU.FOUR_PURE_SHIFTED_PUNGS ];
@@ -682,7 +682,7 @@ export default class McrUtil {
         }
         return this._twoMentsuYakuList(fourPungs, 2, false);
     }
-    
+
     static _yakuListWithThreeChows(threeChows: Mentsu[]) {
         const yaku = this._threeChowsYaku(threeChows);
         if (yaku) {
@@ -690,7 +690,7 @@ export default class McrUtil {
         }
         return this._twoMentsuYakuList(threeChows, 2);
     }
-    
+
     static _yakuListWithThreePungs(threePungs: Mentsu[]) {
         const yaku = this._threePungsYaku(threePungs);
         if (yaku) {
@@ -698,5 +698,5 @@ export default class McrUtil {
         }
         return this._twoMentsuYakuList(threePungs, 1, false);
     }
-    
+
 }

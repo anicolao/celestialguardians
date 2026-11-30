@@ -61,7 +61,11 @@ export class TestStepHelper {
     const target = this.info.outputPath('verification.md');
     mkdirSync(dirname(target), { recursive: true });
     writeFileSync(target, content);
-    if (this.steps.every((s) => s.passed) && this.info.project.name === 'chromium') {
+    if (
+      this.steps.length > 0 &&
+      this.steps.every((s) => s.passed) &&
+      this.info.project.name === 'chromium'
+    ) {
       const dir = dirname(this.info.file);
       let entries = reports.get(dir);
       if (!entries) {

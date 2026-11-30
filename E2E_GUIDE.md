@@ -119,7 +119,7 @@ Every scoring pattern needs independently reviewed positive and negative fixture
 
 ## Commands and release evidence
 
-The scaffold must implement these script names and document exact prerequisites and ports:
+The implemented script names and their responsibilities are:
 
 | Script | Required behavior |
 | --- | --- |
@@ -140,3 +140,5 @@ CI must retain revision, seed, rules profile, browser/emulator versions, generat
 `001-reference` verifies the catalogue, scorer and mobile gallery. `002-lobby` exercises guest-first concurrent Gameroom launches with independent anonymous identities. `003-full-match` drives four human contexts through the actual online table. `004-mystics` exercises all twelve production power interfaces and all sixteen guardian displays/draw paths in the explicit local lab. Lab scenarios use the real table, player projection and reducer, but do not claim to verify Firestore delivery. Engine tests supply the full 192-pair and 256-match matrices; backend tests independently verify authorization, concurrent commits and server-clock claim deadlines.
 
 The local lab supplements multiplayer acceptance; it never replaces the four-human full-match scenario. Additional fault-injection, touch-device and accessibility cases in the matrix remain required whenever the corresponding behavior changes.
+
+Chromium owns the complete four-human endurance match. Firefox and WebKit run the other functional scenarios, including real anonymous lobby joins and all production power interfaces; they do not repeat the same endurance match in the default cross-browser runner. This is an explicit coverage boundary, not an unexplained skipped test.

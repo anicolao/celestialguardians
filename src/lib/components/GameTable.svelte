@@ -135,8 +135,10 @@
 <div class="game-surface" aria-busy={busy}>
   <div class="table-toolbar">
     <div>
-      <span class="eyebrow">Table {code}</span><button class="secondary compact" onclick={oncopy}
-        >Copy invitation</button
+      <span class="eyebrow">Table {code}</span><button
+        class="secondary compact"
+        disabled={!/^[A-F0-9]{8}$/.test(code)}
+        onclick={oncopy}>Copy invitation</button
       >
     </div>
     <span class="status" data-testid="connection"
@@ -308,6 +310,7 @@
           </div>
         </div>{/if}
       {#if view.claim}<div class="claim-notice">
+          <Tile tile={view.claim.tile} small />
           <strong
             >{view.claim.robbing
               ? 'An added kong may be robbed.'

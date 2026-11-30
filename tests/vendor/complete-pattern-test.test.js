@@ -22,9 +22,9 @@ import {JANPAI_ID} from '../../src/lib/vendor/jan-js-lib/jan/janpai-id';
 import {Mentsu} from '../../src/lib/vendor/jan-js-lib/jan/mentsu';
 
 describe('CompletePatternTest', () => {
-    
+
     describe('hasJi()', () => {
-        
+
         it('has ji mentsu.', () => {
             const completePattern = new CompletePattern([
                 Mentsu.createChowMentsu(new Janpai(JANPAI_ID.MAN_01)),
@@ -34,7 +34,7 @@ describe('CompletePatternTest', () => {
             ], new Janpai(JANPAI_ID.SOU_09));
             assert(completePattern.hasJi);
         });
-        
+
         it('has ji head.', () => {
             const completePattern = new CompletePattern([
                 Mentsu.createChowMentsu(new Janpai(JANPAI_ID.MAN_01)),
@@ -44,7 +44,7 @@ describe('CompletePatternTest', () => {
             ], new Janpai(JANPAI_ID.TON));
             assert(completePattern.hasJi);
         });
-        
+
         it('does not have ji.', () => {
             const completePattern = new CompletePattern([
                 Mentsu.createChowMentsu(new Janpai(JANPAI_ID.MAN_01)),
@@ -54,11 +54,11 @@ describe('CompletePatternTest', () => {
             ], new Janpai(JANPAI_ID.SOU_01));
             assert(!completePattern.hasJi);
         });
-        
+
     });
-    
+
     describe('jiAll()', () => {
-        
+
         it('is ji.', () => {
             const completePattern = new CompletePattern([
                 Mentsu.createPungMentsu(new Janpai(JANPAI_ID.TON)),
@@ -68,7 +68,7 @@ describe('CompletePatternTest', () => {
             ], new Janpai(JANPAI_ID.BAI));
             assert(completePattern.jiAll);
         });
-        
+
         it('does not have ji mentsu.', () => {
             const completePattern = new CompletePattern([
                 Mentsu.createPungMentsu(new Janpai(JANPAI_ID.MAN_01)),
@@ -78,7 +78,7 @@ describe('CompletePatternTest', () => {
             ], new Janpai(JANPAI_ID.BAI));
             assert(!completePattern.jiAll);
         });
-        
+
         it('does not have ji head.', () => {
             const completePattern = new CompletePattern([
                 Mentsu.createPungMentsu(new Janpai(JANPAI_ID.TON)),
@@ -88,11 +88,11 @@ describe('CompletePatternTest', () => {
             ], new Janpai(JANPAI_ID.MAN_01));
             assert(!completePattern.jiAll);
         });
-        
+
     });
-    
+
     describe('yaoAll()', () => {
-        
+
         it('is yao.', () => {
             const completePattern = new CompletePattern([
                 Mentsu.createChowMentsu(new Janpai(JANPAI_ID.MAN_01)),
@@ -102,7 +102,7 @@ describe('CompletePatternTest', () => {
             ], new Janpai(JANPAI_ID.SOU_09));
             assert(completePattern.yaoAll);
         });
-        
+
         it('does not have yao mentsu.', () => {
             const completePattern = new CompletePattern([
                 Mentsu.createChowMentsu(new Janpai(JANPAI_ID.MAN_02)),
@@ -112,7 +112,7 @@ describe('CompletePatternTest', () => {
             ], new Janpai(JANPAI_ID.SOU_09));
             assert(!completePattern.yaoAll);
         });
-        
+
         it('does not have yao head.', () => {
             const completePattern = new CompletePattern([
                 Mentsu.createChowMentsu(new Janpai(JANPAI_ID.MAN_01)),
@@ -122,13 +122,13 @@ describe('CompletePatternTest', () => {
             ], new Janpai(JANPAI_ID.SOU_08));
             assert(!completePattern.yaoAll);
         });
-        
+
     });
-    
-    
-    
+
+
+
     function createCompletePattern() {
         return new CompletePattern();
     }
-    
+
 });

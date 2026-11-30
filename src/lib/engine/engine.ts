@@ -1,5 +1,6 @@
 import {
   deck,
+  tileName,
   face,
   isFlower,
   sorted,
@@ -119,6 +120,12 @@ function acquire(s: State, p: Player, tail = false): Tile | null {
   }
   return null;
 }
+function kongReplacement(s: State, p: Player) {
+  const flowers = p.flowers.length;
+  s.drawn = acquire(s, p, true);
+  s.provenance = p.flowers.length > flowers ? 'flower' : 'replacement';
+  if (s.drawn === null) finish(s, null);
+}
 /** Inspect distinct playable candidates; unawarded flowers return to the tail. */
 function inspect(s: State, n: number): Tile[] {
   requireRule(candidateCount(s) >= n, 'Not enough playable wall tiles.');
@@ -141,8 +148,9 @@ function drawNormal(s: State, p: Player) {
     s.phase = 'draw-choice';
     s.provenance = 'normal';
   } else {
+    const flowers = p.flowers.length;
     s.drawn = acquire(s, p);
-    s.provenance = 'normal';
+    s.provenance = p.flowers.length > flowers ? 'flower' : 'normal';
     if (s.drawn === null) finish(s, null);
     else s.phase = 'discard';
   }
@@ -199,6 +207,10 @@ function deal(s: State) {
   );
 }
 function nextTurn(s: State, index: number) {
+  if (!candidateCount(s)) {
+    finish(s, null);
+    return;
+  }
   s.turn = index;
   s.turnNumber++;
   s.phase = 'pre-draw';
@@ -206,7 +218,7 @@ function nextTurn(s: State, index: number) {
   s.provenance = 'normal';
 }
 function publicDiscard(s: State, tile: Tile, index: number) {
-  s.discards.push({ tile, actor: index, sequence: s.revision + 1, claimed: false });
+  s.discards.push({ tile, actor: index, sequence: s.discards.length + 1, claimed: false });
 }
 function openClaim(
   s: State,
@@ -223,7 +235,7 @@ function openClaim(
     eligible: [0, 1, 2, 3].filter((i) => i !== index),
     robbing,
     kongMeld,
-    lastWall: s.wall.length === 0 && s.provenance === 'normal',
+    lastWall: s.wall.length === 0 && ['normal', 'replacement', 'flower'].includes(s.provenance),
   };
   s.phase = 'claim';
 }
@@ -233,6 +245,7 @@ function takeDiscard(s: State, tiles: Tile[]) {
     'Choose available discards.',
   );
   for (const t of tiles) s.discards.find((d) => d.tile === t && !d.claimed)!.claimed = true;
+  notice(s, `${tiles.map(tileName).join(', ')} left the shared discard pool.`);
 }
 function addMeld(s: State, p: Player, tiles: Tile[], recovered = false) {
   const kind = meldKind(tiles);
@@ -302,6 +315,7 @@ function closeClaims(s: State) {
     const i = responses[0],
       p = s.players[i],
       r = c.responses[p.id];
+    if (s.swift === c.actor) notice(s, 'Swift Wind was canceled by a claim.');
     s.swift = null;
     if (r.kind === 'win') {
       win(s, i, c.tile, r.illusion);
@@ -316,12 +330,8 @@ function closeClaims(s: State) {
     s.claim = null;
     s.provenance = 'recovered';
     if (r.kind === 'kong') {
-      s.drawn = acquire(s, p, true);
-      s.provenance = 'replacement';
-      if (s.drawn === null) {
-        finish(s, null);
-        return;
-      }
+      kongReplacement(s, p);
+      if (s.drawn === null) return;
     }
     s.phase = ruleId(s) === 4 && candidateCount(s) > 0 && p.hand.length ? 'rebirth' : 'discard';
     notice(s, `${p.name} claimed a ${r.kind}.`);
@@ -332,13 +342,13 @@ function closeClaims(s: State) {
     m.tiles.push(c.tile);
     m.kind = 'kong';
     s.claim = null;
-    s.drawn = acquire(s, p, true);
-    s.provenance = 'replacement';
-    if (s.drawn === null) finish(s, null);
-    else s.phase = 'discard';
+    kongReplacement(s, p);
+    if (s.drawn !== null) s.phase = 'discard';
   } else {
     s.claim = null;
     const index = s.swift === c.actor ? c.actor : (c.actor + 1) % 4;
+    if (s.swift === c.actor && candidateCount(s))
+      notice(s, 'Swift Wind grants an extra normal turn.');
     s.swift = null;
     nextTurn(s, index);
   }
@@ -528,7 +538,7 @@ export function applyCommand(state: State, actor: string, command: Command): Sta
       const chosen = s.players.map((p) => s.opening[p.id]);
       for (let i = 0; i < 4; i++) remove(s.players[i].hand, chosen[i]);
       if (ruleId(s) === 5)
-        for (let i = 0; i < 4; i++) s.players[(i + 3) % 4].hand.push(...chosen[i]);
+        for (let i = 0; i < 4; i++) s.players[(i + 1) % 4].hand.push(...chosen[i]);
       else for (const x of chosen) s.wall.push(...x);
       s.opening = {};
       s.phase = 'selection';
@@ -644,6 +654,7 @@ export function applyCommand(state: State, actor: string, command: Command): Sta
           if (b.kind === 'reserve') {
             p.reserve = tiles[0];
             p.reserveTurn = s.turnNumber + 1;
+            s.provenance = 'power';
           } else s.wall.push(...tiles);
           s.drawn = p.hand[p.hand.length - 1];
           s.buffer = null;
@@ -756,9 +767,7 @@ export function applyCommand(state: State, actor: string, command: Command): Sta
           requireRule(meldKind(command.tiles) === 'kong', 'Choose four identical concealed tiles.');
           remove(p.hand, command.tiles);
           p.melds.push({ kind: 'kong', tiles: command.tiles, exposed: false });
-          s.drawn = acquire(s, p, true);
-          s.provenance = 'replacement';
-          if (s.drawn === null) finish(s, null);
+          kongReplacement(s, p);
         }
         break;
       }

@@ -23,9 +23,9 @@ import {chowableList, objectedList} from '../../src/lib/vendor/jan-js-lib/jan/ja
 import {Mentsu} from '../../src/lib/vendor/jan-js-lib/jan/mentsu';
 
 describe('JanUtilTest', () => {
-    
+
     describe('chowableList()', () => {
-        
+
         it('has chow of 1m.', () => {
             const janpaiList = [
                 new Janpai(JANPAI_ID.MAN_02),
@@ -40,7 +40,7 @@ describe('JanUtilTest', () => {
             ];
             assert.deepEqual(mentsuList, expectedMentsuList);
         });
-        
+
         it('has chow of 7p.', () => {
             const janpaiList = [
                 new Janpai(JANPAI_ID.PIN_01),
@@ -55,7 +55,7 @@ describe('JanUtilTest', () => {
             ];
             assert.deepEqual(mentsuList, expectedMentsuList);
         });
-        
+
         it('has chow of 4s.', () => {
             const janpaiList = [
                 new Janpai(JANPAI_ID.SOU_04),
@@ -68,7 +68,7 @@ describe('JanUtilTest', () => {
             ];
             assert.deepEqual(mentsuList, expectedMentsuList);
         });
-        
+
         it('has chow of 1m.', () => {
             const janpaiList = [
                 new Janpai(JANPAI_ID.MAN_01),
@@ -81,7 +81,7 @@ describe('JanUtilTest', () => {
             ];
             assert.deepEqual(mentsuList, expectedMentsuList);
         });
-        
+
         it('has chow of 7p.', () => {
             const janpaiList = [
                 new Janpai(JANPAI_ID.PIN_08),
@@ -94,11 +94,11 @@ describe('JanUtilTest', () => {
             ];
             assert.deepEqual(mentsuList, expectedMentsuList);
         });
-        
+
     });
-    
+
     describe('objectedList()', () => {
-        
+
         it('has janpaiList.', () => {
             const janpaiList = [
                 new Janpai(JANPAI_ID.MAN_01),
@@ -111,7 +111,7 @@ describe('JanUtilTest', () => {
             ];
             assert.deepStrictEqual(janpaiObjectList, expectedList);
         });
-        
+
     });
-    
+
 });

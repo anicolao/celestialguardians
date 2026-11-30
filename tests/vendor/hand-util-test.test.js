@@ -25,9 +25,9 @@ import {JANPAI_ID} from '../../src/lib/vendor/jan-js-lib/jan/janpai-id';
 import {Mentsu} from '../../src/lib/vendor/jan-js-lib/jan/mentsu';
 
 describe('HandUtilTest', () => {
-    
+
     describe('completable()', () => {
-        
+
         it('is single wait.', () => {
             const janpaiList = [
                 new Janpai(JANPAI_ID.MAN_01),
@@ -35,7 +35,7 @@ describe('HandUtilTest', () => {
             const hand = new Hand(janpaiList);
             assert(HandUtil.completable(hand, new Janpai(JANPAI_ID.MAN_01)));
         });
-        
+
         it('deals with chowList as priority.', () => {
             const janpaiList = [
                 new Janpai(JANPAI_ID.MAN_02),
@@ -55,7 +55,7 @@ describe('HandUtilTest', () => {
             const hand = new Hand(janpaiList);
             assert(HandUtil.completable(hand, new Janpai(JANPAI_ID.MAN_01)));
         });
-        
+
         it('deals with pungList as priority.', () => {
             const janpaiList = [
                 new Janpai(JANPAI_ID.MAN_02),
@@ -75,7 +75,7 @@ describe('HandUtilTest', () => {
             const hand = new Hand(janpaiList);
             assert(HandUtil.completable(hand, new Janpai(JANPAI_ID.MAN_01)));
         });
-        
+
         it('deals with knitted straight, and chowList as priority.', () => {
             const janpaiList = [
                 new Janpai(JANPAI_ID.PIN_04),
@@ -95,7 +95,7 @@ describe('HandUtilTest', () => {
             const hand = new Hand(janpaiList);
             assert(HandUtil.completable(hand, new Janpai(JANPAI_ID.PIN_01)));
         });
-        
+
         it('deals with knitted straight, and pungList as priority.', () => {
             const janpaiList = [
                 new Janpai(JANPAI_ID.SOU_04),
@@ -115,7 +115,7 @@ describe('HandUtilTest', () => {
             const hand = new Hand(janpaiList);
             assert(HandUtil.completable(hand, new Janpai(JANPAI_ID.SOU_01)));
         });
-        
+
         it('is not completable.', () => {
             const janpaiList = [
                 new Janpai(JANPAI_ID.MAN_02),
@@ -135,11 +135,11 @@ describe('HandUtilTest', () => {
             const hand = new Hand(janpaiList);
             assert(!HandUtil.completable(hand, new Janpai(JANPAI_ID.MAN_01)));
         });
-        
+
     });
-    
+
     describe('completePatternList()', () => {
-        
+
         it('is quadruple chow.', () => {
             const janpaiList = [
                 new Janpai(JANPAI_ID.MAN_01),
@@ -173,7 +173,7 @@ describe('HandUtilTest', () => {
                 ], new Janpai(JANPAI_ID.TON)),
             ]);
         });
-        
+
         it('is four pure shifted pungs.', () => {
             const janpaiList = [
                 new Janpai(JANPAI_ID.MAN_01),
@@ -213,7 +213,7 @@ describe('HandUtilTest', () => {
                 ], new Janpai(JANPAI_ID.TON)),
             ]);
         });
-        
+
         it('is two tile hog.', () => {
             const janpaiList = [
                 new Janpai(JANPAI_ID.PIN_03),
@@ -247,7 +247,7 @@ describe('HandUtilTest', () => {
                 ], new Janpai(JANPAI_ID.PIN_07)),
             ]);
         });
-        
+
         it('is knitted straight.', () => {
             const janpaiList = [
                 new Janpai(JANPAI_ID.MAN_01),
@@ -275,13 +275,13 @@ describe('HandUtilTest', () => {
                 ], new Janpai(JANPAI_ID.TON)),
             ]);
         });
-        
+
     });
-    
-    
-    
+
+
+
     function createHandUtil() {
         return new HandUtil();
     }
-    
+
 });

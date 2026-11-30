@@ -261,7 +261,9 @@ export function scorePlayer(
     flowers: p.flowers.length,
     rule: s.handNumber * 4 + s.rules[s.handNumber],
     exposure: p.exposure,
-    lastWall: selfDraw ? s.wall.length === 0 && s.provenance === 'normal' : s.claim?.lastWall,
+    lastWall: selfDraw
+      ? s.wall.length === 0 && ['normal', 'replacement', 'flower'].includes(s.provenance)
+      : s.claim?.lastWall,
     replacement: s.provenance === 'replacement' && selfDraw,
     robbing: !selfDraw && s.claim?.robbing,
     lastCopy: visible.filter((t) => face(t) === face(winning) && t !== tile).length === 3,

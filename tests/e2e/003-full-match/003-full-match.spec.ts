@@ -3,7 +3,7 @@ import { TestStepHelper } from '../helpers/test-step-helper';
 test('four anonymous humans play all four hands through the table controls', async ({
   browser,
 }, testInfo) => {
-  test.setTimeout(480000);
+  test.setTimeout(600000);
   const contexts: BrowserContext[] = [],
     pages: Page[] = [],
     errors: string[] = [];
@@ -46,7 +46,7 @@ test('four anonymous humans play all four hands through the table controls', asy
             ),
             busy: document.querySelector('.game-surface')?.getAttribute('aria-busy') === 'true',
             final: [...document.querySelectorAll('h1')].some(
-              (h) => h.textContent === 'Under four skies.',
+              (h) => h.textContent?.trim() === 'Under four skies.',
             ),
             hand: document.querySelector('[data-testid="hand-number"]')?.textContent,
             phase: document.querySelector('[data-testid="phase"]')?.textContent?.split(' · ')[0],

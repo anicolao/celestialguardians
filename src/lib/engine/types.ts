@@ -107,7 +107,7 @@ export interface State {
   ready: string[];
   swift: number | null;
   drawn: Tile | null;
-  provenance: 'normal' | 'replacement' | 'recovered' | 'power' | 'opening';
+  provenance: 'normal' | 'replacement' | 'flower' | 'recovered' | 'power' | 'opening';
   results: Result[];
   log: string[];
   hints: boolean;

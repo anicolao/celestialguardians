@@ -32,11 +32,11 @@ test('Passing Flame transfers privately committed triples to the player on the r
     passing = s.players.map((p) => p.hand.slice(0, 3));
   for (let i = 0; i < 3; i++) {
     s = applyCommand(s, s.players[i].id, { type: 'opening', tiles: passing[i] });
-    expect(s.players[(i + 3) % 4].hand).toEqual(original[(i + 3) % 4]);
+    expect(s.players[(i + 1) % 4].hand).toEqual(original[(i + 1) % 4]);
   }
   s = applyCommand(s, 'd', { type: 'opening', tiles: passing[3] });
   for (let i = 0; i < 4; i++)
-    expect(s.players[(i + 3) % 4].hand).toEqual(expect.arrayContaining(passing[i]));
+    expect(s.players[(i + 1) % 4].hand).toEqual(expect.arrayContaining(passing[i]));
 });
 test('Shared Harvest owns public physical tiles and replaces from the wall', () => {
   let s = opening(2);
@@ -171,7 +171,7 @@ test('flowers use tail replacements; concealed kong conserves physical and effec
   const kong = s.players[0].hand.filter((t) => face(t) === 0);
   s = doA(s, { type: 'kong', tiles: kong });
   expect(s.players[0].melds[0].exposed).toBe(false);
-  expect(s.provenance).toBe('replacement');
+  expect(s.provenance).toBe('flower');
   assertInvariants(s);
 });
 test('read-only player projections and hints never inspect opponent hands or wall', () => {
@@ -182,4 +182,42 @@ test('read-only player projections and hints never inspect opponent hands or wal
   changed.players[1].hand.reverse();
   expect(projectForPlayer(changed, 'a')).toEqual(before);
   expect('seed' in before).toBe(false);
+});
+
+function leaveWall(s: State, remaining: number[]) {
+  for (const tile of s.wall.filter((t) => !remaining.includes(t))) {
+    if (tile >= 136) s.players[1].flowers.push(tile);
+    else s.discards.push({ tile, actor: 1, sequence: s.discards.length, claimed: false });
+  }
+  s.wall = remaining;
+}
+for (const flowerReplacement of [false, true])
+  test(`final kong replacement records exact winning provenance (flower=${flowerReplacement})`, () => {
+    let s = fixture(3, 0, [0, 0, 0, 0, 1, 2, 3, 12, 13, 14, 18, 19, 20]);
+    reorderWall(s, [21]);
+    s = doA(s, { type: 'draw' });
+    const replacement = s.wall.find((t) => face(t) === 21)!,
+      flower = s.wall.find((t) => t >= 136)!;
+    leaveWall(s, flowerReplacement ? [replacement, flower] : [replacement]);
+    s = doA(s, { type: 'kong', tiles: s.players[0].hand.filter((t) => face(t) === 0) });
+    expect(s.provenance).toBe(flowerReplacement ? 'flower' : 'replacement');
+    expect(s.drawn).toBe(replacement);
+    expect(s.wall).toHaveLength(0);
+    s = doA(s, { type: 'win' });
+    const names = s.results[0].score!.awards.map((a) => a.name);
+    expect(names).toContain('Last Tile Draw');
+    expect(names.includes('Out with Replacement Tile')).toBe(!flowerReplacement);
+  });
+test('the final discard claim window resolves before exhaustion; no power turn follows', () => {
+  let s = fixture(3, 2),
+    last = s.wall.find((t) => t < 136)!;
+  leaveWall(s, [last]);
+  s = doA(s, { type: 'draw' });
+  s = doA(s, { type: 'discard', tile: s.players[0].hand[0] });
+  expect(s.claim?.lastWall).toBe(true);
+  const window = s.claim!.id;
+  for (const id of ['b', 'c', 'd'])
+    s = applyCommand(s, id, { type: 'claim', window, response: { kind: 'pass', tiles: [] } });
+  expect(s.phase).toBe('hand-end');
+  expect(s.results[0].winner).toBeNull();
 });

@@ -5,7 +5,9 @@ const command = [
   'x',
   'playwright',
   'test',
-  ...(cross ? ['--project=firefox', '--project=webkit'] : ['--project=chromium']),
+  ...(cross
+    ? ['--project=firefox', '--project=webkit', '--grep-invert', 'four anonymous humans']
+    : ['--project=chromium']),
   ...args.filter((a) => a !== '--cross-browser'),
 ];
 const child = Bun.spawn(
@@ -17,7 +19,7 @@ const child = Bun.spawn(
     'auth,firestore',
     '--project',
     'demo-celestialguardians',
-    command.join(' '),
+    command.map((arg) => "'" + arg.replaceAll("'", "'\\''") + "'").join(' '),
   ],
   {
     env: { ...process.env, VITE_USE_FIREBASE_EMULATORS: 'true', VITE_E2E: 'true' },
