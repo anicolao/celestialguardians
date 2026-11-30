@@ -36,3 +36,5 @@ The bundled macOS WebKit driver misroutes native pointer coordinates on the deve
 The Firebase client uses the sibling games' pinned-SDK transport approach: automatic long-polling detection with Fetch Streams disabled, including for WebKit where the final response frame can remain buffered. This changes transport only; it does not change transaction semantics or the transcript.
 
 The endurance scenario retains action/network/source traces and attaches the last DOM for each seat on failure. It avoids thousands of redundant automatic DOM/screencast snapshots; focused scenarios retain full traces. The catalogue captures a viewport screenshot while still asserting all 81 entries, keeping each capture within the two-second condition budget.
+
+The ordinary E2E match uses a five-second response window, while each action/assertion still has a two-second limit. Dedicated backend deadline tests use 700 ms to exercise real server-time boundaries. Transaction conflicts fetch only events after the caller’s verified revision rather than repeatedly downloading the full match.

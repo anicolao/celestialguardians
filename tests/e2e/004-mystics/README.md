@@ -2,7 +2,7 @@
 
 An explicit local fixture exercises the production table and pure engine. This scenario is not a Firestore multiplayer test.
 
-Browser: chromium. Platform: darwin. Rules: prototype-v1.
+Viewport: 1440×900. Browser: chromium. Platform: darwin. Rules: prototype-v1.
 
 ## 000 — Prophecy commits through the production controls.
 
@@ -20,7 +20,7 @@ Result: passed.
 
 An explicit local fixture exercises the production table and pure engine. This scenario is not a Firestore multiplayer test.
 
-Browser: chromium. Platform: darwin. Rules: prototype-v1.
+Viewport: 1440×900. Browser: chromium. Platform: darwin. Rules: prototype-v1.
 
 ## 000 — Deep Sight commits through the production controls.
 
@@ -38,7 +38,7 @@ Result: passed.
 
 An explicit local fixture exercises the production table and pure engine. This scenario is not a Firestore multiplayer test.
 
-Browser: chromium. Platform: darwin. Rules: prototype-v1.
+Viewport: 1440×900. Browser: chromium. Platform: darwin. Rules: prototype-v1.
 
 ## 000 — Recall commits through the production controls.
 
@@ -56,7 +56,7 @@ Result: passed.
 
 An explicit local fixture exercises the production table and pure engine. This scenario is not a Firestore multiplayer test.
 
-Browser: chromium. Platform: darwin. Rules: prototype-v1.
+Viewport: 1440×900. Browser: chromium. Platform: darwin. Rules: prototype-v1.
 
 ## 000 — Transmutation commits through the production controls.
 
@@ -74,7 +74,7 @@ Result: passed.
 
 An explicit local fixture exercises the production table and pure engine. This scenario is not a Firestore multiplayer test.
 
-Browser: chromium. Platform: darwin. Rules: prototype-v1.
+Viewport: 1440×900. Browser: chromium. Platform: darwin. Rules: prototype-v1.
 
 ## 000 — Abundance commits through the production controls.
 
@@ -92,7 +92,7 @@ Result: passed.
 
 An explicit local fixture exercises the production table and pure engine. This scenario is not a Firestore multiplayer test.
 
-Browser: chromium. Platform: darwin. Rules: prototype-v1.
+Viewport: 1440×900. Browser: chromium. Platform: darwin. Rules: prototype-v1.
 
 ## 000 — Reserve commits through the production controls.
 
@@ -110,7 +110,7 @@ Result: passed.
 
 An explicit local fixture exercises the production table and pure engine. This scenario is not a Firestore multiplayer test.
 
-Browser: chromium. Platform: darwin. Rules: prototype-v1.
+Viewport: 1440×900. Browser: chromium. Platform: darwin. Rules: prototype-v1.
 
 ## 000 — Reclamation commits through the production controls.
 
@@ -128,7 +128,7 @@ Result: passed.
 
 An explicit local fixture exercises the production table and pure engine. This scenario is not a Firestore multiplayer test.
 
-Browser: chromium. Platform: darwin. Rules: prototype-v1.
+Viewport: 1440×900. Browser: chromium. Platform: darwin. Rules: prototype-v1.
 
 ## 000 — Reweaving commits through the production controls.
 
@@ -146,7 +146,7 @@ Result: passed.
 
 An explicit local fixture exercises the production table and pure engine. This scenario is not a Firestore multiplayer test.
 
-Browser: chromium. Platform: darwin. Rules: prototype-v1.
+Viewport: 1440×900. Browser: chromium. Platform: darwin. Rules: prototype-v1.
 
 ## 000 — Confluence commits through the production controls.
 
@@ -164,7 +164,7 @@ Result: passed.
 
 An explicit local fixture exercises the production table and pure engine. This scenario is not a Firestore multiplayer test.
 
-Browser: chromium. Platform: darwin. Rules: prototype-v1.
+Viewport: 1440×900. Browser: chromium. Platform: darwin. Rules: prototype-v1.
 
 ## 000 — Treasure Hunt commits through the production controls.
 
@@ -182,7 +182,7 @@ Result: passed.
 
 An explicit local fixture exercises the production table and pure engine. This scenario is not a Firestore multiplayer test.
 
-Browser: chromium. Platform: darwin. Rules: prototype-v1.
+Viewport: 1440×900. Browser: chromium. Platform: darwin. Rules: prototype-v1.
 
 ## 000 — Swift Wind commits through the production controls.
 
@@ -200,7 +200,7 @@ Result: passed.
 
 An explicit local fixture exercises the production table and pure engine. This scenario is not a Firestore multiplayer test.
 
-Browser: chromium. Platform: darwin. Rules: prototype-v1.
+Viewport: 1440×900. Browser: chromium. Platform: darwin. Rules: prototype-v1.
 
 ## 000 — Illusion commits through the production controls.
 

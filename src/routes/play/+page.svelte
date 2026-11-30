@@ -92,7 +92,7 @@
         c.uid,
         name,
         undefined,
-        import.meta.env.VITE_E2E === 'true' ? 1500 : 15000,
+        import.meta.env.VITE_E2E === 'true' ? 5000 : 15000,
       );
       localStorage.setItem('celestial:name', name);
       watch(code);
@@ -207,7 +207,7 @@
               uid,
               name,
               launch.table,
-              import.meta.env.VITE_E2E === 'true' ? 1500 : 15000,
+              import.meta.env.VITE_E2E === 'true' ? 5000 : 15000,
             );
             watch(code);
           } else {

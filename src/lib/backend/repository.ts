@@ -6,6 +6,7 @@ import {
   collection,
   query,
   orderBy,
+  where,
   onSnapshot,
   runTransaction,
   serverTimestamp,
@@ -122,6 +123,19 @@ export async function loadGame(db: Firestore, id: string) {
   const snapshot = await getDocs(query(collection(db, path(id), 'events'), orderBy('sequence')));
   return replay(snapshot.docs.map((d) => d.data() as Event));
 }
+/** Catch up a verified prefix without repeatedly downloading/replaying the entire match. */
+export async function refreshTail(db: Firestore, id: string, current: State) {
+  const tail = await getDocs(
+    query(
+      collection(db, path(id), 'events'),
+      where('sequence', '>', current.revision),
+      orderBy('sequence'),
+    ),
+  );
+  let next = current;
+  for (const document of tail.docs) next = applyEvent(next, document.data() as Event);
+  return next;
+}
 export function watchGame(
   db: Firestore,
   id: string,
@@ -214,7 +228,7 @@ export async function append(
       const receipt = await getDoc(doc(ref, 'commandReceipts', commandId));
       if (receipt.exists()) return receipt.data().sequence as number;
       if (!independent) throw e;
-      const next = await loadGame(db, id);
+      const next = await refreshTail(db, id, current);
       if (
         next.phase !== original.phase ||
         next.handNumber !== original.handNumber ||
