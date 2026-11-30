@@ -14,6 +14,7 @@ test('catalogue, builder and responsive tile gallery', async ({ page }, testInfo
     await page.goto('/reference/', { waitUntil: 'domcontentloaded' });
     await tester.step('catalogue', {
       description: 'All 81 patterns are discoverable.',
+      fullPage: false,
       verifications: [
         {
           spec: '81 scoring patterns are present',

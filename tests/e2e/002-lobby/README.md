@@ -2,7 +2,7 @@
 
 Four independent anonymous browser contexts join one exact table, including guests arriving first and duplicate display names.
 
-Browser: chromium. Platform: darwin. Rules: prototype-v1.
+Viewport: 1440×900. Browser: chromium. Platform: darwin. Rules: prototype-v1.
 
 ## 000 — Concurrent arrivals occupy four distinct seats.
 

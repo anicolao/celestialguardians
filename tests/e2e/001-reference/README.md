@@ -2,7 +2,7 @@
 
 Browse all 81 patterns, score a canonical hand, and inspect tiles at phone width.
 
-Browser: chromium. Platform: darwin. Rules: prototype-v1.
+Viewport: 390×844. Browser: chromium. Platform: darwin. Rules: prototype-v1.
 
 ## 000 — All 81 patterns are discoverable.
 

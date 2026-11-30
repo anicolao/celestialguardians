@@ -1,6 +1,10 @@
 import { activate } from '../helpers/input';
 import { test, expect, type Page, type BrowserContext } from '@playwright/test';
 import { TestStepHelper } from '../helpers/test-step-helper';
+// Keep action/network traces; thousands of redundant full DOM captures obscure failures and slow this endurance case.
+test.use({
+  trace: { mode: 'retain-on-failure', snapshots: false, screenshots: false, sources: true },
+});
 test('four anonymous humans play all four hands through the table controls', async ({
   browser,
 }, testInfo) => {
@@ -157,11 +161,14 @@ test('four anonymous humans play all four hands through the table controls', asy
             Promise.any(
               pages.map(async (p) => {
                 if (
-                  await p
+                  (await p
+                    .getByRole('heading', { name: 'Under four skies.', exact: true })
+                    .count()) ||
+                  (await p
                     .locator(
                       'button.mystic-card:enabled,.game-surface[aria-busy=false] .game-actions button,.results button:enabled',
                     )
-                    .count()
+                    .count())
                 )
                   return true;
                 throw Error('Waiting');
@@ -192,6 +199,17 @@ test('four anonymous humans play all four hands through the table controls', asy
         },
       ],
     });
+  } catch (error) {
+    await Promise.all(
+      pages.map(async (p, i) => {
+        if (!p.isClosed())
+          await testInfo.attach(`seat-${i}-last-dom`, {
+            body: await p.content(),
+            contentType: 'text/html',
+          });
+      }),
+    );
+    throw error;
   } finally {
     tester.generateDocs();
     await Promise.all(contexts.map((c) => c.close()));

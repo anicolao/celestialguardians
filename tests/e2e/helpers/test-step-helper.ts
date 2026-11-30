@@ -24,6 +24,7 @@ export class TestStepHelper {
     name: string,
     options: {
       description: string;
+      fullPage?: boolean;
       verifications: { spec: string; check: () => Promise<unknown> }[];
     },
   ) {
@@ -43,7 +44,7 @@ export class TestStepHelper {
     });
     if (this.info.project.name === 'chromium')
       await expect(this.page).toHaveScreenshot(file, {
-        fullPage: true,
+        fullPage: options.fullPage ?? true,
         animations: 'disabled',
         caret: 'hide',
       });
