@@ -1,4 +1,4 @@
-name: Verify game and review build
+name: Verify and publish retained previews
 on:
   push:
     branches: [main]
@@ -10,12 +10,16 @@ on:
         type: boolean
         default: false
 concurrency:
-  group: verify-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
+  group: pages-stage
+  cancel-in-progress: false
 permissions:
   contents: read
 jobs:
   verify:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    permissions:
+      contents: write
+      actions: write
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
@@ -44,10 +48,27 @@ jobs:
         run: bun run test:e2e ${{ inputs.update_visual_baselines && '--update-snapshots' || '' }}
       - name: WebKit and Firefox functional acceptance
         run: bun run test:e2e:cross-browser
-      - name: Build under a retained-review prefix
-        run: PUBLIC_BASE_PATH=/celestialguardians/review bun run build
+      - name: Select production or retained PR path
+        id: destination
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          REPO_NAME="${GITHUB_REPOSITORY#*/}"
+          if [[ -n "$PR_NUMBER" ]]; then
+            echo "base=/$REPO_NAME/pr$PR_NUMBER" >> "$GITHUB_OUTPUT"
+            echo "directory=pr$PR_NUMBER" >> "$GITHUB_OUTPUT"
+          else
+            echo "base=/$REPO_NAME" >> "$GITHUB_OUTPUT"
+            echo "directory=" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Build for retained repository hosting
+        run: bun run build
+        env:
+          PUBLIC_BASE_PATH: ${{ steps.destination.outputs.base }}
       - name: Verify direct routes and assets in static output
         run: bun scripts/check-static.ts
+        env:
+          PUBLIC_BASE_PATH: ${{ steps.destination.outputs.base }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -69,3 +90,28 @@ jobs:
         run: |
           echo 'Initial Linux screenshots were uploaded for review. Commit reviewed baselines before this check can pass.'
           exit 1
+
+      - name: Retain this verified build on the Pages branch
+        if: steps.visuals.outputs.missing != 'true' && inputs.update_visual_baselines != true
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: build
+          destination_dir: ${{ steps.destination.outputs.directory }}
+          keep_files: true
+      - name: Publish using the trusted main-branch workflow
+        if: steps.visuals.outputs.missing != 'true' && inputs.update_visual_baselines != true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run publish-pages.yml --ref main --repo "$GITHUB_REPOSITORY"
+      - name: Link the retained preview in the workflow summary
+        if: github.event_name == 'pull_request'
+        env:
+          PREVIEW_BASE: https://${{ github.repository_owner }}.github.io${{ steps.destination.outputs.base }}
+        run: |
+          echo "Preview: $PREVIEW_BASE/" >> "$GITHUB_STEP_SUMMARY"
+          echo "Play: $PREVIEW_BASE/play/" >> "$GITHUB_STEP_SUMMARY"
+          echo "Scoring: $PREVIEW_BASE/reference/" >> "$GITHUB_STEP_SUMMARY"
+          echo "Hand builder: $PREVIEW_BASE/builder/" >> "$GITHUB_STEP_SUMMARY"
+          echo "Tiles: $PREVIEW_BASE/gallery/" >> "$GITHUB_STEP_SUMMARY"
+          echo "Interaction lab: $PREVIEW_BASE/lab/" >> "$GITHUB_STEP_SUMMARY"

@@ -4,6 +4,14 @@ A four-player supernatural variation of International Mahjong: four hands, twelv
 
 Implemented in strict TypeScript with Svelte 5, SvelteKit and Bun. Online tables use anonymous Firebase Auth and an append-only Firestore transcript, replayed by trusted browsers. There are no Cloud Functions or custom backend servers.
 
+## Review the PR preview
+
+[Play PR #1](https://anicolao.github.io/celestialguardians/pr1/play/) · [Scoring reference](https://anicolao.github.io/celestialguardians/pr1/reference/) · [Hand builder](https://anicolao.github.io/celestialguardians/pr1/builder/)
+
+Each same-repository PR is retained at `https://anicolao.github.io/celestialguardians/pr<number>/`. CI verifies the game, stages the prefixed static build on `gh-pages` without removing other previews, then dispatches the trusted `main` publisher. Preview links appear in the workflow summary and this PR's description. Main builds publish at `/celestialguardians/` after merge.
+
+Online play uses dedicated Firebase project `celestialguardians-anicolao`, with anonymous Auth and Firestore Rules. Public web SDK configuration is versioned; no service-account credentials are included. All previews and production share this game's identity namespace and event paths. Build prefixes never enter database keys.
+
 ## Play locally
 
 ```sh
@@ -60,7 +68,7 @@ See [initial validation and coverage boundaries](docs/validation.md) for the rec
 
 A UID identifies a seat; names are display preferences. Clearing browser storage or changing origin/device can lose the anonymous seat. Human-only games do not need the host browser to remain connected. Host-controlled practice bots pause without their controller.
 
-Gameroom's existing integrated protocol is supported: `/play/?table=ABCDEF12&launch=create|join&name=...`. Guests arriving first wait for the exact table. See [the launch contract](docs/gameroom.md). Production Firebase provisioning, public hosting and catalogue registration are separate deployment steps and have not been performed by the implementation PR. Supply this game's public Firebase configuration using [.env.example](.env.example).
+Gameroom's existing integrated protocol is supported: `/play/?table=ABCDEF12&launch=create|join&name=...`. Guests arriving first wait for the exact table. See [the launch contract](docs/gameroom.md). The retained preview uses the dedicated project above. Gameroom catalogue registration remains a separate step; launch URLs already work. Optional Firebase environment overrides are documented in [.env.example](.env.example).
 
 ## Project documents and artwork
 

@@ -21,9 +21,11 @@ For interactive online development, run `bun run emulators` and `bun run dev:emu
 
 A system Java runtime on PATH or `JAVA_HOME` is sufficient. For a locally downloaded macOS JRE, the wrapper also recognizes ignored `tmp/tools/jre/Contents/Home`. No developer-specific symlink is committed.
 
-To configure production, enable anonymous Firebase Auth and Firestore in a dedicated Celestial Guardians project, authorize the intended app origin, deploy `firestore.rules`, and supply the four public `VITE_FIREBASE_*` values shown in `.env.example`. Set `VITE_USE_FIREBASE_EMULATORS=false`. Never use Admin SDK credentials in the frontend. Production provisioning and catalogue registration have not been performed by this implementation PR.
+The committed public web configuration uses dedicated project `celestialguardians-anicolao`; anonymous Auth and Firestore Rules are deployed there. Run `bun run dev` for that shared backend, or the emulator commands above for isolated tests. Optional `VITE_FIREBASE_*` variables override the public defaults. No Admin SDK credentials belong in the frontend.
 
-Use `PUBLIC_BASE_PATH=/celestialguardians/review bun run build` followed by `bun scripts/check-static.ts` to verify a repository-prefix build. CI uploads the resulting static directory for review. Download the artifact and serve it with the appropriate prefix; it contains no production Firebase configuration unless configured in the build environment.
+Same-repository PRs publish retained previews at `/celestialguardians/pr<number>/` after verification. CI builds with that exact `PUBLIC_BASE_PATH`, verifies direct routes and assets, retains the build on `gh-pages` with `keep_files: true`, and dispatches `publish-pages.yml` on trusted `main`. Only that publisher deploys the combined site through the `github-pages` environment. Forks cannot stage or deploy. Main builds use `/celestialguardians`; each preview remains available after newer previews publish.
+
+For a matching local check, run `PUBLIC_BASE_PATH=/celestialguardians/pr1 bun run build` followed by `PUBLIC_BASE_PATH=/celestialguardians/pr1 bun scripts/check-static.ts`. CI retains the same static output as a downloadable artifact. Firebase configuration and event paths are shared across builds; a prefix never changes table identity.
 
 Visual baselines are separated by operating system and browser. Ubuntu 24.04 CI is the canonical environment; macOS baselines support local review. A dedicated workflow dispatch input explicitly regenerates Linux baselines for review. Missing baselines fail normal CI. Download and visually inspect the generated images before committing them; never auto-accept changes. See `E2E_GUIDE.md` for required evidence and the 2,000 ms per-condition limit.
 

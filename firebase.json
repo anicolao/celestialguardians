@@ -1,1 +1,24 @@
-{"firestore":{"rules":"firestore.rules"},"emulators":{"auth":{"port":19299},"firestore":{"port":18299},"ui":{"enabled":false},"singleProjectMode":true}}
+{
+  "firestore": {
+    "rules": "firestore.rules",
+    "database": "(default)",
+    "location": "northamerica-northeast2"
+  },
+  "emulators": {
+    "auth": {
+      "port": 19299
+    },
+    "firestore": {
+      "port": 18299
+    },
+    "ui": {
+      "enabled": false
+    },
+    "singleProjectMode": true
+  },
+  "auth": {
+    "providers": {
+      "anonymous": true
+    }
+  }
+}

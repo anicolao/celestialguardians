@@ -1,6 +1,6 @@
 import { resolve, extname } from 'node:path';
 import { chromium } from '@playwright/test';
-const prefix = '/celestialguardians/review',
+const prefix = process.env.PUBLIC_BASE_PATH || '/celestialguardians/review',
   root = resolve('build');
 const types: Record<string, string> = {
   '.js': 'text/javascript',

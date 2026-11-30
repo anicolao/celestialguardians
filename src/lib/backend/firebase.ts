@@ -1,4 +1,5 @@
 import { initializeApp, getApps } from 'firebase/app';
+import publicConfig from './firebase-config.json';
 import { getAuth, connectAuthEmulator, signInAnonymously } from 'firebase/auth';
 import {
   initializeFirestore,
@@ -16,10 +17,10 @@ async function connect() {
         authDomain: 'localhost',
       }
     : {
-        apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
-        projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
-        appId: import.meta.env.VITE_FIREBASE_APP_ID,
-        authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
+        apiKey: import.meta.env.VITE_FIREBASE_API_KEY || publicConfig.apiKey,
+        projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID || publicConfig.projectId,
+        appId: import.meta.env.VITE_FIREBASE_APP_ID || publicConfig.appId,
+        authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN || publicConfig.authDomain,
       };
   if (!config.apiKey || !config.projectId || !config.appId)
     throw Error('Configure this game’s Firebase connection or start emulator mode. See README.');
