@@ -1,0 +1,45 @@
+{
+  "name": "celestial-guardians",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "license": "GPL-3.0-only",
+  "packageManager": "bun@1.3.10",
+  "scripts": {
+    "dev": "vite dev --host 127.0.0.1 --port 5199 --strictPort",
+    "prepare": "svelte-kit sync",
+    "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 5299 --strictPort",
+    "test": "bun run test:engine",
+    "test:engine": "bun test tests/engine tests/vendor",
+    "test:backend": "bun scripts/firebase.ts emulators:exec --only auth,firestore --project demo-celestialguardians 'bun test tests/backend'",
+    "emulators": "bun scripts/firebase.ts emulators:start --only auth,firestore --project demo-celestialguardians",
+    "dev:emulators": "VITE_USE_FIREBASE_EMULATORS=true bun run dev",
+    "test:e2e": "bun scripts/e2e.ts",
+    "test:e2e:cross-browser": "bun scripts/e2e.ts --cross-browser",
+    "test:e2e:update": "bun scripts/e2e.ts --update-snapshots",
+    "art:prepare": "bun scripts/prepare-art.ts"
+  },
+  "dependencies": {
+    "@fontsource/atkinson-hyperlegible": "5.2.8",
+    "@fontsource/cormorant-garamond": "5.2.11",
+    "firebase": "13.4.0"
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "6.0.0",
+    "@playwright/test": "1.65.1",
+    "@sveltejs/adapter-static": "3.0.10",
+    "@sveltejs/kit": "2.68.0",
+    "@sveltejs/vite-plugin-svelte": "6.2.1",
+    "@types/bun": "1.3.0",
+    "firebase-tools": "15.37.0",
+    "prettier": "3.8.3",
+    "prettier-plugin-svelte": "3.4.1",
+    "sharp": "0.35.5",
+    "svelte": "5.55.1",
+    "svelte-check": "4.4.2",
+    "typescript": "5.9.3",
+    "vite": "7.3.1"
+  }
+}

@@ -1,0 +1,68 @@
+name: Verify game and review build
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      update_visual_baselines:
+        description: Generate Linux visual baselines for explicit review
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.10
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: bun install --frozen-lockfile
+      - run: bun x playwright install --with-deps chromium firefox webkit
+      - run: bun run check
+      - run: bun run test:engine
+      - run: bun run test:backend
+      - name: Detect missing reviewed Linux baselines
+        id: visuals
+        run: |
+          echo "missing=${{ hashFiles('tests/e2e/**/screenshots/linux/**/*.png') == '' }}" >> "$GITHUB_OUTPUT"
+      - name: Generate absent initial baselines as review evidence
+        if: steps.visuals.outputs.missing == 'true'
+        run: bun run test:e2e:update
+      - name: Chromium functional and visual acceptance
+        if: steps.visuals.outputs.missing != 'true'
+        run: bun run test:e2e ${{ inputs.update_visual_baselines && '--update-snapshots' || '' }}
+      - name: WebKit and Firefox functional acceptance
+        run: bun run test:e2e:cross-browser
+      - name: Build under a retained-review prefix
+        run: PUBLIC_BASE_PATH=/celestialguardians/review bun run build
+      - name: Verify direct routes and assets in static output
+        run: bun scripts/check-static.ts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-evidence
+          path: |
+            test-results/
+            playwright-report/
+            tests/e2e/**/screenshots/linux/
+            tests/e2e/**/README.md
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        with:
+          name: celestial-guardians-review-build
+          path: build/
+          retention-days: 14
+
+      - name: Require initial baseline review
+        if: steps.visuals.outputs.missing == 'true'
+        run: |
+          echo 'Initial Linux screenshots were uploaded for review. Commit reviewed baselines before this check can pass.'
+          exit 1

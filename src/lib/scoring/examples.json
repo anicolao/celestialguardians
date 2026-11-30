@@ -1,0 +1,1717 @@
+{
+  "GREATER_HONORS_AND_KNITTED_TILES": {
+    "input": {
+      "tiles": [0, 12, 24, 40, 52, 64, 80, 108, 112, 116, 120, 132, 128, 124],
+      "melds": [],
+      "winning": 124,
+      "selfDraw": false,
+      "seat": 0,
+      "prevailing": 0,
+      "lastCopy": false,
+      "robbing": false,
+      "replacement": false,
+      "lastWall": false
+    },
+    "pattern": "Greater Honors and Knitted Tiles"
+  },
+  "THIRTEEN_ORPHANS": {
+    "input": {
+      "tiles": [0, 32, 36, 68, 72, 104, 108, 112, 116, 120, 132, 128, 124, 125],
+      "melds": [],
+      "winning": 125,
+      "selfDraw": false,
+      "seat": 0,
+      "prevailing": 0,
+      "lastCopy": false,
+      "robbing": true,
+      "replacement": false,
+      "lastWall": false
+    },
+    "pattern": "Thirteen Orphans"
+  },
+  "ROBBING_THE_KONG": {
+    "input": {
+      "tiles": [0, 32, 36, 68, 72, 104, 108, 112, 116, 120, 132, 128, 124, 125],
+      "melds": [],
+      "winning": 125,
+      "selfDraw": false,
+      "seat": 0,
+      "prevailing": 0,
+      "lastCopy": false,
+      "robbing": true,
+      "replacement": false,
+      "lastWall": false
+    },
+    "pattern": "Robbing the Kong"
+  },
+  "SEVEN_SHIFTED_PAIRS": {
+    "input": {
+      "tiles": [0, 1, 4, 5, 8, 9, 12, 13, 16, 17, 20, 21, 24, 25],
+      "melds": [],
+      "winning": 25,
+      "selfDraw": false,
+      "seat": 0,
+      "prevailing": 0,
+      "lastCopy": false,
+      "robbing": false,
+      "replacement": false,
+      "lastWall": false
+    },
+    "pattern": "Seven Shifted Pairs"
+  },
+  "BIG_THREE_DRAGONS": {
+    "input": {
+      "tiles": [108, 109, 112, 113, 114],
+      "melds": [
+        {
+          "tiles": [132, 133, 134],
+          "kind": "pung",
+          "exposed": true
+        },
+        {
+          "tiles": [128, 129, 130],
+          "kind": "pung",
+          "exposed": true
+        },
+        {
+          "tiles": [124, 125, 126],
+          "kind": "pung",
+          "exposed": true
+        }
+      ],
+      "winning": 114,
+      "selfDraw": false,
+      "seat": 0,
+      "prevailing": 0,
+      "lastCopy": false,
+      "robbing": false,
+      "replacement": false,
+      "lastWall": false
+    },
+    "pattern": "Big Three Dragons"
+  },
+  "ALL_HONORS": {
+    "input": {
+      "tiles": [108, 109, 112, 113, 114],
+      "melds": [
+        {
+          "tiles": [132, 133, 134],
+          "kind": "pung",
+          "exposed": true
+        },
+        {
+          "tiles": [128, 129, 130],
+          "kind": "pung",
+          "exposed": true
+        },
+        {
+          "tiles": [124, 125, 126],
+          "kind": "pung",
+          "exposed": true
+        }
+      ],
+      "winning": 114,
+      "selfDraw": false,
+      "seat": 0,
+      "prevailing": 0,
+      "lastCopy": false,
+      "robbing": false,
+      "replacement": false,
+      "lastWall": false
+    },
+    "pattern": "All Honors"
+  },
+  "DRAGON_PUNG": {
+    "input": {
+      "tiles": [4, 8, 76, 77, 78, 100, 101, 124, 125, 126, 0],
+      "melds": [
+        {
+          "tiles": [36, 40, 44],
+          "kind": "chow",
+          "exposed": true
+        }
+      ],
+      "winning": 0,
+      "selfDraw": false,
+      "seat": 0,
+      "prevailing": 0,
+      "lastCopy": false,
+      "robbing": false,
+      "replacement": false,
+      "lastWall": false
+    },
+    "pattern": "Dragon Pung"
+  },
+  "MIXED_DOUBLE_CHOW": {
+    "input": {
+      "tiles": [4, 8, 76, 77, 78, 100, 101, 124, 125, 126, 0],
+      "melds": [
+        {
+          "tiles": [36, 40, 44],
+          "kind": "chow",
+          "exposed": true
+        }
+      ],
+      "winning": 0,
+      "selfDraw": false,
+      "seat": 0,
+      "prevailing": 0,
+      "lastCopy": false,
+      "robbing": false,
+      "replacement": false,
+      "lastWall": false
+    },
+    "pattern": "Mixed Double Chow"
+  },
+  "TWO_CONCEALED_PUNGS": {
+    "input": {
+      "tiles": [4, 8, 76, 77, 78, 100, 101, 124, 125, 126, 0],
+      "melds": [
+        {
+          "tiles": [36, 40, 44],
+          "kind": "chow",
+          "exposed": true
+        }
+      ],
+      "winning": 0,
+      "selfDraw": false,
+      "seat": 0,
+      "prevailing": 0,
+      "lastCopy": false,
+      "robbing": false,
+      "replacement": false,
+      "lastWall": false
+    },
+    "pattern": "Two Concealed Pungs"
+  },
+  "PURE_STRAIGHT": {
+    "input": {
+      "tiles": [0, 1, 2, 4, 8, 12, 16, 20, 24, 28, 32, 33, 34, 3],
+      "melds": [],
+      "winning": 3,
+      "selfDraw": false,
+      "seat": 0,
+      "prevailing": 0,
+      "lastCopy": false,
+      "robbing": false,
+      "replacement": false,
+      "lastWall": false
+    },
+    "pattern": "Pure Straight"
+  },
+  "NINE_GATES": {
+    "input": {
+      "tiles": [0, 1, 2, 4, 8, 12, 16, 20, 24, 28, 32, 33, 34, 3],
+      "melds": [],
+      "winning": 3,
+      "selfDraw": false,
+      "seat": 0,
+      "prevailing": 0,
+      "lastCopy": false,
+      "robbing": false,
+      "replacement": false,
+      "lastWall": false
+    },
+    "pattern": "Nine Gates"
+  },
+  "TILE_HOG": {
+    "input": {
+      "tiles": [0, 1, 2, 4, 8, 12, 16, 20, 24, 28, 32, 33, 34, 3],
+      "melds": [],
+      "winning": 3,
+      "selfDraw": false,
+      "seat": 0,
+      "prevailing": 0,
+      "lastCopy": false,
+      "robbing": false,
+      "replacement": false,
+      "lastWall": false
+    },
+    "pattern": "Tile Hog"
+  },
+  "MIXED_SHIFTED_PUNGS": {
+    "input": {
+      "tiles": [12, 20, 88, 89, 90, 92, 93, 16],
+      "melds": [
+        {
+          "tiles": [21, 22, 23],
+          "kind": "pung",
+          "exposed": true
+        },
+        {
+          "tiles": [48, 49, 50],
+          "kind": "pung",
+          "exposed": true
+        }
+      ],
+      "winning": 16,
+      "selfDraw": false,
+      "seat": 0,
+      "prevailing": 0,
+      "lastCopy": false,
+      "robbing": false,
+      "replacement": false,
+      "lastWall": false
+    },
+    "pattern": "Mixed Shifted Pungs"
+  },
+  "CLOSED_WAIT": {
+    "input": {
+      "tiles": [12, 20, 88, 89, 90, 92, 93, 16],
+      "melds": [
+        {
+          "tiles": [21, 22, 23],
+          "kind": "pung",
+          "exposed": true
+        },
+        {
+          "tiles": [48, 49, 50],
+          "kind": "pung",
+          "exposed": true
+        }
+      ],
+      "winning": 16,
+      "selfDraw": false,
+      "seat": 0,
+      "prevailing": 0,
+      "lastCopy": false,
+      "robbing": false,
+      "replacement": false,
+      "lastWall": false
+    },
+    "pattern": "Closed Wait"
+  },
+  "MIDDLE_TILES": {
+    "input": {
+      "tiles": [12, 20, 88, 89, 90, 92, 93, 16],
+      "melds": [
+        {
+          "tiles": [21, 22, 23],
+          "kind": "pung",
+          "exposed": true
+        },
+        {
+          "tiles": [48, 49, 50],
+          "kind": "pung",
+          "exposed": true
+        }
+      ],
+      "winning": 16,
+      "selfDraw": false,
+      "seat": 0,
+      "prevailing": 0,
+      "lastCopy": false,
+      "robbing": false,
+      "replacement": false,
+      "lastWall": false
+    },
+    "pattern": "Middle Tiles"
+  },
+  "CHICKEN_HAND": {
+    "input": {
+      "tiles": [96, 100, 108, 109, 92],
+      "melds": [
+        {
+          "tiles": [0, 4, 8],
+          "kind": "chow",
+          "exposed": true
+        },
+        {
+          "tiles": [48, 52, 56],
+          "kind": "chow",
+          "exposed": true
+        },
+        {
+          "tiles": [64, 65, 66],
+          "kind": "pung",
+          "exposed": true
+        }
+      ],
+      "winning": 92,
+      "selfDraw": false,
+      "seat": 0,
+      "prevailing": 0,
+      "lastCopy": false,
+      "robbing": false,
+      "replacement": false,
+      "lastWall": false
+    },
+    "pattern": "Chicken Hand"
+  },
+  "BIG_FOUR_WINDS": {
+    "input": {
+      "tiles": [4, 5, 108, 109, 110],
+      "melds": [
+        {
+          "tiles": [112, 113, 114],
+          "kind": "pung",
+          "exposed": true
+        },
+        {
+          "tiles": [116, 117, 118],
+          "kind": "pung",
+          "exposed": true
+        },
+        {
+          "tiles": [120, 121, 122],
+          "kind": "pung",
+          "exposed": true
+        }
+      ],
+      "winning": 110,
+      "selfDraw": false,
+      "seat": 0,
+      "prevailing": 0,
+      "lastCopy": false,
+      "robbing": false,
+      "replacement": false,
+      "lastWall": false
+    },
+    "pattern": "Big Four Winds"
+  },
+  "HALF_FLUSH": {
+    "input": {
+      "tiles": [4, 5, 108, 109, 110],
+      "melds": [
+        {
+          "tiles": [112, 113, 114],
+          "kind": "pung",
+          "exposed": true
+        },
+        {
+          "tiles": [116, 117, 118],
+          "kind": "pung",
+          "exposed": true
+        },
+        {
+          "tiles": [120, 121, 122],
+          "kind": "pung",
+          "exposed": true
+        }
+      ],
+      "winning": 110,
+      "selfDraw": false,
+      "seat": 0,
+      "prevailing": 0,
+      "lastCopy": false,
+      "robbing": false,
+      "replacement": false,
+      "lastWall": false
+    },
+    "pattern": "Half Flush"
+  },
+  "ONE_VOIDED_SUIT": {
+    "input": {
+      "tiles": [4, 8, 40, 41, 0],
+      "melds": [
+        {
+          "tiles": [132, 133, 134],
+          "kind": "pung",
+          "exposed": true
+        },
+        {
+          "tiles": [128, 129, 130],
+          "kind": "pung",
+          "exposed": true
+        },
+        {
+          "tiles": [124, 125, 126],
+          "kind": "pung",
+          "exposed": true
+        }
+      ],
+      "winning": 0,
+      "selfDraw": false,
+      "seat": 0,
+      "prevailing": 0,
+      "lastCopy": false,
+      "robbing": false,
+      "replacement": false,
+      "lastWall": false
+    },
+    "pattern": "One Voided Suit"
+  },
+  "FOUR_KONGS": {
+    "input": {
+      "tiles": [108, 109],
+      "melds": [
+        {
+          "tiles": [4, 5, 6, 7],
+          "kind": "kong",
+          "exposed": false
+        },
+        {
+          "tiles": [8, 9, 10, 11],
+          "kind": "kong",
+          "exposed": true
+        },
+        {
+          "tiles": [52, 53, 54, 55],
+          "kind": "kong",
+          "exposed": true
+        },
+        {
+          "tiles": [96, 97, 98, 99],
+          "kind": "kong",
+          "exposed": true
+        }
+      ],
+      "winning": 109,
+      "selfDraw": false,
+      "seat": 0,
+      "prevailing": 0,
+      "lastCopy": false,
+      "robbing": false,
+      "replacement": false,
+      "lastWall": false
+    },
+    "pattern": "Four Kongs"
+  },
+  "CONCEALED_KONG": {
+    "input": {
+      "tiles": [108, 109],
+      "melds": [
+        {
+          "tiles": [4, 5, 6, 7],
+          "kind": "kong",
+          "exposed": false
+        },
+        {
+          "tiles": [8, 9, 10, 11],
+          "kind": "kong",
+          "exposed": true
+        },
+        {
+          "tiles": [52, 53, 54, 55],
+          "kind": "kong",
+          "exposed": true
+        },
+        {
+          "tiles": [96, 97, 98, 99],
+          "kind": "kong",
+          "exposed": true
+        }
+      ],
+      "winning": 109,
+      "selfDraw": false,
+      "seat": 0,
+      "prevailing": 0,
+      "lastCopy": false,
+      "robbing": false,
+      "replacement": false,
+      "lastWall": false
+    },
+    "pattern": "Concealed Kong"
+  },
+  "TRIPLE_PUNG": {
+    "input": {
+      "tiles": [68, 69, 72, 73, 74],
+      "melds": [
+        {
+          "tiles": [0, 1, 2],
+          "kind": "pung",
+          "exposed": true
+        },
+        {
+          "tiles": [32, 33, 34],
+          "kind": "pung",
+          "exposed": true
+        },
+        {
+          "tiles": [36, 37, 38],
+          "kind": "pung",
+          "exposed": true
+        }
+      ],
+      "winning": 74,
+      "selfDraw": false,
+      "seat": 0,
+      "prevailing": 0,
+      "lastCopy": false,
+      "robbing": false,
+      "replacement": false,
+      "lastWall": false
+    },
+    "pattern": "Triple Pung"
+  },
+  "ALL_TERMINALS": {
+    "input": {
+      "tiles": [68, 69, 72, 73, 74],
+      "melds": [
+        {
+          "tiles": [0, 1, 2],
+          "kind": "pung",
+          "exposed": true
+        },
+        {
+          "tiles": [32, 33, 34],
+          "kind": "pung",
+          "exposed": true
+        },
+        {
+          "tiles": [36, 37, 38],
+          "kind": "pung",
+          "exposed": true
+        }
+      ],
+      "winning": 74,
+      "selfDraw": false,
+      "seat": 0,
+      "prevailing": 0,
+      "lastCopy": false,
+      "robbing": false,
+      "replacement": false,
+      "lastWall": false
+    },
+    "pattern": "All Terminals"
+  },
+  "LITTLE_FOUR_WINDS": {
+    "input": {
+      "tiles": [8, 12, 108, 109, 4],
+      "melds": [
+        {
+          "tiles": [112, 113, 114],
+          "kind": "pung",
+          "exposed": true
+        },
+        {
+          "tiles": [116, 117, 118],
+          "kind": "pung",
+          "exposed": true
+        },
+        {
+          "tiles": [120, 121, 122],
+          "kind": "pung",
+          "exposed": true
+        }
+      ],
+      "winning": 4,
+      "selfDraw": false,
+      "seat": 2,
+      "prevailing": 1,
+      "lastCopy": false,
+      "robbing": false,
+      "replacement": false,
+      "lastWall": false
+    },
+    "pattern": "Little Four Winds"
+  },
+  "PREVALENT_WIND": {
+    "input": {
+      "tiles": [8, 12, 108, 109, 4],
+      "melds": [
+        {
+          "tiles": [112, 113, 114],
+          "kind": "pung",
+          "exposed": true
+        },
+        {
+          "tiles": [116, 117, 118],
+          "kind": "pung",
+          "exposed": true
+        },
+        {
+          "tiles": [120, 121, 122],
+          "kind": "pung",
+          "exposed": true
+        }
+      ],
+      "winning": 4,
+      "selfDraw": false,
+      "seat": 2,
+      "prevailing": 1,
+      "lastCopy": false,
+      "robbing": false,
+      "replacement": false,
+      "lastWall": false
+    },
+    "pattern": "Prevalent Wind"
+  },
+  "SEAT_WIND": {
+    "input": {
+      "tiles": [8, 12, 108, 109, 4],
+      "melds": [
+        {
+          "tiles": [112, 113, 114],
+          "kind": "pung",
+          "exposed": true
+        },
+        {
+          "tiles": [116, 117, 118],
+          "kind": "pung",
+          "exposed": true
+        },
+        {
+          "tiles": [120, 121, 122],
+          "kind": "pung",
+          "exposed": true
+        }
+      ],
+      "winning": 4,
+      "selfDraw": false,
+      "seat": 2,
+      "prevailing": 1,
+      "lastCopy": false,
+      "robbing": false,
+      "replacement": false,
+      "lastWall": false
+    },
+    "pattern": "Seat Wind"
+  },
+  "LITTLE_THREE_DRAGONS": {
+    "input": {
+      "tiles": [4, 8, 132, 133, 0],
+      "melds": [
+        {
+          "tiles": [40, 41, 42],
+          "kind": "pung",
+          "exposed": true
+        },
+        {
+          "tiles": [128, 129, 130],
+          "kind": "pung",
+          "exposed": true
+        },
+        {
+          "tiles": [124, 125, 126],
+          "kind": "pung",
+          "exposed": true
+        }
+      ],
+      "winning": 0,
+      "selfDraw": false,
+      "seat": 0,
+      "prevailing": 0,
+      "lastCopy": false,
+      "robbing": false,
+      "replacement": false,
+      "lastWall": false
+    },
+    "pattern": "Little Three Dragons"
+  },
+  "FOUR_CONCEALED_PUNGS": {
+    "input": {
+      "tiles": [4, 5, 6, 12, 13, 14, 52, 53, 54, 96, 97, 98, 124, 125],
+      "melds": [],
+      "winning": 125,
+      "selfDraw": false,
+      "seat": 0,
+      "prevailing": 0,
+      "lastCopy": false,
+      "robbing": false,
+      "replacement": false,
+      "lastWall": false
+    },
+    "pattern": "Four Concealed Pungs"
+  },
+  "SINGLE_WAIT": {
+    "input": {
+      "tiles": [4, 5, 6, 12, 13, 14, 52, 53, 54, 96, 97, 98, 124, 125],
+      "melds": [],
+      "winning": 125,
+      "selfDraw": false,
+      "seat": 0,
+      "prevailing": 0,
+      "lastCopy": false,
+      "robbing": false,
+      "replacement": false,
+      "lastWall": false
+    },
+    "pattern": "Single Wait"
+  },
+  "PURE_TERMINAL_CHOWS": {
+    "input": {
+      "tiles": [72, 76, 77, 80, 81, 88, 89, 96, 97, 100, 101, 104, 105, 73],
+      "melds": [],
+      "winning": 73,
+      "selfDraw": false,
+      "seat": 0,
+      "prevailing": 0,
+      "lastCopy": false,
+      "robbing": false,
+      "replacement": false,
+      "lastWall": false
+    },
+    "pattern": "Pure Terminal Chows"
+  },
+  "CONCEALED_HAND": {
+    "input": {
+      "tiles": [72, 76, 77, 80, 81, 88, 89, 96, 97, 100, 101, 104, 105, 73],
+      "melds": [],
+      "winning": 73,
+      "selfDraw": false,
+      "seat": 0,
+      "prevailing": 0,
+      "lastCopy": false,
+      "robbing": false,
+      "replacement": false,
+      "lastWall": false
+    },
+    "pattern": "Concealed Hand"
+  },
+  "QUADRUPLE_CHOW": {
+    "input": {
+      "tiles": [76, 77, 78, 80, 81, 82, 83, 84, 85, 86, 87, 108, 109, 79],
+      "melds": [],
+      "winning": 79,
+      "selfDraw": false,
+      "seat": 0,
+      "prevailing": 0,
+      "lastCopy": false,
+      "robbing": false,
+      "replacement": false,
+      "lastWall": false
+    },
+    "pattern": "Quadruple Chow"
+  },
+  "FOUR_PURE_SHIFTED_PUNGS": {
+    "input": {
+      "tiles": [16, 17, 108, 109, 18],
+      "melds": [
+        {
+          "tiles": [4, 5, 6],
+          "kind": "pung",
+          "exposed": true
+        },
+        {
+          "tiles": [8, 9, 10],
+          "kind": "pung",
+          "exposed": true
+        },
+        {
+          "tiles": [12, 13, 14],
+          "kind": "pung",
+          "exposed": true
+        }
+      ],
+      "winning": 18,
+      "selfDraw": false,
+      "seat": 0,
+      "prevailing": 0,
+      "lastCopy": false,
+      "robbing": false,
+      "replacement": false,
+      "lastWall": false
+    },
+    "pattern": "Four Pure Shifted Pungs"
+  },
+  "ALL_TERMINALS_AND_HONORS": {
+    "input": {
+      "tiles": [112, 113, 128, 129, 114],
+      "melds": [
+        {
+          "tiles": [0, 1, 2],
+          "kind": "pung",
+          "exposed": true
+        },
+        {
+          "tiles": [68, 69, 70],
+          "kind": "pung",
+          "exposed": true
+        },
+        {
+          "tiles": [116, 117, 118],
+          "kind": "pung",
+          "exposed": true
+        }
+      ],
+      "winning": 114,
+      "selfDraw": false,
+      "seat": 0,
+      "prevailing": 0,
+      "lastCopy": false,
+      "robbing": false,
+      "replacement": false,
+      "lastWall": false
+    },
+    "pattern": "All Terminals and Honors"
+  },
+  "THREE_SUITED_TERMINAL_CHOWS": {
+    "input": {
+      "tiles": [4, 8, 88, 89, 0],
+      "melds": [
+        {
+          "tiles": [24, 28, 32],
+          "kind": "chow",
+          "exposed": true
+        },
+        {
+          "tiles": [36, 40, 44],
+          "kind": "chow",
+          "exposed": true
+        },
+        {
+          "tiles": [60, 64, 68],
+          "kind": "chow",
+          "exposed": true
+        }
+      ],
+      "winning": 0,
+      "selfDraw": false,
+      "seat": 0,
+      "prevailing": 0,
+      "lastCopy": false,
+      "robbing": false,
+      "replacement": false,
+      "lastWall": false
+    },
+    "pattern": "Three-Suited Terminal Chows"
+  },
+  "ALL_FIVES": {
+    "input": {
+      "tiles": [8, 12, 88, 89, 17],
+      "melds": [
+        {
+          "tiles": [16, 20, 24],
+          "kind": "chow",
+          "exposed": true
+        },
+        {
+          "tiles": [52, 53, 54],
+          "kind": "pung",
+          "exposed": true
+        },
+        {
+          "tiles": [84, 90, 92],
+          "kind": "chow",
+          "exposed": true
+        }
+      ],
+      "winning": 17,
+      "selfDraw": false,
+      "seat": 0,
+      "prevailing": 0,
+      "lastCopy": false,
+      "robbing": false,
+      "replacement": false,
+      "lastWall": false
+    },
+    "pattern": "All Fives"
+  },
+  "LESSER_HONORS_AND_KNITTED_TILES": {
+    "input": {
+      "tiles": [0, 12, 24, 44, 56, 68, 76, 88, 108, 112, 116, 120, 132, 128],
+      "melds": [],
+      "winning": 128,
+      "selfDraw": false,
+      "seat": 0,
+      "prevailing": 0,
+      "lastCopy": false,
+      "robbing": false,
+      "replacement": false,
+      "lastWall": false
+    },
+    "pattern": "Lesser Honors and Knitted Tiles"
+  },
+  "BIG_THREE_WINDS": {
+    "input": {
+      "tiles": [0, 1, 52, 53, 2],
+      "melds": [
+        {
+          "tiles": [108, 109, 110],
+          "kind": "pung",
+          "exposed": true
+        },
+        {
+          "tiles": [112, 113, 114],
+          "kind": "pung",
+          "exposed": true
+        },
+        {
+          "tiles": [116, 117, 118],
+          "kind": "pung",
+          "exposed": true
+        }
+      ],
+      "winning": 2,
+      "selfDraw": false,
+      "seat": 1,
+      "prevailing": 0,
+      "lastCopy": false,
+      "robbing": false,
+      "replacement": false,
+      "lastWall": false
+    },
+    "pattern": "Big Three Winds"
+  },
+  "ALL_PUNGS": {
+    "input": {
+      "tiles": [0, 1, 52, 53, 2],
+      "melds": [
+        {
+          "tiles": [108, 109, 110],
+          "kind": "pung",
+          "exposed": true
+        },
+        {
+          "tiles": [112, 113, 114],
+          "kind": "pung",
+          "exposed": true
+        },
+        {
+          "tiles": [116, 117, 118],
+          "kind": "pung",
+          "exposed": true
+        }
+      ],
+      "winning": 2,
+      "selfDraw": false,
+      "seat": 1,
+      "prevailing": 0,
+      "lastCopy": false,
+      "robbing": false,
+      "replacement": false,
+      "lastWall": false
+    },
+    "pattern": "All Pungs"
+  },
+  "PUNG_OF_TERMINALS_OR_HONORS": {
+    "input": {
+      "tiles": [0, 1, 52, 53, 2],
+      "melds": [
+        {
+          "tiles": [108, 109, 110],
+          "kind": "pung",
+          "exposed": true
+        },
+        {
+          "tiles": [112, 113, 114],
+          "kind": "pung",
+          "exposed": true
+        },
+        {
+          "tiles": [116, 117, 118],
+          "kind": "pung",
+          "exposed": true
+        }
+      ],
+      "winning": 2,
+      "selfDraw": false,
+      "seat": 1,
+      "prevailing": 0,
+      "lastCopy": false,
+      "robbing": false,
+      "replacement": false,
+      "lastWall": false
+    },
+    "pattern": "Pung of Terminals or Honors"
+  },
+  "REVERSIBLE_TILES": {
+    "input": {
+      "tiles": [100, 101, 132, 133, 102],
+      "melds": [
+        {
+          "tiles": [36, 40, 44],
+          "kind": "chow",
+          "exposed": true
+        },
+        {
+          "tiles": [45, 48, 52],
+          "kind": "chow",
+          "exposed": true
+        },
+        {
+          "tiles": [88, 89, 90],
+          "kind": "pung",
+          "exposed": true
+        }
+      ],
+      "winning": 102,
+      "selfDraw": false,
+      "seat": 0,
+      "prevailing": 0,
+      "lastCopy": false,
+      "robbing": false,
+      "replacement": false,
+      "lastWall": false
+    },
+    "pattern": "Reversible Tiles"
+  },
+  "ALL_SIMPLES": {
+    "input": {
+      "tiles": [100, 101],
+      "melds": [
+        {
+          "tiles": [20, 24, 28],
+          "kind": "chow",
+          "exposed": true
+        },
+        {
+          "tiles": [40, 44, 48],
+          "kind": "chow",
+          "exposed": true
+        },
+        {
+          "tiles": [49, 52, 56],
+          "kind": "chow",
+          "exposed": true
+        },
+        {
+          "tiles": [88, 89, 90],
+          "kind": "pung",
+          "exposed": true
+        }
+      ],
+      "winning": 101,
+      "selfDraw": false,
+      "seat": 0,
+      "prevailing": 0,
+      "lastCopy": false,
+      "robbing": false,
+      "replacement": false,
+      "lastWall": false
+    },
+    "pattern": "All Simples"
+  },
+  "MELDED_HAND": {
+    "input": {
+      "tiles": [100, 101],
+      "melds": [
+        {
+          "tiles": [20, 24, 28],
+          "kind": "chow",
+          "exposed": true
+        },
+        {
+          "tiles": [40, 44, 48],
+          "kind": "chow",
+          "exposed": true
+        },
+        {
+          "tiles": [49, 52, 56],
+          "kind": "chow",
+          "exposed": true
+        },
+        {
+          "tiles": [88, 89, 90],
+          "kind": "pung",
+          "exposed": true
+        }
+      ],
+      "winning": 101,
+      "selfDraw": false,
+      "seat": 0,
+      "prevailing": 0,
+      "lastCopy": false,
+      "robbing": false,
+      "replacement": false,
+      "lastWall": false
+    },
+    "pattern": "Melded Hand"
+  },
+  "TWO_DRAGON_PUNGS": {
+    "input": {
+      "tiles": [48, 49, 112, 113, 114],
+      "melds": [
+        {
+          "tiles": [108, 109, 110],
+          "kind": "pung",
+          "exposed": true
+        },
+        {
+          "tiles": [132, 133, 134],
+          "kind": "pung",
+          "exposed": true
+        },
+        {
+          "tiles": [128, 129, 130],
+          "kind": "pung",
+          "exposed": true
+        }
+      ],
+      "winning": 114,
+      "selfDraw": false,
+      "seat": 1,
+      "prevailing": 0,
+      "lastCopy": false,
+      "robbing": false,
+      "replacement": false,
+      "lastWall": false
+    },
+    "pattern": "Two Dragon Pungs"
+  },
+  "ALL_CHOWS": {
+    "input": {
+      "tiles": [8, 20, 28, 32, 36, 48, 60, 76, 88, 100, 29],
+      "melds": [
+        {
+          "tiles": [80, 84, 89],
+          "kind": "chow",
+          "exposed": true
+        }
+      ],
+      "winning": 29,
+      "selfDraw": false,
+      "seat": 0,
+      "prevailing": 0,
+      "lastCopy": false,
+      "robbing": false,
+      "replacement": false,
+      "lastWall": false
+    },
+    "pattern": "All Chows"
+  },
+  "KNITTED_STRAIGHT": {
+    "input": {
+      "tiles": [8, 20, 28, 32, 36, 48, 60, 76, 88, 100, 29],
+      "melds": [
+        {
+          "tiles": [80, 84, 89],
+          "kind": "chow",
+          "exposed": true
+        }
+      ],
+      "winning": 29,
+      "selfDraw": false,
+      "seat": 0,
+      "prevailing": 0,
+      "lastCopy": false,
+      "robbing": false,
+      "replacement": false,
+      "lastWall": false
+    },
+    "pattern": "Knitted Straight"
+  },
+  "SEVEN_PAIRS": {
+    "input": {
+      "tiles": [76, 77, 78, 79, 84, 85, 92, 93, 100, 101, 128, 129, 130, 131],
+      "melds": [],
+      "winning": 131,
+      "selfDraw": false,
+      "seat": 0,
+      "prevailing": 0,
+      "lastCopy": false,
+      "robbing": false,
+      "replacement": false,
+      "lastWall": false
+    },
+    "pattern": "Seven Pairs"
+  },
+  "ALL_GREEN": {
+    "input": {
+      "tiles": [76, 77, 78, 79, 84, 85, 92, 93, 100, 101, 128, 129, 130, 131],
+      "melds": [],
+      "winning": 131,
+      "selfDraw": false,
+      "seat": 0,
+      "prevailing": 0,
+      "lastCopy": false,
+      "robbing": false,
+      "replacement": false,
+      "lastWall": false
+    },
+    "pattern": "All Green"
+  },
+  "ALL_EVEN_PUNGS": {
+    "input": {
+      "tiles": [48, 49, 50, 92, 93, 94, 28, 29, 30, 40, 41],
+      "melds": [
+        {
+          "tiles": [4, 5, 6],
+          "kind": "pung",
+          "exposed": true
+        }
+      ],
+      "winning": 41,
+      "selfDraw": false
+    },
+    "pattern": "All Even Pungs"
+  },
+  "FOUR_PURE_SHIFTED_CHOWS": {
+    "input": {
+      "tiles": [0, 4, 8, 5, 9, 12, 10, 13, 16, 14, 17, 20, 64, 65],
+      "melds": [],
+      "winning": 65,
+      "selfDraw": false
+    },
+    "pattern": "Four Pure Shifted Chows"
+  },
+  "THREE_KONGS": {
+    "input": {
+      "tiles": [20, 24, 28, 108, 109],
+      "melds": [
+        {
+          "tiles": [0, 1, 2, 3],
+          "kind": "kong",
+          "exposed": true
+        },
+        {
+          "tiles": [44, 45, 46, 47],
+          "kind": "kong",
+          "exposed": true
+        },
+        {
+          "tiles": [88, 89, 90, 91],
+          "kind": "kong",
+          "exposed": true
+        }
+      ],
+      "winning": 109,
+      "selfDraw": false
+    },
+    "pattern": "Three Kongs"
+  },
+  "FULL_FLUSH": {
+    "input": {
+      "tiles": [9, 12, 16, 20, 24, 28, 32, 33, 34, 17, 18],
+      "melds": [
+        {
+          "tiles": [0, 4, 8],
+          "kind": "chow",
+          "exposed": true
+        }
+      ],
+      "winning": 18,
+      "selfDraw": false
+    },
+    "pattern": "Full Flush"
+  },
+  "PURE_TRIPLE_CHOW": {
+    "input": {
+      "tiles": [1, 5, 9, 2, 6, 10, 56, 60, 64, 88, 89],
+      "melds": [
+        {
+          "tiles": [0, 4, 8],
+          "kind": "chow",
+          "exposed": true
+        }
+      ],
+      "winning": 89,
+      "selfDraw": false
+    },
+    "pattern": "Pure Triple Chow"
+  },
+  "PURE_SHIFTED_PUNGS": {
+    "input": {
+      "tiles": [8, 9, 10, 12, 13, 14, 56, 60, 64, 88, 89],
+      "melds": [
+        {
+          "tiles": [4, 5, 6],
+          "kind": "pung",
+          "exposed": true
+        }
+      ],
+      "winning": 89,
+      "selfDraw": false
+    },
+    "pattern": "Pure Shifted Pungs"
+  },
+  "UPPER_TILES": {
+    "input": {
+      "tiles": [64, 65, 66, 104, 105, 106, 27, 28, 32, 100, 101],
+      "melds": [
+        {
+          "tiles": [24, 25, 26],
+          "kind": "pung",
+          "exposed": true
+        }
+      ],
+      "winning": 101,
+      "selfDraw": false
+    },
+    "pattern": "Upper Tiles"
+  },
+  "LOWER_TILES": {
+    "input": {
+      "tiles": [40, 41, 42, 80, 81, 82, 3, 4, 8, 76, 77],
+      "melds": [
+        {
+          "tiles": [0, 1, 2],
+          "kind": "pung",
+          "exposed": true
+        }
+      ],
+      "winning": 77,
+      "selfDraw": false
+    },
+    "pattern": "Lower Tiles"
+  },
+  "PURE_SHIFTED_CHOWS": {
+    "input": {
+      "tiles": [5, 9, 12, 10, 13, 16, 60, 64, 68, 88, 89],
+      "melds": [
+        {
+          "tiles": [0, 4, 8],
+          "kind": "chow",
+          "exposed": true
+        }
+      ],
+      "winning": 89,
+      "selfDraw": false
+    },
+    "pattern": "Pure Shifted Chows"
+  },
+  "THREE_CONCEALED_PUNGS": {
+    "input": {
+      "tiles": [4, 5, 6, 48, 49, 50, 92, 93, 94, 24, 28, 32, 52, 53],
+      "melds": [],
+      "winning": 53,
+      "selfDraw": false
+    },
+    "pattern": "Three Concealed Pungs"
+  },
+  "UPPER_FOUR": {
+    "input": {
+      "tiles": [56, 60, 64, 92, 96, 100, 32, 33, 34, 61, 62],
+      "melds": [
+        {
+          "tiles": [20, 24, 28],
+          "kind": "chow",
+          "exposed": true
+        }
+      ],
+      "winning": 62,
+      "selfDraw": false
+    },
+    "pattern": "Upper Four"
+  },
+  "LOWER_FOUR": {
+    "input": {
+      "tiles": [40, 44, 48, 76, 80, 84, 36, 37, 38, 85, 86],
+      "melds": [
+        {
+          "tiles": [0, 4, 8],
+          "kind": "chow",
+          "exposed": true
+        }
+      ],
+      "winning": 86,
+      "selfDraw": false
+    },
+    "pattern": "Lower Four"
+  },
+  "MIXED_STRAIGHT": {
+    "input": {
+      "tiles": [48, 52, 56, 96, 100, 104, 5, 6, 7, 108, 109],
+      "melds": [
+        {
+          "tiles": [0, 4, 8],
+          "kind": "chow",
+          "exposed": true
+        }
+      ],
+      "winning": 109,
+      "selfDraw": false
+    },
+    "pattern": "Mixed Straight"
+  },
+  "MIXED_TRIPLE_CHOW": {
+    "input": {
+      "tiles": [36, 40, 44, 72, 76, 80, 24, 28, 32, 52, 53],
+      "melds": [
+        {
+          "tiles": [0, 4, 8],
+          "kind": "chow",
+          "exposed": true
+        }
+      ],
+      "winning": 53,
+      "selfDraw": false
+    },
+    "pattern": "Mixed Triple Chow"
+  },
+  "LAST_TILE_DRAW": {
+    "input": {
+      "tiles": [48, 52, 56, 96, 100, 104, 5, 6, 7, 108, 109],
+      "melds": [
+        {
+          "tiles": [0, 4, 8],
+          "kind": "chow",
+          "exposed": true
+        }
+      ],
+      "winning": 109,
+      "selfDraw": true,
+      "lastWall": true
+    },
+    "pattern": "Last Tile Draw"
+  },
+  "LAST_TILE_CLAIM": {
+    "input": {
+      "tiles": [48, 52, 56, 96, 100, 104, 5, 6, 7, 108, 109],
+      "melds": [
+        {
+          "tiles": [0, 4, 8],
+          "kind": "chow",
+          "exposed": true
+        }
+      ],
+      "winning": 109,
+      "selfDraw": false,
+      "lastWall": true
+    },
+    "pattern": "Last Tile Claim"
+  },
+  "OUT_WITH_REPLACEMENT_TILE": {
+    "input": {
+      "tiles": [48, 52, 56, 96, 100, 104, 5, 6, 7, 108, 109],
+      "melds": [
+        {
+          "tiles": [0, 4, 8],
+          "kind": "chow",
+          "exposed": true
+        }
+      ],
+      "winning": 109,
+      "selfDraw": true,
+      "replacement": true
+    },
+    "pattern": "Out with Replacement Tile"
+  },
+  "TWO_CONCEALED_KONGS": {
+    "input": {
+      "tiles": [88, 92, 96, 20, 24, 28, 108, 109],
+      "melds": [
+        {
+          "tiles": [0, 1, 2, 3],
+          "kind": "kong",
+          "exposed": false
+        },
+        {
+          "tiles": [44, 45, 46, 47],
+          "kind": "kong",
+          "exposed": false
+        }
+      ],
+      "winning": 109,
+      "selfDraw": false
+    },
+    "pattern": "Two Concealed Kongs"
+  },
+  "MIXED_SHIFTED_CHOWS": {
+    "input": {
+      "tiles": [40, 44, 48, 80, 84, 88, 32, 33, 34, 108, 109],
+      "melds": [
+        {
+          "tiles": [0, 4, 8],
+          "kind": "chow",
+          "exposed": true
+        }
+      ],
+      "winning": 109,
+      "selfDraw": false
+    },
+    "pattern": "Mixed Shifted Chows"
+  },
+  "ALL_TYPES": {
+    "input": {
+      "tiles": [48, 52, 56, 96, 100, 104, 108, 109, 110, 124, 125],
+      "melds": [
+        {
+          "tiles": [0, 4, 8],
+          "kind": "chow",
+          "exposed": true
+        }
+      ],
+      "winning": 125,
+      "selfDraw": false
+    },
+    "pattern": "All Types"
+  },
+  "OUTSIDE_HAND": {
+    "input": {
+      "tiles": [60, 64, 68, 104, 105, 106, 108, 109, 110, 124, 125],
+      "melds": [
+        {
+          "tiles": [0, 4, 8],
+          "kind": "chow",
+          "exposed": true
+        }
+      ],
+      "winning": 125,
+      "selfDraw": false
+    },
+    "pattern": "Outside Hand"
+  },
+  "FULLY_CONCEALED_HAND": {
+    "input": {
+      "tiles": [0, 4, 8, 48, 52, 56, 96, 100, 104, 5, 6, 7, 108, 109],
+      "melds": [],
+      "winning": 109,
+      "selfDraw": true
+    },
+    "pattern": "Fully Concealed Hand"
+  },
+  "TWO_MELDED_KONGS": {
+    "input": {
+      "tiles": [88, 92, 96, 20, 24, 28, 108, 109],
+      "melds": [
+        {
+          "tiles": [0, 1, 2, 3],
+          "kind": "kong",
+          "exposed": true
+        },
+        {
+          "tiles": [44, 45, 46, 47],
+          "kind": "kong",
+          "exposed": true
+        }
+      ],
+      "winning": 109,
+      "selfDraw": false
+    },
+    "pattern": "Two Melded Kongs"
+  },
+  "LAST_TILE": {
+    "input": {
+      "tiles": [48, 52, 56, 96, 100, 104, 5, 6, 7, 108, 109],
+      "melds": [
+        {
+          "tiles": [0, 4, 8],
+          "kind": "chow",
+          "exposed": true
+        }
+      ],
+      "winning": 109,
+      "selfDraw": false,
+      "lastCopy": true
+    },
+    "pattern": "Last Tile"
+  },
+  "DOUBLE_PUNG": {
+    "input": {
+      "tiles": [40, 41, 42, 92, 96, 100, 0, 7, 8, 108, 109],
+      "melds": [
+        {
+          "tiles": [4, 5, 6],
+          "kind": "pung",
+          "exposed": true
+        }
+      ],
+      "winning": 109,
+      "selfDraw": false
+    },
+    "pattern": "Double Pung"
+  },
+  "PURE_DOUBLE_CHOW": {
+    "input": {
+      "tiles": [1, 5, 9, 52, 56, 60, 96, 100, 104, 108, 109],
+      "melds": [
+        {
+          "tiles": [0, 4, 8],
+          "kind": "chow",
+          "exposed": true
+        }
+      ],
+      "winning": 109,
+      "selfDraw": false
+    },
+    "pattern": "Pure Double Chow"
+  },
+  "SHORT_STRAIGHT": {
+    "input": {
+      "tiles": [12, 16, 20, 52, 56, 60, 96, 100, 104, 108, 109],
+      "melds": [
+        {
+          "tiles": [0, 4, 8],
+          "kind": "chow",
+          "exposed": true
+        }
+      ],
+      "winning": 109,
+      "selfDraw": false
+    },
+    "pattern": "Short Straight"
+  },
+  "TWO_TERMINAL_CHOWS": {
+    "input": {
+      "tiles": [24, 28, 32, 52, 56, 60, 96, 100, 104, 108, 109],
+      "melds": [
+        {
+          "tiles": [0, 4, 8],
+          "kind": "chow",
+          "exposed": true
+        }
+      ],
+      "winning": 109,
+      "selfDraw": false
+    },
+    "pattern": "Two Terminal Chows"
+  },
+  "MELDED_KONG": {
+    "input": {
+      "tiles": [8, 12, 16, 52, 56, 60, 96, 100, 104, 108, 109],
+      "melds": [
+        {
+          "tiles": [0, 1, 2, 3],
+          "kind": "kong",
+          "exposed": true
+        }
+      ],
+      "winning": 109,
+      "selfDraw": false
+    },
+    "pattern": "Melded Kong"
+  },
+  "NO_HONORS": {
+    "input": {
+      "tiles": [48, 52, 56, 96, 100, 104, 5, 6, 7, 53, 54],
+      "melds": [
+        {
+          "tiles": [0, 4, 8],
+          "kind": "chow",
+          "exposed": true
+        }
+      ],
+      "winning": 54,
+      "selfDraw": false
+    },
+    "pattern": "No Honors"
+  },
+  "EDGE_WAIT": {
+    "input": {
+      "tiles": [108, 109, 36, 40, 44],
+      "melds": [
+        {
+          "tiles": [12, 16, 20],
+          "kind": "chow",
+          "exposed": true
+        },
+        {
+          "tiles": [52, 53, 54],
+          "kind": "pung",
+          "exposed": true
+        },
+        {
+          "tiles": [96, 100, 104],
+          "kind": "chow",
+          "exposed": true
+        }
+      ],
+      "winning": 44,
+      "selfDraw": false
+    },
+    "pattern": "Edge Wait"
+  },
+  "SELF_DRAWN": {
+    "input": {
+      "tiles": [48, 52, 56, 96, 100, 104, 5, 6, 7, 108, 109],
+      "melds": [
+        {
+          "tiles": [0, 4, 8],
+          "kind": "chow",
+          "exposed": true
+        }
+      ],
+      "winning": 109,
+      "selfDraw": true
+    },
+    "pattern": "Self-drawn"
+  },
+  "FLOWER_TILES": {
+    "input": {
+      "tiles": [48, 52, 56, 96, 100, 104, 5, 6, 7, 108, 109],
+      "melds": [
+        {
+          "tiles": [0, 4, 8],
+          "kind": "chow",
+          "exposed": true
+        }
+      ],
+      "winning": 109,
+      "selfDraw": false,
+      "flowers": 3
+    },
+    "pattern": "Flower Tiles"
+  }
+}

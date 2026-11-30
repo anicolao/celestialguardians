@@ -1,0 +1,30 @@
+# Development and local verification
+
+Use Bun 1.3.10, Java 21 or later for the Firebase emulators, and Playwright's pinned browsers. Node 22 or later is recommended for Firebase CLI tooling. Production is a static SvelteKit build; no Cloud Functions or application server is deployed.
+
+```sh
+bun install --frozen-lockfile
+bun x playwright install chromium firefox webkit
+bun run check
+bun run test:engine
+bun run test:backend
+bun run test:e2e
+bun run test:e2e:cross-browser
+bun run build
+```
+
+The backend/E2E runners start isolated demo emulators and stop them on completion. The browser runner also starts the app. Do not run these suites at the same time: both use the same isolated demo database and their setup clears test documents. Backend permission-denial logs are expected for negative cases; test results determine success.
+
+For interactive online development, run `bun run emulators` and `bun run dev:emulators` in two terminals. The app is at `http://127.0.0.1:5199/`, Auth at `127.0.0.1:19299`, and Firestore at `127.0.0.1:18299`. The demo project ID is `demo-celestialguardians`. The emulator UI is disabled. The CLI also uses its standard local hub ports; do not run another emulator stack on them simultaneously.
+
+`Practice locally` works without Firebase and stores its transcript in session storage. Reloading the practice route restores that session. Human seats in online games use persistent anonymous Firebase identity. Browsers in separate profiles or origins do not share that identity.
+
+A system Java runtime on PATH or `JAVA_HOME` is sufficient. For a locally downloaded macOS JRE, the wrapper also recognizes ignored `tmp/tools/jre/Contents/Home`. No developer-specific symlink is committed.
+
+To configure production, enable anonymous Firebase Auth and Firestore in a dedicated Celestial Guardians project, authorize the intended app origin, deploy `firestore.rules`, and supply the four public `VITE_FIREBASE_*` values shown in `.env.example`. Set `VITE_USE_FIREBASE_EMULATORS=false`. Never use Admin SDK credentials in the frontend. Production provisioning and catalogue registration have not been performed by this implementation PR.
+
+Use `PUBLIC_BASE_PATH=/celestialguardians/review bun run build` followed by `bun scripts/check-static.ts` to verify a repository-prefix build. CI uploads the resulting static directory for review. Download the artifact and serve it with the appropriate prefix; it contains no production Firebase configuration unless configured in the build environment.
+
+Visual baselines are separated by operating system and browser. Ubuntu 24.04 CI is the canonical environment; macOS baselines support local review. A dedicated workflow dispatch input explicitly regenerates Linux baselines for review. Missing baselines fail normal CI. Download and visually inspect the generated images before committing them; never auto-accept changes. See `E2E_GUIDE.md` for required evidence and the 2,000 ms per-condition limit.
+
+The Gameroom catalogue protocol is already implemented: `table`, `launch=create|join`, `name`. A guest arriving first waits for the exact host-created code. Register the deployed `/play/` URL as an integrated catalogue application only after production configuration and assets are verified. The game does not consume a Gameroom UID or use names to authorize a seat.

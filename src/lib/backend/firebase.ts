@@ -1,0 +1,38 @@
+import { initializeApp, getApps } from 'firebase/app';
+import { getAuth, connectAuthEmulator, signInAnonymously } from 'firebase/auth';
+import { getFirestore, connectFirestoreEmulator } from 'firebase/firestore';
+let connection: ReturnType<typeof connect> | undefined;
+async function connect() {
+  const emulator = import.meta.env.VITE_USE_FIREBASE_EMULATORS === 'true';
+  const config = emulator
+    ? {
+        apiKey: 'demo-key',
+        projectId: 'demo-celestialguardians',
+        appId: 'demo-app',
+        authDomain: 'localhost',
+      }
+    : {
+        apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
+        projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
+        appId: import.meta.env.VITE_FIREBASE_APP_ID,
+        authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
+      };
+  if (!config.apiKey || !config.projectId || !config.appId)
+    throw Error('Configure this game’s Firebase connection or start emulator mode. See README.');
+  const app = getApps()[0] ?? initializeApp(config),
+    auth = getAuth(app),
+    db = getFirestore(app);
+  if (emulator) {
+    connectAuthEmulator(auth, 'http://127.0.0.1:19299', { disableWarnings: true });
+    connectFirestoreEmulator(db, '127.0.0.1', 18299);
+  }
+  await auth.authStateReady();
+  if (!auth.currentUser) await signInAnonymously(auth);
+  return { auth, db, uid: auth.currentUser!.uid, emulator };
+}
+export function firebase() {
+  return (connection ??= connect().catch((e) => {
+    connection = undefined;
+    throw e;
+  }));
+}

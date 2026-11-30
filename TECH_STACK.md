@@ -1,6 +1,6 @@
 # Technical approach
 
-**Status:** implementation plan, November 30, 2026. Only design documents and initial art exist. Proposed paths, scripts, ports, and schemas below are contracts for the scaffold, not claims about working code.
+**Status:** implemented prototype-v1, November 30, 2026. This document records the architecture contract. [README.md](README.md) and [development notes](docs/development.md) contain executable commands and current configuration; [scoring notes](docs/scoring.md) identify the pinned baseline and upstream changes. Production provisioning remains a deployment task.
 
 ## Platform and reference projects
 
@@ -16,13 +16,13 @@
 | Verification | Bun test, rules-unit-testing, Firebase emulators, Playwright | Engine, backend, browser, and visual verification |
 | Art processing | Sharp in build scripts | Lossless sources, reviewed crops, web derivatives |
 
-Match the sibling projects' toolchain family and pin compatible versions during scaffolding; do not assume their installed versions are the latest. Provision a separate Firebase project for Celestial Guardians. Reuse neither sibling credentials nor game collections. Firebase client configuration is public configuration; service-account keys never belong in this repository or browser bundle.
+The committed package manifest and Bun lockfile pin the sibling toolchain family; do not assume their installed versions are the latest. Provision a separate Firebase project for Celestial Guardians. Reuse neither sibling credentials nor game collections. Firebase client configuration is public configuration; service-account keys never belong in this repository or browser bundle.
 
 Reference implementation details were inspected locally:
 
-- [Hell's Bells architecture](../hellsbells/docs/architecture.md), [repository](../hellsbells/src/lib/backend/repository.ts), and [launch parser](../hellsbells/src/lib/backend/launch.ts): deterministic peer replay, revisions, anonymous identities, invitations, and trusted-table limitations.
-- [Higher Powers](../heavensgate/README.md) and its [tile component](../heavensgate/src/lib/components/Tile.svelte): shared components, responsive tabletop interactions, and visual review. Its Realtime Database live-draft layer is not required here; uncommitted Mahjong selections stay local.
-- [Gameroom launch builder](../gameroom/src/lib/launch.ts) and [catalogue parser](../gameroom/src/lib/catalog.ts): the actual integrated launch contract.
+- [Hell's Bells architecture](https://github.com/anicolao/hellsbells/blob/main/docs/architecture.md), [repository](https://github.com/anicolao/hellsbells/blob/main/src/lib/backend/repository.ts), and [launch parser](https://github.com/anicolao/hellsbells/blob/main/src/lib/backend/launch.ts): deterministic peer replay, revisions, anonymous identities, invitations, and trusted-table limitations.
+- [Higher Powers](https://github.com/anicolao/higherpowers/blob/main/README.md) and its [tile component](https://github.com/anicolao/higherpowers/blob/main/src/lib/components/Tile.svelte): shared components, responsive tabletop interactions, and visual review. Its Realtime Database live-draft layer is not required here; uncommitted Mahjong selections stay local.
+- [Gameroom launch builder](https://github.com/anicolao/gameroom/blob/main/src/lib/launch.ts) and [catalogue parser](https://github.com/anicolao/gameroom/blob/main/src/lib/catalog.ts): the actual integrated launch contract.
 
 ## Authority and information model
 
@@ -59,7 +59,7 @@ Pin one MCR edition before coding scoring, starting from the references in speci
 
 Settlement follows specification §8: self draw costs each loser `S + 8`; discard win costs the discarder `S + 8` and the other two players `8` each. Flower points enter S but do not satisfy the qualifying threshold. All score deltas sum to zero.
 
-Version a `prototype-v1` rules profile containing every provisional default in specification §12, plus the flower, short-wall, dealer-opening, exposure-history, and guardian timing defaults in §§5–7. Every event identifies the effective engine/rules profile through immutable game metadata. Changing a default creates a new profile rather than changing an old replay.
+Version a `prototype-v1` rules profile containing every provisional default in specification §12, plus the flower, short-wall, dealer-opening, exposure-history, and guardian timing defaults in §§5–7. Every event identifies the effective engine/rules profile through immutable game metadata. Schema version 1 and prototype-v1 jointly pin this initial engine interpretation. Changing a default creates a new profile rather than changing an old replay.
 
 ## Firestore persistence contract
 
@@ -123,7 +123,7 @@ The static site must work under both root and nested PR paths, including direct 
 
 ## Verification and delivery contract
 
-Required scripts once scaffolded: `check`, `test:engine`, `test:backend`, `test:e2e`, `build`, `dev`, `emulators`, and `dev:emulators`. Commit explicit development/emulator ports, a `demo-` project ID, emulator-only configuration, pinned browser versions, and one documented clean command to launch the E2E stack. Tests must fail closed if accidentally pointed at production.
+Implemented verification and development scripts: `check`, `test:engine`, `test:backend`, `test:e2e`, `build`, `dev`, `emulators`, and `dev:emulators`. Development ports, the `demo-celestialguardians` project ID, emulator-only configuration and pinned browser versions are committed; `bun run test:e2e` starts the complete E2E stack. Tests must fail closed if accidentally pointed at production.
 
 Engine tests cover every fan with independent expected fixtures, exclusions, all powers/rules, the 192-pair matrix, all 256 guardian combinations in generated match coverage, conservation, short walls, provenance, deterministic replay, and zero-sum settlement. Property tests record seeds and shrink failures to reproducible command sequences. Backend tests enforce permission and race contracts. [E2E_GUIDE.md](E2E_GUIDE.md) specifies browser acceptance, screenshot evidence, and failure artifacts.
 

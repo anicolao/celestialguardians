@@ -1,8 +1,8 @@
 # Celestial Guardians E2E testing guide
 
-**Status:** required implementation and release contract. The application, helper, and scripts described here have not been implemented yet.
+**Status:** implemented testing infrastructure and ongoing release contract. The application, unified helper and runners exist. Emulator-backed multiplayer scenarios cover joining and complete matches; `/lab/` scenarios separately exercise production power controls with deterministic local fixtures. The full matrix below remains the acceptance standard for extending coverage.
 
-Adapted from [the food project's E2E guide](../../food/E2E_GUIDE.md). Preserve its unified step API, deterministic runs, strict visual comparison, condition-based waits, and 2,000 ms maximum per condition. Customize the scenarios and evidence for four-seat Mahjong, anonymous identities, the trusted-client model, and Firestore concurrency.
+Adapted from [the food project's E2E guide](https://github.com/anicolao/food/blob/main/E2E_GUIDE.md). Preserve its unified step API, deterministic runs, strict visual comparison, condition-based waits, and 2,000 ms maximum per condition. Customize the scenarios and evidence for four-seat Mahjong, anonymous identities, the trusted-client model, and Firestore concurrency.
 
 ## What E2E establishes
 
@@ -39,9 +39,9 @@ tests/e2e/
 
 Each scenario has one directory, a descriptive spec, generated README, and committed baseline images. Runtime traces, actual images, diffs, console logs, and network failures belong in ignored test-result artifacts, uploaded by CI.
 
-Implement `TestStepHelper` as a single API that owns numbered filenames, verification execution, screenshot comparison, attachments, and documentation. Never maintain filenames or counters manually. Register metadata once; each step records its description and verifications, waits for their real conditions, compares its screenshot, then records the result. `generateDocs()` produces the README from those same steps, including actual pass/fail status. Failure documentation must never describe a failed assertion as verified.
+`TestStepHelper` implements a single API that owns numbered filenames, verification execution, screenshot comparison, attachments, and documentation. Never maintain filenames or counters manually. Register metadata once; each step records its description and verifications, waits for their real conditions, compares its screenshot, then records the result. `generateDocs()` produces the README from those same steps, including actual pass/fail status. Failure documentation must never describe a failed assertion as verified.
 
-Proposed usage, to be made executable with the helper:
+The implemented helper supports this usage:
 
 ```typescript
 import { test, expect } from '@playwright/test';
@@ -131,6 +131,12 @@ The scaffold must implement these script names and document exact prerequisites 
 | `bun run test:e2e:update` | Explicit local baseline regeneration in the pinned environment, followed by review |
 | `bun run build` | Static production build; CI additionally serves and verifies a nested-prefix build |
 
-These commands are planned; no `package.json` exists yet. The eventual runner must give one clean reproducible entry point rather than requiring undocumented background servers.
+These scripts are implemented in `package.json`. The backend and browser runners launch isolated emulators; the browser runner also starts the app. Do not run the suites concurrently, as each isolates its database at setup.
 
 CI must retain revision, seed, rules profile, browser/emulator versions, generated step reports, canonical screenshots, traces, diffs, and console/network errors for failures. Report the exact suites run and any untested limitations. Release requires passing type/build/engine/backend checks, canonical visual and full-match E2E, and cross-browser functional checks. A clean run must not contain unexplained skips, console exceptions, failed asset loads, or automatically updated baselines.
+
+## Current suite boundaries
+
+`001-reference` verifies the catalogue, scorer and mobile gallery. `002-lobby` exercises guest-first concurrent Gameroom launches with independent anonymous identities. `003-full-match` drives four human contexts through the actual online table. `004-mystics` exercises all twelve production power interfaces and all sixteen guardian displays/draw paths in the explicit local lab. Lab scenarios use the real table, player projection and reducer, but do not claim to verify Firestore delivery. Engine tests supply the full 192-pair and 256-match matrices; backend tests independently verify authorization, concurrent commits and server-clock claim deadlines.
+
+The local lab supplements multiplayer acceptance; it never replaces the four-human full-match scenario. Additional fault-injection, touch-device and accessibility cases in the matrix remain required whenever the corresponding behavior changes.
