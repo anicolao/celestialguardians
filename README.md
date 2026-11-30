@@ -52,7 +52,7 @@ bun run build
 
 Backend and browser commands start/stop isolated emulators; browser commands also start the app. Do not run those suites concurrently because test setup clears their shared demo database. Engine coverage includes all 81 fan, the 192 mystic/guardian activation pairings, all 256 guardian combinations through complete matches, conservation, claim priority, replay, payments and provisional rulings. Retained upstream scoring regressions supplement project-specific expected fixtures. Browser suites distinguish emulator-backed multiplayer acceptance from isolated lab interaction tests.
 
-See [E2E_GUIDE.md](E2E_GUIDE.md) for strict screenshot comparison, unified step evidence and the 2,000 ms maximum per UI condition. Full-match tests have a larger overall budget for their many bounded actions. [Development notes](docs/development.md) explain pinned tools, ports, visual baselines and nested-prefix static builds. CI uploads browser evidence and a reviewable static build.
+See [initial validation and coverage boundaries](docs/validation.md) for the recorded checks. See [E2E_GUIDE.md](E2E_GUIDE.md) for strict screenshot comparison, unified step evidence and the 2,000 ms maximum per UI condition. Full-match tests have a larger overall budget for their many bounded actions. [Development notes](docs/development.md) explain pinned tools, ports, visual baselines and nested-prefix static builds. CI uploads browser evidence and a reviewable static build.
 
 ## Trust and integration
 
