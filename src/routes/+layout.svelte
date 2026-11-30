@@ -1,5 +1,10 @@
 <script lang="ts">
   import { base } from '$app/paths';
+  import { onMount } from 'svelte';
+  let hydrated = $state(false);
+  onMount(() => {
+    hydrated = true;
+  });
   import '@fontsource/atkinson-hyperlegible/400.css';
   import '@fontsource/atkinson-hyperlegible/700.css';
   import '@fontsource/cormorant-garamond/500.css';
@@ -23,7 +28,9 @@
     ><a href={`${base}/gallery/`}>Tiles</a>
   </nav>
 </header>
-{@render children()}
+<div style="display: contents" inert={!hydrated} data-testid="app-content" data-hydrated={hydrated}>
+  {@render children()}
+</div>
 <footer>
   <span>Four hands. A different sky.</span><a href="https://github.com/anicolao/celestialguardians"
     >Source · GPLv3</a

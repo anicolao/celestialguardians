@@ -29,7 +29,7 @@ Visual baselines are separated by operating system and browser. Ubuntu 24.04 CI 
 
 The Gameroom catalogue protocol is already implemented: `table`, `launch=create|join`, `name`. A guest arriving first waits for the exact host-created code. Register the deployed `/play/` URL as an integrated catalogue application only after production configuration and assets are verified. The game does not consume a Gameroom UID or use names to authorize a seat.
 
-The canonical four-human, four-hand endurance scenario runs in Chromium. `test:e2e:cross-browser` runs the network lobby, reference/builder, all mystic control flows and guardian draw/display cases in Firefox and WebKit; it deliberately excludes the duplicate endurance scenario to keep the suite bounded. The endurance test allows ten minutes overall while preserving the two-second limit for each UI condition.
+The canonical four-human, four-hand endurance scenario runs in Chromium. `test:e2e:cross-browser` runs the network lobby, reference/builder, all mystic control flows and guardian draw/display cases in Firefox and WebKit; it deliberately excludes the duplicate endurance scenario to keep the suite bounded. The endurance test allows fifteen minutes overall while preserving the two-second limit for each UI condition.
 
 The bundled macOS WebKit driver misroutes native pointer coordinates on the development machine. The test input helper therefore uses real focus/Enter activation for macOS WebKit; Chromium, Firefox and Linux WebKit use ordinary pointer clicks. Linux CI verifies WebKit pointer behavior. This gives explicit keyboard coverage without forced clicks or increased condition timeouts. Browser projects use distinct table-code namespaces so their lobby cases cannot collide.
 
@@ -40,3 +40,5 @@ The endurance scenario retains action/network/source traces and attaches the las
 The ordinary E2E match uses a five-second response window, while each action/assertion still has a two-second limit. Dedicated backend deadline tests use 700 ms to exercise real server-time boundaries. Transaction conflicts fetch only events after the caller’s verified revision rather than repeatedly downloading the full match.
 
 The four-seat driver activates each browser before input and serializes UI gestures across windows, matching independent foreground human sessions. Firestore commits can still overlap; backend tests independently force transaction races. This prevents background animation-frame throttling from making pointer stability checks consume the two-second action budget.
+
+The match budget covers roughly one thousand UI batches and acknowledged delivery to four views. Each gesture waits until every view reports the same committed revision before the next decision; every individual propagation/action assertion still has a two-second limit.

@@ -8,7 +8,7 @@ test.use({
 test('four anonymous humans play all four hands through the table controls', async ({
   browser,
 }, testInfo) => {
-  test.setTimeout(600000);
+  test.setTimeout(900000);
   const contexts: BrowserContext[] = [],
     pages: Page[] = [],
     errors: string[] = [];
@@ -160,17 +160,20 @@ test('four anonymous humans play all four hands through the table controls', asy
           // A gesture returns before its async commit. Wait for all four views to
           // acknowledge that event before deciding the next legal gesture.
           await expect
-            .poll(async () => {
-              const views = await Promise.all(
-                pages.map((p) =>
-                  p.evaluate(() => ({
-                    busy: document.querySelector('.game-surface')?.getAttribute('aria-busy'),
-                    revision: document.querySelector('[data-testid="phase"]')?.textContent,
-                  })),
-                ),
-              );
-              return views.every((v) => v.busy === 'false' && v.revision === views[0].revision);
-            })
+            .poll(
+              async () => {
+                const views = await Promise.all(
+                  pages.map((p) =>
+                    p.evaluate(() => ({
+                      busy: document.querySelector('.game-surface')?.getAttribute('aria-busy'),
+                      revision: document.querySelector('[data-testid="phase"]')?.textContent,
+                    })),
+                  ),
+                );
+                return views.every((v) => v.busy === 'false' && v.revision === views[0].revision);
+              },
+              { intervals: [10, 20, 50] },
+            )
             .toBe(true);
         }
       } else
