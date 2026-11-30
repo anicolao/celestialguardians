@@ -38,3 +38,5 @@ The Firebase client uses the sibling games' pinned-SDK transport approach: autom
 The endurance scenario retains action/network/source traces and attaches the last DOM for each seat on failure. It avoids thousands of redundant automatic DOM/screencast snapshots; focused scenarios retain full traces. The catalogue captures a viewport screenshot while still asserting all 81 entries, keeping each capture within the two-second condition budget.
 
 The ordinary E2E match uses a five-second response window, while each action/assertion still has a two-second limit. Dedicated backend deadline tests use 700 ms to exercise real server-time boundaries. Transaction conflicts fetch only events after the caller’s verified revision rather than repeatedly downloading the full match.
+
+The four-seat driver activates each browser before input and serializes UI gestures across windows, matching independent foreground human sessions. Firestore commits can still overlap; backend tests independently force transaction races. This prevents background animation-frame throttling from making pointer stability checks consume the two-second action budget.

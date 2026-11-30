@@ -81,22 +81,22 @@ test('four anonymous humans play all four hands through the table controls', asy
       snapshots.forEach((s) => {
         if (s.hand) seen.add(Number(s.hand));
       });
-      const jobs: Promise<unknown>[] = [];
+      const jobs: (() => Promise<unknown>)[] = [];
       for (let i = 0; i < 4; i++) {
         const p = pages[i],
           snapshot = snapshots[i],
           texts = snapshot.buttons.map((b) => b.text);
         if (snapshot.busy) continue;
         if (snapshot.buttons.some((b) => b.mystic)) {
-          jobs.push(activate(p.locator('button.mystic-card:enabled').first()));
+          jobs.push(() => activate(p.locator('button.mystic-card:enabled').first()));
           continue;
         }
         if (texts.includes('Continue')) {
-          jobs.push(activate(p.getByRole('button', { name: 'Continue', exact: true })));
+          jobs.push(() => activate(p.getByRole('button', { name: 'Continue', exact: true })));
           continue;
         }
         if (snapshot.phase === 'opening' && !snapshot.openingDone) {
-          jobs.push(
+          jobs.push(() =>
             (async () => {
               for (const tile of (await p.getByTestId('your-hand').getByRole('button').all()).slice(
                 0,
@@ -110,22 +110,22 @@ test('four anonymous humans play all four hands through the table controls', asy
         }
         const win = snapshot.buttons.find((b) => b.text.startsWith('Mahjong'));
         if (win) {
-          jobs.push(activate(p.getByRole('button', { name: win.text, exact: true })));
+          jobs.push(() => activate(p.getByRole('button', { name: win.text, exact: true })));
           continue;
         }
         if (texts.includes('Pass')) {
-          jobs.push(activate(p.getByRole('button', { name: 'Pass', exact: true })));
+          jobs.push(() => activate(p.getByRole('button', { name: 'Pass', exact: true })));
           continue;
         }
         if (texts.includes('Draw')) {
-          jobs.push(activate(p.getByRole('button', { name: 'Draw', exact: true })));
+          jobs.push(() => activate(p.getByRole('button', { name: 'Draw', exact: true })));
           continue;
         }
         if (
           snapshot.phase === 'draw-choice' &&
           (await p.locator('.game-actions .tiles button').count())
         ) {
-          jobs.push(
+          jobs.push(() =>
             (async () => {
               await activate(p.locator('.game-actions .tiles button').first());
               await activate(p.getByRole('button', { name: 'Confirm tile choice', exact: true }));
@@ -134,7 +134,7 @@ test('four anonymous humans play all four hands through the table controls', asy
           continue;
         }
         if (snapshot.phase === 'discard' && texts.includes('Discard selected tile')) {
-          jobs.push(
+          jobs.push(() =>
             activate(p.getByRole('button', { name: 'Discard selected tile', exact: true })),
           );
           continue;
@@ -143,7 +143,7 @@ test('four anonymous humans play all four hands through the table controls', asy
           snapshot.phase === 'discard' &&
           (await p.getByRole('button', { name: 'Discard selected tile', exact: true }).count())
         ) {
-          jobs.push(
+          jobs.push(() =>
             (async () => {
               await activate(p.getByTestId('your-hand').getByRole('button').first());
               await activate(p.getByRole('button', { name: 'Discard selected tile', exact: true }));
@@ -152,10 +152,11 @@ test('four anonymous humans play all four hands through the table controls', asy
           continue;
         }
         if (texts.includes('Skip exchange'))
-          jobs.push(activate(p.getByRole('button', { name: 'Skip exchange', exact: true })));
+          jobs.push(() => activate(p.getByRole('button', { name: 'Skip exchange', exact: true })));
       }
-      if (jobs.length) await Promise.all(jobs);
-      else
+      if (jobs.length) {
+        for (const job of jobs) await job();
+      } else
         await expect
           .poll(async () =>
             Promise.any(

@@ -37,6 +37,7 @@ export class TestStepHelper {
         screenshot: file,
       };
     this.steps.push(step);
+    await this.page.bringToFront();
     for (const verification of options.verifications) await verification.check();
     await this.page.evaluate(async () => {
       await document.fonts.ready;
