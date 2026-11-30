@@ -1,28 +1,28 @@
 # Technical approach
 
-**Status:** implementation plan, November 30, 2026. Only design documents and initial art exist. Proposed paths, scripts, ports, and schemas below are contracts for the scaffold, not claims about working code.
+**Status:** implemented prototype-v1, November 30, 2026. This document records the architecture contract. [README.md](README.md) and [development notes](docs/development.md) contain executable commands and current configuration; [scoring notes](docs/scoring.md) identify the pinned baseline and upstream changes. Retained PR previews use the dedicated Firebase project and trusted Pages publisher documented below.
 
 ## Platform and reference projects
 
-| Layer | Choice | Purpose |
-| --- | --- | --- |
-| Language | Strict TypeScript | Shared typed commands, state, catalogue, and observations |
-| UI | Svelte 5, SvelteKit, Vite | Reactive table, scoring tools, reusable tile components |
-| Delivery | SvelteKit static adapter | Static hosting with configurable repository/PR base paths |
-| Tooling | Bun and committed lockfile | Package management, scripts, fast engine tests |
-| Identity | Firebase Authentication, anonymous provider | Stable browser-local UID without registration |
-| Persistence | Cloud Firestore modular Web SDK | Transactions, ordered transcript, realtime listeners |
-| Permissions | Firestore Security Rules | Authenticated membership and append-only protocol constraints |
-| Verification | Bun test, rules-unit-testing, Firebase emulators, Playwright | Engine, backend, browser, and visual verification |
-| Art processing | Sharp in build scripts | Lossless sources, reviewed crops, web derivatives |
+| Layer          | Choice                                                       | Purpose                                                       |
+| -------------- | ------------------------------------------------------------ | ------------------------------------------------------------- |
+| Language       | Strict TypeScript                                            | Shared typed commands, state, catalogue, and observations     |
+| UI             | Svelte 5, SvelteKit, Vite                                    | Reactive table, scoring tools, reusable tile components       |
+| Delivery       | SvelteKit static adapter                                     | Static hosting with configurable repository/PR base paths     |
+| Tooling        | Bun and committed lockfile                                   | Package management, scripts, fast engine tests                |
+| Identity       | Firebase Authentication, anonymous provider                  | Stable browser-local UID without registration                 |
+| Persistence    | Cloud Firestore modular Web SDK                              | Transactions, ordered transcript, realtime listeners          |
+| Permissions    | Firestore Security Rules                                     | Authenticated membership and append-only protocol constraints |
+| Verification   | Bun test, rules-unit-testing, Firebase emulators, Playwright | Engine, backend, browser, and visual verification             |
+| Art processing | Sharp in build scripts                                       | Lossless sources, reviewed crops, web derivatives             |
 
-Match the sibling projects' toolchain family and pin compatible versions during scaffolding; do not assume their installed versions are the latest. Provision a separate Firebase project for Celestial Guardians. Reuse neither sibling credentials nor game collections. Firebase client configuration is public configuration; service-account keys never belong in this repository or browser bundle.
+The committed package manifest and Bun lockfile pin the sibling toolchain family; do not assume their installed versions are the latest. Provision a separate Firebase project for Celestial Guardians. Reuse neither sibling credentials nor game collections. Firebase client configuration is public configuration; service-account keys never belong in this repository or browser bundle.
 
 Reference implementation details were inspected locally:
 
-- [Hell's Bells architecture](../hellsbells/docs/architecture.md), [repository](../hellsbells/src/lib/backend/repository.ts), and [launch parser](../hellsbells/src/lib/backend/launch.ts): deterministic peer replay, revisions, anonymous identities, invitations, and trusted-table limitations.
-- [Higher Powers](../heavensgate/README.md) and its [tile component](../heavensgate/src/lib/components/Tile.svelte): shared components, responsive tabletop interactions, and visual review. Its Realtime Database live-draft layer is not required here; uncommitted Mahjong selections stay local.
-- [Gameroom launch builder](../gameroom/src/lib/launch.ts) and [catalogue parser](../gameroom/src/lib/catalog.ts): the actual integrated launch contract.
+- [Hell's Bells architecture](https://github.com/anicolao/hellsbells/blob/main/docs/architecture.md), [repository](https://github.com/anicolao/hellsbells/blob/main/src/lib/backend/repository.ts), and [launch parser](https://github.com/anicolao/hellsbells/blob/main/src/lib/backend/launch.ts): deterministic peer replay, revisions, anonymous identities, invitations, and trusted-table limitations.
+- [Higher Powers](https://github.com/anicolao/higherpowers/blob/main/README.md) and its [tile component](https://github.com/anicolao/higherpowers/blob/main/src/lib/components/Tile.svelte): shared components, responsive tabletop interactions, and visual review. Its Realtime Database live-draft layer is not required here; uncommitted Mahjong selections stay local.
+- [Gameroom launch builder](https://github.com/anicolao/gameroom/blob/main/src/lib/launch.ts) and [catalogue parser](https://github.com/anicolao/gameroom/blob/main/src/lib/catalog.ts): the actual integrated launch contract.
 
 ## Authority and information model
 
@@ -59,17 +59,17 @@ Pin one MCR edition before coding scoring, starting from the references in speci
 
 Settlement follows specification §8: self draw costs each loser `S + 8`; discard win costs the discarder `S + 8` and the other two players `8` each. Flower points enter S but do not satisfy the qualifying threshold. All score deltas sum to zero.
 
-Version a `prototype-v1` rules profile containing every provisional default in specification §12, plus the flower, short-wall, dealer-opening, exposure-history, and guardian timing defaults in §§5–7. Every event identifies the effective engine/rules profile through immutable game metadata. Changing a default creates a new profile rather than changing an old replay.
+Version a `prototype-v1` rules profile containing every provisional default in specification §12, plus the flower, short-wall, dealer-opening, exposure-history, and guardian timing defaults in §§5–7. Every event identifies the effective engine/rules profile through immutable game metadata. Schema version 1 and prototype-v1 jointly pin this initial engine interpretation. Changing a default creates a new profile rather than changing an old replay.
 
 ## Firestore persistence contract
 
 Proposed collections:
 
-| Path | Contents and access |
-| --- | --- |
-| `games/{table}` | Minimal authenticated invitation/lobby metadata: owner UID, members, four-seat capacity, bot controllers, phase, revision, schema/engine/rules versions |
-| `games/{table}/events/{sequence}` | Immutable bounded event documents; readable only by seated members |
-| `games/{table}/commandReceipts/{commandId}` | Immutable command ID to sequence receipt for retry deduplication; same membership boundary |
+| Path                                        | Contents and access                                                                                                                                     |
+| ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `games/{table}`                             | Minimal authenticated invitation/lobby metadata: owner UID, members, four-seat capacity, bot controllers, phase, revision, schema/engine/rules versions |
+| `games/{table}/events/{sequence}`           | Immutable bounded event documents; readable only by seated members                                                                                      |
+| `games/{table}/commandReceipts/{commandId}` | Immutable command ID to sequence receipt for retry deduplication; same membership boundary                                                              |
 
 Allow authenticated direct `get` on minimal lobby metadata to support invitation joins; deny collection listing. No private game data goes in that metadata. Only a valid join transaction can add its own UID to a nonfull lobby. Freeze human seating after start. Do not expose spectator transcript access in the first release. Persist the seed in the member-only start event.
 
@@ -111,7 +111,7 @@ Accept `/play/?table=XXXXXXXX&launch=create|join&name=...` relative to the confi
 
 The future Applications catalogue entry uses `Title: Celestial Guardians`, `GameroomEnabled: integrated`, an absolute HTTPS `WebURL` to the deployed `/play/` route, and a deployed cover `Icon`. Follow the siblings' `Hidden: true` convention for a browser-only launcher entry, while recognizing Gameroom's inspected parser itself does not filter on that field. Existing catalogue support needs no Gameroom protocol change.
 
-Prepare a separate dry-run/apply registration script with duplicate detection, backup, field preservation, and update-time preconditions. This initial documentation/art task does not register a catalogue entry or deploy resources. Production and PR previews should share one game's Firebase namespace and schema-compatible transcript paths; base paths belong to asset URLs, never database paths. A different preview origin can have a different auth identity and must not promise automatic seat continuity.
+Prepare a separate dry-run/apply registration script with duplicate detection, backup, field preservation, and update-time preconditions. The implementation provisions the dedicated backend and publishes retained previews; catalogue registration remains separate. Production and PR previews should share one game's Firebase namespace and schema-compatible transcript paths; base paths belong to asset URLs, never database paths. A different preview origin can have a different auth identity and must not promise automatic seat continuity.
 
 ## Art, interaction, and performance
 
@@ -123,8 +123,14 @@ The static site must work under both root and nested PR paths, including direct 
 
 ## Verification and delivery contract
 
-Required scripts once scaffolded: `check`, `test:engine`, `test:backend`, `test:e2e`, `build`, `dev`, `emulators`, and `dev:emulators`. Commit explicit development/emulator ports, a `demo-` project ID, emulator-only configuration, pinned browser versions, and one documented clean command to launch the E2E stack. Tests must fail closed if accidentally pointed at production.
+Implemented verification and development scripts: `check`, `test:engine`, `test:backend`, `test:e2e`, `build`, `dev`, `emulators`, and `dev:emulators`. Development ports, the `demo-celestialguardians` project ID, emulator-only configuration and pinned browser versions are committed; `bun run test:e2e` starts the complete E2E stack. Tests must fail closed if accidentally pointed at production.
 
 Engine tests cover every fan with independent expected fixtures, exclusions, all powers/rules, the 192-pair matrix, all 256 guardian combinations in generated match coverage, conservation, short walls, provenance, deterministic replay, and zero-sum settlement. Property tests record seeds and shrink failures to reproducible command sequences. Backend tests enforce permission and race contracts. [E2E_GUIDE.md](E2E_GUIDE.md) specifies browser acceptance, screenshot evidence, and failure artifacts.
 
 CI gates changes with type checking, engine and emulator suites, Chromium functional/visual E2E, and a static production build under a nested base path. WebKit and Firefox functional coverage is required before release. Never report the application as tested merely because this design and its Markdown links were checked.
+
+## Retained previews and shared backend
+
+Follow the sibling projects' deployment convention: same-repository PRs are verified and staged at `/celestialguardians/pr<number>/` on the retained `gh-pages` branch; a trusted workflow on `main` publishes the combined Pages site. Other previews survive each deployment. Main publishes at `/celestialguardians/` after merge. Forks cannot stage or deploy. CI checks direct routes and assets against the actual selected prefix.
+
+Public Firebase configuration is committed for dedicated project `celestialguardians-anicolao`. Anonymous Auth and the checked-in Firestore Rules are deployed there. Production and previews share that project's identity namespace and immutable event paths; no deployment prefix enters database keys. Emulator suites remain isolated in `demo-celestialguardians`.

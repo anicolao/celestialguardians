@@ -1,0 +1,141 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+  function signed(){return request.auth != null;}
+  function game(id){return /databases/$(database)/documents/games/$(id);}
+  function event(id,n){return /databases/$(database)/documents/games/$(id)/events/$(string(n));}
+  function receipt(id,c){return /databases/$(database)/documents/games/$(id)/commandReceipts/$(c);}
+  function member(id){return signed() &&
+        request.auth.uid in get(game(id)).data.members;}
+  function valid(d){return d.keys().hasOnly(['owner','members','bots','revision','phase','version','profile','claimId','claimOpenedAt','claimDurationMs']) &&
+        d.owner is string &&
+        d.members is list &&
+        d.members.size()>=1 &&
+        d.members.size()<=4 &&
+        d.members.toSet().size()==d.members.size() &&
+        d.bots is list &&
+        d.bots.toSet().difference(d.members.toSet()).size()==0 &&
+        d.revision is int &&
+        d.revision>=1 &&
+        d.version==1 &&
+        d.profile=='prototype-v1' &&
+        d.phase in ['lobby','opening','selection','pre-draw','draw-choice','discard','claim','rebirth','hand-end','finished'] &&
+        d.claimDurationMs is int &&
+        d.claimDurationMs>=100 &&
+        d.claimDurationMs<=60000 &&
+        ((d.claimId==null &&
+        d.claimOpenedAt==null &&
+        d.phase!='claim') ||
+        (d.claimId is int &&
+        d.claimOpenedAt is timestamp &&
+        d.phase=='claim'));}
+  function controls(d,actor){return actor==request.auth.uid ||
+        (d.owner==request.auth.uid &&
+        actor in d.bots);}
+  function paired(id,d){let e=getAfter(event(id,d.revision)).data;return e.sequence==d.revision &&
+        getAfter(receipt(id,e.id)).data.sequence==d.revision;}
+  match /games/{id} {
+   allow get: if signed();
+   allow list,delete: if false;
+   allow create: if signed() &&
+        id.matches('^[A-F0-9]{8}$') &&
+        valid(request.resource.data) &&
+        request.resource.data.owner==request.auth.uid &&
+        request.resource.data.members==[request.auth.uid] &&
+        request.resource.data.bots==[] &&
+        request.resource.data.revision==1 &&
+        request.resource.data.phase=='lobby' &&
+        paired(id,request.resource.data);
+   allow update: if signed() &&
+        valid(request.resource.data) &&
+        request.resource.data.owner==resource.data.owner &&
+        request.resource.data.version==resource.data.version &&
+        request.resource.data.profile==resource.data.profile &&
+        request.resource.data.claimDurationMs==resource.data.claimDurationMs &&
+        request.resource.data.revision==resource.data.revision+1 &&
+        paired(id,request.resource.data) &&
+        (
+    (getAfter(event(id,request.resource.data.revision)).data.command.type=='join' &&
+        resource.data.phase=='lobby' &&
+        request.resource.data.phase=='lobby' &&
+        !(request.auth.uid in resource.data.members) &&
+        request.resource.data.members==resource.data.members.concat([request.auth.uid]) &&
+        request.resource.data.bots==resource.data.bots)
+    ||
+        (request.auth.uid in resource.data.members &&
+        (
+     (getAfter(event(id,request.resource.data.revision)).data.command.type=='bot' &&
+        resource.data.phase=='lobby' &&
+        request.resource.data.phase=='lobby' &&
+        request.auth.uid==resource.data.owner &&
+        request.resource.data.bots.size()==resource.data.bots.size()+1 &&
+        request.resource.data.members==resource.data.members.concat([request.resource.data.bots[request.resource.data.bots.size()-1]]) &&
+        request.resource.data.bots==resource.data.bots.concat([request.resource.data.bots[request.resource.data.bots.size()-1]]))
+     ||
+        (getAfter(event(id,request.resource.data.revision)).data.command.type!='bot' &&
+        getAfter(event(id,request.resource.data.revision)).data.command.type!='join' &&
+        request.resource.data.members==resource.data.members &&
+        request.resource.data.bots==resource.data.bots)
+    ))
+   ) &&
+        (request.resource.data.claimId==null ||
+        (request.resource.data.claimId==resource.data.claimId &&
+        request.resource.data.claimOpenedAt==resource.data.claimOpenedAt) ||
+        (request.resource.data.claimId==request.resource.data.revision &&
+        request.resource.data.claimOpenedAt==request.time));
+   match /events/{seq} {
+    allow read: if member(id);
+    allow update,delete: if false;
+    allow create: if signed() &&
+        request.resource.data.keys().hasOnly(['version','sequence','id','actor','command','createdAt']) &&
+        request.resource.data.version==1 &&
+        request.resource.data.id is string &&
+        request.resource.data.id.size()>0 &&
+        request.resource.data.id.size()<=64 &&
+        request.resource.data.actor is string &&
+        request.resource.data.sequence is int &&
+        seq==string(request.resource.data.sequence) &&
+        request.resource.data.createdAt==request.time &&
+        request.resource.data.command is map &&
+        request.resource.data.command.keys().hasOnly(['type','name','seed','rules','hints','tiles','mystic','tile','swift','window','response','discards','melds','order','target','discard','meld','illusion']) &&
+        request.resource.data.command.type in ['create','join','bot','start','opening','choose','draw','keep','discard','claim','close','power','reserve','guardian','rebirth','kong','win','ready'] &&
+        request.resource.data.sequence==getAfter(game(id)).data.revision &&
+        controls(getAfter(game(id)).data,request.resource.data.actor) &&
+        request.auth.uid in getAfter(game(id)).data.members &&
+        getAfter(receipt(id,request.resource.data.id)).data.sequence==request.resource.data.sequence &&
+        (
+     (!exists(game(id)) &&
+        request.resource.data.sequence==1 &&
+        request.resource.data.command.type=='create' &&
+        request.resource.data.actor==request.auth.uid)
+     ||
+        (exists(game(id)) &&
+        request.resource.data.sequence==get(game(id)).data.revision+1 &&
+        ((request.resource.data.command.type=='join' &&
+        !(request.auth.uid in get(game(id)).data.members) &&
+        request.resource.data.actor==request.auth.uid &&
+        get(game(id)).data.phase=='lobby') ||
+        (member(id) &&
+        !(request.resource.data.command.type in ['create','join']))))
+    ) &&
+        (request.resource.data.command.type!='close' ||
+        (get(game(id)).data.claimId==request.resource.data.command.window &&
+        request.time>=get(game(id)).data.claimOpenedAt+duration.value(get(game(id)).data.claimDurationMs,'ms'))) &&
+        (request.resource.data.command.type!='claim' ||
+        (get(game(id)).data.claimId==request.resource.data.command.window &&
+        request.time<get(game(id)).data.claimOpenedAt+duration.value(get(game(id)).data.claimDurationMs,'ms')));
+   }
+   match /commandReceipts/{commandId} {
+    allow read: if member(id);
+    allow update,delete: if false;
+    allow create: if signed() &&
+        request.resource.data.keys().hasOnly(['sequence','actor']) &&
+        request.resource.data.sequence==getAfter(game(id)).data.revision &&
+        getAfter(event(id,request.resource.data.sequence)).data.id==commandId &&
+        getAfter(event(id,request.resource.data.sequence)).data.actor==request.resource.data.actor &&
+        controls(getAfter(game(id)).data,request.resource.data.actor) &&
+        request.auth.uid in getAfter(game(id)).data.members;
+   }
+  }
+ }
+}

@@ -1,0 +1,3458 @@
+[
+  {
+    "hand": {
+      "fixedObjectList": [],
+      "janpaiObjectList": [
+        {
+          "id": "1m",
+          "red": false
+        },
+        {
+          "id": "4m",
+          "red": false
+        },
+        {
+          "id": "7m",
+          "red": false
+        },
+        {
+          "id": "2p",
+          "red": false
+        },
+        {
+          "id": "5p",
+          "red": false
+        },
+        {
+          "id": "8p",
+          "red": false
+        },
+        {
+          "id": "3s",
+          "red": false
+        },
+        {
+          "id": "東",
+          "red": false
+        },
+        {
+          "id": "南",
+          "red": false
+        },
+        {
+          "id": "西",
+          "red": false
+        },
+        {
+          "id": "北",
+          "red": false
+        },
+        {
+          "id": "白",
+          "red": false
+        },
+        {
+          "id": "發",
+          "red": false
+        }
+      ],
+      "waitObjectTable": {
+        "RON": [],
+        "CHI": [],
+        "PON": [],
+        "KAN_LIGHT": []
+      }
+    },
+    "winning": "中",
+    "prevalent": "東",
+    "seat": "東",
+    "method": {
+      "tsumo": false,
+      "name": "ロン"
+    },
+    "lastCopy": false,
+    "expected": [
+      {
+        "point": 24,
+        "englishName": "Greater Honors and Knitted Tiles",
+        "name": "七星不靠"
+      }
+    ]
+  },
+  {
+    "hand": {
+      "fixedObjectList": [],
+      "janpaiObjectList": [
+        {
+          "id": "1m",
+          "red": false
+        },
+        {
+          "id": "9m",
+          "red": false
+        },
+        {
+          "id": "1p",
+          "red": false
+        },
+        {
+          "id": "9p",
+          "red": false
+        },
+        {
+          "id": "1s",
+          "red": false
+        },
+        {
+          "id": "9s",
+          "red": false
+        },
+        {
+          "id": "東",
+          "red": false
+        },
+        {
+          "id": "南",
+          "red": false
+        },
+        {
+          "id": "西",
+          "red": false
+        },
+        {
+          "id": "北",
+          "red": false
+        },
+        {
+          "id": "白",
+          "red": false
+        },
+        {
+          "id": "發",
+          "red": false
+        },
+        {
+          "id": "中",
+          "red": false
+        }
+      ],
+      "waitObjectTable": {
+        "RON": [],
+        "CHI": [],
+        "PON": [],
+        "KAN_LIGHT": []
+      }
+    },
+    "winning": "中",
+    "prevalent": "東",
+    "seat": "東",
+    "method": {
+      "tsumo": false,
+      "name": "搶槓"
+    },
+    "lastCopy": false,
+    "expected": [
+      {
+        "point": 88,
+        "englishName": "Thirteen Orphans",
+        "name": "十三幺"
+      },
+      {
+        "point": 8,
+        "englishName": "Robbing the Kong",
+        "name": "搶槓和"
+      }
+    ]
+  },
+  {
+    "hand": {
+      "fixedObjectList": [],
+      "janpaiObjectList": [
+        {
+          "id": "1m",
+          "red": false
+        },
+        {
+          "id": "1m",
+          "red": false
+        },
+        {
+          "id": "2m",
+          "red": false
+        },
+        {
+          "id": "2m",
+          "red": false
+        },
+        {
+          "id": "3m",
+          "red": false
+        },
+        {
+          "id": "3m",
+          "red": false
+        },
+        {
+          "id": "4m",
+          "red": false
+        },
+        {
+          "id": "4m",
+          "red": false
+        },
+        {
+          "id": "5m",
+          "red": false
+        },
+        {
+          "id": "5m",
+          "red": false
+        },
+        {
+          "id": "6m",
+          "red": false
+        },
+        {
+          "id": "6m",
+          "red": false
+        },
+        {
+          "id": "7m",
+          "red": false
+        }
+      ],
+      "waitObjectTable": {
+        "RON": [],
+        "CHI": [],
+        "PON": [],
+        "KAN_LIGHT": []
+      }
+    },
+    "winning": "7m",
+    "prevalent": "東",
+    "seat": "東",
+    "method": {
+      "tsumo": false,
+      "name": "ロン"
+    },
+    "lastCopy": false,
+    "expected": [
+      {
+        "point": 88,
+        "englishName": "Seven Shifted Pairs",
+        "name": "連七対"
+      }
+    ]
+  },
+  {
+    "hand": {
+      "fixedObjectList": [
+        {
+          "dark": false,
+          "janpaiObjectList": [
+            {
+              "id": "白",
+              "red": false
+            },
+            {
+              "id": "白",
+              "red": false
+            },
+            {
+              "id": "白",
+              "red": false
+            }
+          ],
+          "type": "刻子"
+        },
+        {
+          "dark": false,
+          "janpaiObjectList": [
+            {
+              "id": "發",
+              "red": false
+            },
+            {
+              "id": "發",
+              "red": false
+            },
+            {
+              "id": "發",
+              "red": false
+            }
+          ],
+          "type": "刻子"
+        },
+        {
+          "dark": false,
+          "janpaiObjectList": [
+            {
+              "id": "中",
+              "red": false
+            },
+            {
+              "id": "中",
+              "red": false
+            },
+            {
+              "id": "中",
+              "red": false
+            }
+          ],
+          "type": "刻子"
+        }
+      ],
+      "janpaiObjectList": [
+        {
+          "id": "東",
+          "red": false
+        },
+        {
+          "id": "東",
+          "red": false
+        },
+        {
+          "id": "南",
+          "red": false
+        },
+        {
+          "id": "南",
+          "red": false
+        }
+      ],
+      "waitObjectTable": {
+        "RON": [],
+        "CHI": [],
+        "PON": [],
+        "KAN_LIGHT": []
+      }
+    },
+    "winning": "南",
+    "prevalent": "東",
+    "seat": "東",
+    "method": {
+      "tsumo": false,
+      "name": "ロン"
+    },
+    "lastCopy": false,
+    "expected": [
+      {
+        "point": 88,
+        "englishName": "Big Three Dragons",
+        "name": "大三元"
+      },
+      {
+        "point": 64,
+        "englishName": "All Honors",
+        "name": "字一色"
+      }
+    ]
+  },
+  {
+    "hand": {
+      "fixedObjectList": [
+        {
+          "dark": false,
+          "janpaiObjectList": [
+            {
+              "id": "1p",
+              "red": false
+            },
+            {
+              "id": "2p",
+              "red": false
+            },
+            {
+              "id": "3p",
+              "red": false
+            }
+          ],
+          "type": "順子"
+        }
+      ],
+      "janpaiObjectList": [
+        {
+          "id": "2m",
+          "red": false
+        },
+        {
+          "id": "3m",
+          "red": false
+        },
+        {
+          "id": "2s",
+          "red": false
+        },
+        {
+          "id": "2s",
+          "red": false
+        },
+        {
+          "id": "2s",
+          "red": false
+        },
+        {
+          "id": "8s",
+          "red": false
+        },
+        {
+          "id": "8s",
+          "red": false
+        },
+        {
+          "id": "中",
+          "red": false
+        },
+        {
+          "id": "中",
+          "red": false
+        },
+        {
+          "id": "中",
+          "red": false
+        }
+      ],
+      "waitObjectTable": {
+        "RON": [],
+        "CHI": [],
+        "PON": [],
+        "KAN_LIGHT": []
+      }
+    },
+    "winning": "1m",
+    "prevalent": "東",
+    "seat": "東",
+    "method": {
+      "tsumo": false,
+      "name": "ロン"
+    },
+    "lastCopy": false,
+    "expected": [
+      {
+        "point": 2,
+        "englishName": "Dragon Pung",
+        "name": "箭刻"
+      },
+      {
+        "point": 1,
+        "englishName": "Mixed Double Chow",
+        "name": "喜相逢"
+      },
+      {
+        "point": 2,
+        "englishName": "Two Concealed Pungs",
+        "name": "双暗刻"
+      }
+    ]
+  },
+  {
+    "hand": {
+      "fixedObjectList": [],
+      "janpaiObjectList": [
+        {
+          "id": "1m",
+          "red": false
+        },
+        {
+          "id": "1m",
+          "red": false
+        },
+        {
+          "id": "1m",
+          "red": false
+        },
+        {
+          "id": "2m",
+          "red": false
+        },
+        {
+          "id": "3m",
+          "red": false
+        },
+        {
+          "id": "4m",
+          "red": false
+        },
+        {
+          "id": "5m",
+          "red": false
+        },
+        {
+          "id": "6m",
+          "red": false
+        },
+        {
+          "id": "7m",
+          "red": false
+        },
+        {
+          "id": "8m",
+          "red": false
+        },
+        {
+          "id": "9m",
+          "red": false
+        },
+        {
+          "id": "9m",
+          "red": false
+        },
+        {
+          "id": "9m",
+          "red": false
+        }
+      ],
+      "waitObjectTable": {
+        "RON": [],
+        "CHI": [],
+        "PON": [],
+        "KAN_LIGHT": []
+      }
+    },
+    "winning": "1m",
+    "prevalent": "東",
+    "seat": "東",
+    "method": {
+      "tsumo": false,
+      "name": "ロン"
+    },
+    "lastCopy": false,
+    "expected": [
+      {
+        "point": 16,
+        "englishName": "Pure Straight",
+        "name": "清龍"
+      },
+      {
+        "point": 88,
+        "englishName": "Nine Gates",
+        "name": "九蓮宝燈"
+      },
+      {
+        "point": 2,
+        "englishName": "Tile Hog",
+        "name": "四帰一"
+      }
+    ]
+  },
+  {
+    "hand": {
+      "fixedObjectList": [
+        {
+          "dark": false,
+          "janpaiObjectList": [
+            {
+              "id": "6m",
+              "red": false
+            },
+            {
+              "id": "6m",
+              "red": false
+            },
+            {
+              "id": "6m",
+              "red": false
+            }
+          ],
+          "type": "刻子"
+        },
+        {
+          "dark": false,
+          "janpaiObjectList": [
+            {
+              "id": "4p",
+              "red": false
+            },
+            {
+              "id": "4p",
+              "red": false
+            },
+            {
+              "id": "4p",
+              "red": false
+            }
+          ],
+          "type": "刻子"
+        }
+      ],
+      "janpaiObjectList": [
+        {
+          "id": "4m",
+          "red": false
+        },
+        {
+          "id": "6m",
+          "red": false
+        },
+        {
+          "id": "5s",
+          "red": false
+        },
+        {
+          "id": "5s",
+          "red": false
+        },
+        {
+          "id": "5s",
+          "red": false
+        },
+        {
+          "id": "6s",
+          "red": false
+        },
+        {
+          "id": "6s",
+          "red": false
+        }
+      ],
+      "waitObjectTable": {
+        "RON": [],
+        "CHI": [],
+        "PON": [],
+        "KAN_LIGHT": []
+      }
+    },
+    "winning": "5m",
+    "prevalent": "東",
+    "seat": "東",
+    "method": {
+      "tsumo": false,
+      "name": "ロン"
+    },
+    "lastCopy": false,
+    "expected": [
+      {
+        "point": 8,
+        "englishName": "Mixed Shifted Pungs",
+        "name": "三色三節高"
+      },
+      {
+        "point": 1,
+        "englishName": "Closed Wait",
+        "name": "坎張"
+      },
+      {
+        "point": 24,
+        "englishName": "Middle Tiles",
+        "name": "全中"
+      },
+      {
+        "point": 2,
+        "englishName": "Tile Hog",
+        "name": "四帰一"
+      }
+    ]
+  },
+  {
+    "hand": {
+      "fixedObjectList": [
+        {
+          "dark": false,
+          "janpaiObjectList": [
+            {
+              "id": "1m",
+              "red": false
+            },
+            {
+              "id": "2m",
+              "red": false
+            },
+            {
+              "id": "3m",
+              "red": false
+            }
+          ],
+          "type": "順子"
+        },
+        {
+          "dark": false,
+          "janpaiObjectList": [
+            {
+              "id": "4p",
+              "red": false
+            },
+            {
+              "id": "5p",
+              "red": false
+            },
+            {
+              "id": "6p",
+              "red": false
+            }
+          ],
+          "type": "順子"
+        },
+        {
+          "dark": false,
+          "janpaiObjectList": [
+            {
+              "id": "8p",
+              "red": false
+            },
+            {
+              "id": "8p",
+              "red": false
+            },
+            {
+              "id": "8p",
+              "red": false
+            }
+          ],
+          "type": "刻子"
+        }
+      ],
+      "janpaiObjectList": [
+        {
+          "id": "7s",
+          "red": false
+        },
+        {
+          "id": "8s",
+          "red": false
+        },
+        {
+          "id": "東",
+          "red": false
+        },
+        {
+          "id": "東",
+          "red": false
+        }
+      ],
+      "waitObjectTable": {
+        "RON": [],
+        "CHI": [],
+        "PON": [],
+        "KAN_LIGHT": []
+      }
+    },
+    "winning": "6s",
+    "prevalent": "東",
+    "seat": "東",
+    "method": {
+      "tsumo": false,
+      "name": "ロン"
+    },
+    "lastCopy": false,
+    "expected": [
+      {
+        "point": 8,
+        "englishName": "Chicken Hand",
+        "name": "無番和"
+      }
+    ]
+  },
+  {
+    "hand": {
+      "fixedObjectList": [
+        {
+          "dark": false,
+          "janpaiObjectList": [
+            {
+              "id": "南",
+              "red": false
+            },
+            {
+              "id": "南",
+              "red": false
+            },
+            {
+              "id": "南",
+              "red": false
+            }
+          ],
+          "type": "刻子"
+        },
+        {
+          "dark": false,
+          "janpaiObjectList": [
+            {
+              "id": "西",
+              "red": false
+            },
+            {
+              "id": "西",
+              "red": false
+            },
+            {
+              "id": "西",
+              "red": false
+            }
+          ],
+          "type": "刻子"
+        },
+        {
+          "dark": false,
+          "janpaiObjectList": [
+            {
+              "id": "北",
+              "red": false
+            },
+            {
+              "id": "北",
+              "red": false
+            },
+            {
+              "id": "北",
+              "red": false
+            }
+          ],
+          "type": "刻子"
+        }
+      ],
+      "janpaiObjectList": [
+        {
+          "id": "2m",
+          "red": false
+        },
+        {
+          "id": "2m",
+          "red": false
+        },
+        {
+          "id": "東",
+          "red": false
+        },
+        {
+          "id": "東",
+          "red": false
+        }
+      ],
+      "waitObjectTable": {
+        "RON": [],
+        "CHI": [],
+        "PON": [],
+        "KAN_LIGHT": []
+      }
+    },
+    "winning": "東",
+    "prevalent": "東",
+    "seat": "東",
+    "method": {
+      "tsumo": false,
+      "name": "ロン"
+    },
+    "lastCopy": false,
+    "expected": [
+      {
+        "point": 88,
+        "englishName": "Big Four Winds",
+        "name": "大四喜"
+      },
+      {
+        "point": 6,
+        "englishName": "Half Flush",
+        "name": "混一色"
+      }
+    ]
+  },
+  {
+    "hand": {
+      "fixedObjectList": [
+        {
+          "dark": false,
+          "janpaiObjectList": [
+            {
+              "id": "白",
+              "red": false
+            },
+            {
+              "id": "白",
+              "red": false
+            },
+            {
+              "id": "白",
+              "red": false
+            }
+          ],
+          "type": "刻子"
+        },
+        {
+          "dark": false,
+          "janpaiObjectList": [
+            {
+              "id": "發",
+              "red": false
+            },
+            {
+              "id": "發",
+              "red": false
+            },
+            {
+              "id": "發",
+              "red": false
+            }
+          ],
+          "type": "刻子"
+        },
+        {
+          "dark": false,
+          "janpaiObjectList": [
+            {
+              "id": "中",
+              "red": false
+            },
+            {
+              "id": "中",
+              "red": false
+            },
+            {
+              "id": "中",
+              "red": false
+            }
+          ],
+          "type": "刻子"
+        }
+      ],
+      "janpaiObjectList": [
+        {
+          "id": "2m",
+          "red": false
+        },
+        {
+          "id": "3m",
+          "red": false
+        },
+        {
+          "id": "2p",
+          "red": false
+        },
+        {
+          "id": "2p",
+          "red": false
+        }
+      ],
+      "waitObjectTable": {
+        "RON": [],
+        "CHI": [],
+        "PON": [],
+        "KAN_LIGHT": []
+      }
+    },
+    "winning": "1m",
+    "prevalent": "東",
+    "seat": "東",
+    "method": {
+      "tsumo": false,
+      "name": "ロン"
+    },
+    "lastCopy": false,
+    "expected": [
+      {
+        "point": 88,
+        "englishName": "Big Three Dragons",
+        "name": "大三元"
+      },
+      {
+        "point": 1,
+        "englishName": "One Voided Suit",
+        "name": "缺一門"
+      }
+    ]
+  },
+  {
+    "hand": {
+      "fixedObjectList": [
+        {
+          "dark": true,
+          "janpaiObjectList": [
+            {
+              "id": "2m",
+              "red": false
+            },
+            {
+              "id": "2m",
+              "red": false
+            },
+            {
+              "id": "2m",
+              "red": false
+            },
+            {
+              "id": "2m",
+              "red": false
+            }
+          ],
+          "type": "槓子"
+        },
+        {
+          "dark": false,
+          "janpaiObjectList": [
+            {
+              "id": "3m",
+              "red": false
+            },
+            {
+              "id": "3m",
+              "red": false
+            },
+            {
+              "id": "3m",
+              "red": false
+            },
+            {
+              "id": "3m",
+              "red": false
+            }
+          ],
+          "type": "槓子"
+        },
+        {
+          "dark": false,
+          "janpaiObjectList": [
+            {
+              "id": "5p",
+              "red": false
+            },
+            {
+              "id": "5p",
+              "red": false
+            },
+            {
+              "id": "5p",
+              "red": false
+            },
+            {
+              "id": "5p",
+              "red": false
+            }
+          ],
+          "type": "槓子"
+        },
+        {
+          "dark": false,
+          "janpaiObjectList": [
+            {
+              "id": "7s",
+              "red": false
+            },
+            {
+              "id": "7s",
+              "red": false
+            },
+            {
+              "id": "7s",
+              "red": false
+            },
+            {
+              "id": "7s",
+              "red": false
+            }
+          ],
+          "type": "槓子"
+        }
+      ],
+      "janpaiObjectList": [
+        {
+          "id": "東",
+          "red": false
+        }
+      ],
+      "waitObjectTable": {
+        "RON": [],
+        "CHI": [],
+        "PON": [],
+        "KAN_LIGHT": []
+      }
+    },
+    "winning": "東",
+    "prevalent": "東",
+    "seat": "東",
+    "method": {
+      "tsumo": false,
+      "name": "ロン"
+    },
+    "lastCopy": false,
+    "expected": [
+      {
+        "point": 88,
+        "englishName": "Four Kongs",
+        "name": "四槓"
+      },
+      {
+        "point": 2,
+        "englishName": "Concealed Kong",
+        "name": "暗槓"
+      }
+    ]
+  },
+  {
+    "hand": {
+      "fixedObjectList": [
+        {
+          "dark": false,
+          "janpaiObjectList": [
+            {
+              "id": "1m",
+              "red": false
+            },
+            {
+              "id": "1m",
+              "red": false
+            },
+            {
+              "id": "1m",
+              "red": false
+            }
+          ],
+          "type": "刻子"
+        },
+        {
+          "dark": false,
+          "janpaiObjectList": [
+            {
+              "id": "9m",
+              "red": false
+            },
+            {
+              "id": "9m",
+              "red": false
+            },
+            {
+              "id": "9m",
+              "red": false
+            }
+          ],
+          "type": "刻子"
+        },
+        {
+          "dark": false,
+          "janpaiObjectList": [
+            {
+              "id": "1p",
+              "red": false
+            },
+            {
+              "id": "1p",
+              "red": false
+            },
+            {
+              "id": "1p",
+              "red": false
+            }
+          ],
+          "type": "刻子"
+        }
+      ],
+      "janpaiObjectList": [
+        {
+          "id": "9p",
+          "red": false
+        },
+        {
+          "id": "9p",
+          "red": false
+        },
+        {
+          "id": "1s",
+          "red": false
+        },
+        {
+          "id": "1s",
+          "red": false
+        }
+      ],
+      "waitObjectTable": {
+        "RON": [],
+        "CHI": [],
+        "PON": [],
+        "KAN_LIGHT": []
+      }
+    },
+    "winning": "1s",
+    "prevalent": "東",
+    "seat": "東",
+    "method": {
+      "tsumo": false,
+      "name": "ロン"
+    },
+    "lastCopy": false,
+    "expected": [
+      {
+        "point": 16,
+        "englishName": "Triple Pung",
+        "name": "三同刻"
+      },
+      {
+        "point": 64,
+        "englishName": "All Terminals",
+        "name": "清幺九"
+      }
+    ]
+  },
+  {
+    "hand": {
+      "fixedObjectList": [
+        {
+          "dark": false,
+          "janpaiObjectList": [
+            {
+              "id": "南",
+              "red": false
+            },
+            {
+              "id": "南",
+              "red": false
+            },
+            {
+              "id": "南",
+              "red": false
+            }
+          ],
+          "type": "刻子"
+        },
+        {
+          "dark": false,
+          "janpaiObjectList": [
+            {
+              "id": "西",
+              "red": false
+            },
+            {
+              "id": "西",
+              "red": false
+            },
+            {
+              "id": "西",
+              "red": false
+            }
+          ],
+          "type": "刻子"
+        },
+        {
+          "dark": false,
+          "janpaiObjectList": [
+            {
+              "id": "北",
+              "red": false
+            },
+            {
+              "id": "北",
+              "red": false
+            },
+            {
+              "id": "北",
+              "red": false
+            }
+          ],
+          "type": "刻子"
+        }
+      ],
+      "janpaiObjectList": [
+        {
+          "id": "3m",
+          "red": false
+        },
+        {
+          "id": "4m",
+          "red": false
+        },
+        {
+          "id": "東",
+          "red": false
+        },
+        {
+          "id": "東",
+          "red": false
+        }
+      ],
+      "waitObjectTable": {
+        "RON": [],
+        "CHI": [],
+        "PON": [],
+        "KAN_LIGHT": []
+      }
+    },
+    "winning": "2m",
+    "prevalent": "南",
+    "seat": "西",
+    "method": {
+      "tsumo": false,
+      "name": "ロン"
+    },
+    "lastCopy": false,
+    "expected": [
+      {
+        "point": 64,
+        "englishName": "Little Four Winds",
+        "name": "小四喜"
+      },
+      {
+        "point": 2,
+        "englishName": "Prevalent Wind",
+        "name": "圈風刻"
+      },
+      {
+        "point": 2,
+        "englishName": "Seat Wind",
+        "name": "門風刻"
+      },
+      {
+        "point": 6,
+        "englishName": "Half Flush",
+        "name": "混一色"
+      }
+    ]
+  },
+  {
+    "hand": {
+      "fixedObjectList": [
+        {
+          "dark": false,
+          "janpaiObjectList": [
+            {
+              "id": "2p",
+              "red": false
+            },
+            {
+              "id": "2p",
+              "red": false
+            },
+            {
+              "id": "2p",
+              "red": false
+            }
+          ],
+          "type": "刻子"
+        },
+        {
+          "dark": false,
+          "janpaiObjectList": [
+            {
+              "id": "發",
+              "red": false
+            },
+            {
+              "id": "發",
+              "red": false
+            },
+            {
+              "id": "發",
+              "red": false
+            }
+          ],
+          "type": "刻子"
+        },
+        {
+          "dark": false,
+          "janpaiObjectList": [
+            {
+              "id": "中",
+              "red": false
+            },
+            {
+              "id": "中",
+              "red": false
+            },
+            {
+              "id": "中",
+              "red": false
+            }
+          ],
+          "type": "刻子"
+        }
+      ],
+      "janpaiObjectList": [
+        {
+          "id": "2m",
+          "red": false
+        },
+        {
+          "id": "3m",
+          "red": false
+        },
+        {
+          "id": "白",
+          "red": false
+        },
+        {
+          "id": "白",
+          "red": false
+        }
+      ],
+      "waitObjectTable": {
+        "RON": [],
+        "CHI": [],
+        "PON": [],
+        "KAN_LIGHT": []
+      }
+    },
+    "winning": "1m",
+    "prevalent": "東",
+    "seat": "東",
+    "method": {
+      "tsumo": false,
+      "name": "ロン"
+    },
+    "lastCopy": false,
+    "expected": [
+      {
+        "point": 64,
+        "englishName": "Little Three Dragons",
+        "name": "小三元"
+      },
+      {
+        "point": 1,
+        "englishName": "One Voided Suit",
+        "name": "缺一門"
+      }
+    ]
+  },
+  {
+    "hand": {
+      "fixedObjectList": [],
+      "janpaiObjectList": [
+        {
+          "id": "2m",
+          "red": false
+        },
+        {
+          "id": "2m",
+          "red": false
+        },
+        {
+          "id": "2m",
+          "red": false
+        },
+        {
+          "id": "4m",
+          "red": false
+        },
+        {
+          "id": "4m",
+          "red": false
+        },
+        {
+          "id": "4m",
+          "red": false
+        },
+        {
+          "id": "5p",
+          "red": false
+        },
+        {
+          "id": "5p",
+          "red": false
+        },
+        {
+          "id": "5p",
+          "red": false
+        },
+        {
+          "id": "7s",
+          "red": false
+        },
+        {
+          "id": "7s",
+          "red": false
+        },
+        {
+          "id": "7s",
+          "red": false
+        },
+        {
+          "id": "中",
+          "red": false
+        }
+      ],
+      "waitObjectTable": {
+        "RON": [],
+        "CHI": [],
+        "PON": [],
+        "KAN_LIGHT": []
+      }
+    },
+    "winning": "中",
+    "prevalent": "東",
+    "seat": "東",
+    "method": {
+      "tsumo": false,
+      "name": "ロン"
+    },
+    "lastCopy": false,
+    "expected": [
+      {
+        "point": 64,
+        "englishName": "Four Concealed Pungs",
+        "name": "四暗刻"
+      },
+      {
+        "point": 1,
+        "englishName": "Single Wait",
+        "name": "単調将"
+      }
+    ]
+  },
+  {
+    "hand": {
+      "fixedObjectList": [],
+      "janpaiObjectList": [
+        {
+          "id": "1s",
+          "red": false
+        },
+        {
+          "id": "2s",
+          "red": false
+        },
+        {
+          "id": "2s",
+          "red": false
+        },
+        {
+          "id": "3s",
+          "red": false
+        },
+        {
+          "id": "3s",
+          "red": false
+        },
+        {
+          "id": "5s",
+          "red": false
+        },
+        {
+          "id": "5s",
+          "red": false
+        },
+        {
+          "id": "7s",
+          "red": false
+        },
+        {
+          "id": "7s",
+          "red": false
+        },
+        {
+          "id": "8s",
+          "red": false
+        },
+        {
+          "id": "8s",
+          "red": false
+        },
+        {
+          "id": "9s",
+          "red": false
+        },
+        {
+          "id": "9s",
+          "red": false
+        }
+      ],
+      "waitObjectTable": {
+        "RON": [],
+        "CHI": [],
+        "PON": [],
+        "KAN_LIGHT": []
+      }
+    },
+    "winning": "1s",
+    "prevalent": "東",
+    "seat": "東",
+    "method": {
+      "tsumo": false,
+      "name": "ロン"
+    },
+    "lastCopy": false,
+    "expected": [
+      {
+        "point": 64,
+        "englishName": "Pure Terminal Chows",
+        "name": "一色双龍会"
+      },
+      {
+        "point": 2,
+        "englishName": "Concealed Hand",
+        "name": "門前清"
+      }
+    ]
+  },
+  {
+    "hand": {
+      "fixedObjectList": [],
+      "janpaiObjectList": [
+        {
+          "id": "2s",
+          "red": false
+        },
+        {
+          "id": "2s",
+          "red": false
+        },
+        {
+          "id": "2s",
+          "red": false
+        },
+        {
+          "id": "3s",
+          "red": false
+        },
+        {
+          "id": "3s",
+          "red": false
+        },
+        {
+          "id": "3s",
+          "red": false
+        },
+        {
+          "id": "3s",
+          "red": false
+        },
+        {
+          "id": "4s",
+          "red": false
+        },
+        {
+          "id": "4s",
+          "red": false
+        },
+        {
+          "id": "4s",
+          "red": false
+        },
+        {
+          "id": "4s",
+          "red": false
+        },
+        {
+          "id": "東",
+          "red": false
+        },
+        {
+          "id": "東",
+          "red": false
+        }
+      ],
+      "waitObjectTable": {
+        "RON": [],
+        "CHI": [],
+        "PON": [],
+        "KAN_LIGHT": []
+      }
+    },
+    "winning": "2s",
+    "prevalent": "東",
+    "seat": "東",
+    "method": {
+      "tsumo": false,
+      "name": "ロン"
+    },
+    "lastCopy": false,
+    "expected": [
+      {
+        "point": 48,
+        "englishName": "Quadruple Chow",
+        "name": "一色四同順"
+      },
+      {
+        "point": 6,
+        "englishName": "Half Flush",
+        "name": "混一色"
+      },
+      {
+        "point": 2,
+        "englishName": "Concealed Hand",
+        "name": "門前清"
+      }
+    ]
+  },
+  {
+    "hand": {
+      "fixedObjectList": [
+        {
+          "dark": false,
+          "janpaiObjectList": [
+            {
+              "id": "2m",
+              "red": false
+            },
+            {
+              "id": "2m",
+              "red": false
+            },
+            {
+              "id": "2m",
+              "red": false
+            }
+          ],
+          "type": "刻子"
+        },
+        {
+          "dark": false,
+          "janpaiObjectList": [
+            {
+              "id": "3m",
+              "red": false
+            },
+            {
+              "id": "3m",
+              "red": false
+            },
+            {
+              "id": "3m",
+              "red": false
+            }
+          ],
+          "type": "刻子"
+        },
+        {
+          "dark": false,
+          "janpaiObjectList": [
+            {
+              "id": "4m",
+              "red": false
+            },
+            {
+              "id": "4m",
+              "red": false
+            },
+            {
+              "id": "4m",
+              "red": false
+            }
+          ],
+          "type": "刻子"
+        }
+      ],
+      "janpaiObjectList": [
+        {
+          "id": "5m",
+          "red": false
+        },
+        {
+          "id": "5m",
+          "red": false
+        },
+        {
+          "id": "東",
+          "red": false
+        },
+        {
+          "id": "東",
+          "red": false
+        }
+      ],
+      "waitObjectTable": {
+        "RON": [],
+        "CHI": [],
+        "PON": [],
+        "KAN_LIGHT": []
+      }
+    },
+    "winning": "5m",
+    "prevalent": "東",
+    "seat": "東",
+    "method": {
+      "tsumo": false,
+      "name": "ロン"
+    },
+    "lastCopy": false,
+    "expected": [
+      {
+        "point": 48,
+        "englishName": "Four Pure Shifted Pungs",
+        "name": "一色四節高"
+      },
+      {
+        "point": 6,
+        "englishName": "Half Flush",
+        "name": "混一色"
+      }
+    ]
+  },
+  {
+    "hand": {
+      "fixedObjectList": [
+        {
+          "dark": false,
+          "janpaiObjectList": [
+            {
+              "id": "1m",
+              "red": false
+            },
+            {
+              "id": "1m",
+              "red": false
+            },
+            {
+              "id": "1m",
+              "red": false
+            }
+          ],
+          "type": "刻子"
+        },
+        {
+          "dark": false,
+          "janpaiObjectList": [
+            {
+              "id": "9p",
+              "red": false
+            },
+            {
+              "id": "9p",
+              "red": false
+            },
+            {
+              "id": "9p",
+              "red": false
+            }
+          ],
+          "type": "刻子"
+        },
+        {
+          "dark": false,
+          "janpaiObjectList": [
+            {
+              "id": "西",
+              "red": false
+            },
+            {
+              "id": "西",
+              "red": false
+            },
+            {
+              "id": "西",
+              "red": false
+            }
+          ],
+          "type": "刻子"
+        }
+      ],
+      "janpaiObjectList": [
+        {
+          "id": "南",
+          "red": false
+        },
+        {
+          "id": "南",
+          "red": false
+        },
+        {
+          "id": "發",
+          "red": false
+        },
+        {
+          "id": "發",
+          "red": false
+        }
+      ],
+      "waitObjectTable": {
+        "RON": [],
+        "CHI": [],
+        "PON": [],
+        "KAN_LIGHT": []
+      }
+    },
+    "winning": "南",
+    "prevalent": "東",
+    "seat": "東",
+    "method": {
+      "tsumo": false,
+      "name": "ロン"
+    },
+    "lastCopy": false,
+    "expected": [
+      {
+        "point": 32,
+        "englishName": "All Terminals and Honors",
+        "name": "混幺九"
+      },
+      {
+        "point": 1,
+        "englishName": "One Voided Suit",
+        "name": "缺一門"
+      }
+    ]
+  },
+  {
+    "hand": {
+      "fixedObjectList": [
+        {
+          "dark": false,
+          "janpaiObjectList": [
+            {
+              "id": "2m",
+              "red": false
+            },
+            {
+              "id": "2m",
+              "red": false
+            },
+            {
+              "id": "2m",
+              "red": false
+            }
+          ],
+          "type": "刻子"
+        },
+        {
+          "dark": false,
+          "janpaiObjectList": [
+            {
+              "id": "4m",
+              "red": false
+            },
+            {
+              "id": "4m",
+              "red": false
+            },
+            {
+              "id": "4m",
+              "red": false
+            }
+          ],
+          "type": "刻子"
+        },
+        {
+          "dark": false,
+          "janpaiObjectList": [
+            {
+              "id": "6p",
+              "red": false
+            },
+            {
+              "id": "6p",
+              "red": false
+            },
+            {
+              "id": "6p",
+              "red": false
+            }
+          ],
+          "type": "刻子"
+        }
+      ],
+      "janpaiObjectList": [
+        {
+          "id": "6p",
+          "red": false
+        },
+        {
+          "id": "6p",
+          "red": false
+        },
+        {
+          "id": "8s",
+          "red": false
+        },
+        {
+          "id": "8s",
+          "red": false
+        }
+      ],
+      "waitObjectTable": {
+        "RON": [],
+        "CHI": [],
+        "PON": [],
+        "KAN_LIGHT": []
+      }
+    },
+    "winning": "8s",
+    "prevalent": "東",
+    "seat": "東",
+    "method": {
+      "tsumo": false,
+      "name": "ロン"
+    },
+    "lastCopy": false,
+    "expected": [
+      {
+        "point": 24,
+        "englishName": "All Even Pungs",
+        "name": "全双刻"
+      }
+    ]
+  },
+  {
+    "hand": {
+      "fixedObjectList": [
+        {
+          "dark": false,
+          "janpaiObjectList": [
+            {
+              "id": "7m",
+              "red": false
+            },
+            {
+              "id": "8m",
+              "red": false
+            },
+            {
+              "id": "9m",
+              "red": false
+            }
+          ],
+          "type": "順子"
+        },
+        {
+          "dark": false,
+          "janpaiObjectList": [
+            {
+              "id": "1p",
+              "red": false
+            },
+            {
+              "id": "2p",
+              "red": false
+            },
+            {
+              "id": "3p",
+              "red": false
+            }
+          ],
+          "type": "順子"
+        },
+        {
+          "dark": false,
+          "janpaiObjectList": [
+            {
+              "id": "7p",
+              "red": false
+            },
+            {
+              "id": "8p",
+              "red": false
+            },
+            {
+              "id": "9p",
+              "red": false
+            }
+          ],
+          "type": "順子"
+        }
+      ],
+      "janpaiObjectList": [
+        {
+          "id": "2m",
+          "red": false
+        },
+        {
+          "id": "3m",
+          "red": false
+        },
+        {
+          "id": "5s",
+          "red": false
+        },
+        {
+          "id": "5s",
+          "red": false
+        }
+      ],
+      "waitObjectTable": {
+        "RON": [],
+        "CHI": [],
+        "PON": [],
+        "KAN_LIGHT": []
+      }
+    },
+    "winning": "1m",
+    "prevalent": "東",
+    "seat": "東",
+    "method": {
+      "tsumo": false,
+      "name": "ロン"
+    },
+    "lastCopy": false,
+    "expected": [
+      {
+        "point": 16,
+        "englishName": "Three-Suited Terminal Chows",
+        "name": "三色双龍会"
+      }
+    ]
+  },
+  {
+    "hand": {
+      "fixedObjectList": [
+        {
+          "dark": false,
+          "janpaiObjectList": [
+            {
+              "id": "5m",
+              "red": false
+            },
+            {
+              "id": "6m",
+              "red": false
+            },
+            {
+              "id": "7m",
+              "red": false
+            }
+          ],
+          "type": "順子"
+        },
+        {
+          "dark": false,
+          "janpaiObjectList": [
+            {
+              "id": "5p",
+              "red": false
+            },
+            {
+              "id": "5p",
+              "red": false
+            },
+            {
+              "id": "5p",
+              "red": false
+            }
+          ],
+          "type": "刻子"
+        },
+        {
+          "dark": false,
+          "janpaiObjectList": [
+            {
+              "id": "4s",
+              "red": false
+            },
+            {
+              "id": "5s",
+              "red": false
+            },
+            {
+              "id": "6s",
+              "red": false
+            }
+          ],
+          "type": "順子"
+        }
+      ],
+      "janpaiObjectList": [
+        {
+          "id": "3m",
+          "red": false
+        },
+        {
+          "id": "4m",
+          "red": false
+        },
+        {
+          "id": "5s",
+          "red": false
+        },
+        {
+          "id": "5s",
+          "red": false
+        }
+      ],
+      "waitObjectTable": {
+        "RON": [],
+        "CHI": [],
+        "PON": [],
+        "KAN_LIGHT": []
+      }
+    },
+    "winning": "5m",
+    "prevalent": "東",
+    "seat": "東",
+    "method": {
+      "tsumo": false,
+      "name": "ロン"
+    },
+    "lastCopy": false,
+    "expected": [
+      {
+        "point": 16,
+        "englishName": "All Fives",
+        "name": "全帯五"
+      }
+    ]
+  },
+  {
+    "hand": {
+      "fixedObjectList": [],
+      "janpaiObjectList": [
+        {
+          "id": "1m",
+          "red": false
+        },
+        {
+          "id": "4m",
+          "red": false
+        },
+        {
+          "id": "7m",
+          "red": false
+        },
+        {
+          "id": "3p",
+          "red": false
+        },
+        {
+          "id": "6p",
+          "red": false
+        },
+        {
+          "id": "9p",
+          "red": false
+        },
+        {
+          "id": "2s",
+          "red": false
+        },
+        {
+          "id": "5s",
+          "red": false
+        },
+        {
+          "id": "東",
+          "red": false
+        },
+        {
+          "id": "南",
+          "red": false
+        },
+        {
+          "id": "西",
+          "red": false
+        },
+        {
+          "id": "北",
+          "red": false
+        },
+        {
+          "id": "白",
+          "red": false
+        }
+      ],
+      "waitObjectTable": {
+        "RON": [],
+        "CHI": [],
+        "PON": [],
+        "KAN_LIGHT": []
+      }
+    },
+    "winning": "發",
+    "prevalent": "東",
+    "seat": "東",
+    "method": {
+      "tsumo": false,
+      "name": "ロン"
+    },
+    "lastCopy": false,
+    "expected": [
+      {
+        "point": 12,
+        "englishName": "Lesser Honors and Knitted Tiles",
+        "name": "全不靠"
+      }
+    ]
+  },
+  {
+    "hand": {
+      "fixedObjectList": [
+        {
+          "dark": false,
+          "janpaiObjectList": [
+            {
+              "id": "東",
+              "red": false
+            },
+            {
+              "id": "東",
+              "red": false
+            },
+            {
+              "id": "東",
+              "red": false
+            }
+          ],
+          "type": "刻子"
+        },
+        {
+          "dark": false,
+          "janpaiObjectList": [
+            {
+              "id": "南",
+              "red": false
+            },
+            {
+              "id": "南",
+              "red": false
+            },
+            {
+              "id": "南",
+              "red": false
+            }
+          ],
+          "type": "刻子"
+        },
+        {
+          "dark": false,
+          "janpaiObjectList": [
+            {
+              "id": "西",
+              "red": false
+            },
+            {
+              "id": "西",
+              "red": false
+            },
+            {
+              "id": "西",
+              "red": false
+            }
+          ],
+          "type": "刻子"
+        }
+      ],
+      "janpaiObjectList": [
+        {
+          "id": "1m",
+          "red": false
+        },
+        {
+          "id": "1m",
+          "red": false
+        },
+        {
+          "id": "5p",
+          "red": false
+        },
+        {
+          "id": "5p",
+          "red": false
+        }
+      ],
+      "waitObjectTable": {
+        "RON": [],
+        "CHI": [],
+        "PON": [],
+        "KAN_LIGHT": []
+      }
+    },
+    "winning": "1m",
+    "prevalent": "東",
+    "seat": "南",
+    "method": {
+      "tsumo": false,
+      "name": "ロン"
+    },
+    "lastCopy": false,
+    "expected": [
+      {
+        "point": 12,
+        "englishName": "Big Three Winds",
+        "name": "三風刻"
+      },
+      {
+        "point": 2,
+        "englishName": "Prevalent Wind",
+        "name": "圈風刻"
+      },
+      {
+        "point": 2,
+        "englishName": "Seat Wind",
+        "name": "門風刻"
+      },
+      {
+        "point": 6,
+        "englishName": "All Pungs",
+        "name": "碰碰和"
+      },
+      {
+        "point": 1,
+        "englishName": "Pung of Terminals or Honors",
+        "name": "幺九刻"
+      },
+      {
+        "point": 1,
+        "englishName": "One Voided Suit",
+        "name": "缺一門"
+      }
+    ]
+  },
+  {
+    "hand": {
+      "fixedObjectList": [
+        {
+          "dark": false,
+          "janpaiObjectList": [
+            {
+              "id": "1p",
+              "red": false
+            },
+            {
+              "id": "2p",
+              "red": false
+            },
+            {
+              "id": "3p",
+              "red": false
+            }
+          ],
+          "type": "順子"
+        },
+        {
+          "dark": false,
+          "janpaiObjectList": [
+            {
+              "id": "3p",
+              "red": false
+            },
+            {
+              "id": "4p",
+              "red": false
+            },
+            {
+              "id": "5p",
+              "red": false
+            }
+          ],
+          "type": "順子"
+        },
+        {
+          "dark": false,
+          "janpaiObjectList": [
+            {
+              "id": "5s",
+              "red": false
+            },
+            {
+              "id": "5s",
+              "red": false
+            },
+            {
+              "id": "5s",
+              "red": false
+            }
+          ],
+          "type": "刻子"
+        }
+      ],
+      "janpaiObjectList": [
+        {
+          "id": "8s",
+          "red": false
+        },
+        {
+          "id": "8s",
+          "red": false
+        },
+        {
+          "id": "白",
+          "red": false
+        },
+        {
+          "id": "白",
+          "red": false
+        }
+      ],
+      "waitObjectTable": {
+        "RON": [],
+        "CHI": [],
+        "PON": [],
+        "KAN_LIGHT": []
+      }
+    },
+    "winning": "8s",
+    "prevalent": "東",
+    "seat": "東",
+    "method": {
+      "tsumo": false,
+      "name": "ロン"
+    },
+    "lastCopy": false,
+    "expected": [
+      {
+        "point": 8,
+        "englishName": "Reversible Tiles",
+        "name": "推不倒"
+      }
+    ]
+  },
+  {
+    "hand": {
+      "fixedObjectList": [
+        {
+          "dark": false,
+          "janpaiObjectList": [
+            {
+              "id": "1p",
+              "red": false
+            },
+            {
+              "id": "2p",
+              "red": false
+            },
+            {
+              "id": "3p",
+              "red": false
+            }
+          ],
+          "type": "順子"
+        },
+        {
+          "dark": false,
+          "janpaiObjectList": [
+            {
+              "id": "3p",
+              "red": false
+            },
+            {
+              "id": "4p",
+              "red": false
+            },
+            {
+              "id": "5p",
+              "red": false
+            }
+          ],
+          "type": "順子"
+        },
+        {
+          "dark": false,
+          "janpaiObjectList": [
+            {
+              "id": "5s",
+              "red": false
+            },
+            {
+              "id": "5s",
+              "red": false
+            },
+            {
+              "id": "5s",
+              "red": false
+            }
+          ],
+          "type": "刻子"
+        }
+      ],
+      "janpaiObjectList": [
+        {
+          "id": "7m",
+          "red": false
+        },
+        {
+          "id": "8m",
+          "red": false
+        },
+        {
+          "id": "白",
+          "red": false
+        },
+        {
+          "id": "白",
+          "red": false
+        }
+      ],
+      "waitObjectTable": {
+        "RON": [],
+        "CHI": [],
+        "PON": [],
+        "KAN_LIGHT": []
+      }
+    },
+    "winning": "9m",
+    "prevalent": "東",
+    "seat": "東",
+    "method": {
+      "tsumo": false,
+      "name": "搶槓"
+    },
+    "lastCopy": true,
+    "expected": [
+      {
+        "point": 8,
+        "englishName": "Robbing the Kong",
+        "name": "搶槓和"
+      }
+    ]
+  },
+  {
+    "hand": {
+      "fixedObjectList": [
+        {
+          "dark": false,
+          "janpaiObjectList": [
+            {
+              "id": "6m",
+              "red": false
+            },
+            {
+              "id": "7m",
+              "red": false
+            },
+            {
+              "id": "8m",
+              "red": false
+            }
+          ],
+          "type": "順子"
+        },
+        {
+          "dark": false,
+          "janpaiObjectList": [
+            {
+              "id": "2p",
+              "red": false
+            },
+            {
+              "id": "3p",
+              "red": false
+            },
+            {
+              "id": "4p",
+              "red": false
+            }
+          ],
+          "type": "順子"
+        },
+        {
+          "dark": false,
+          "janpaiObjectList": [
+            {
+              "id": "4p",
+              "red": false
+            },
+            {
+              "id": "5p",
+              "red": false
+            },
+            {
+              "id": "6p",
+              "red": false
+            }
+          ],
+          "type": "順子"
+        },
+        {
+          "dark": false,
+          "janpaiObjectList": [
+            {
+              "id": "5s",
+              "red": false
+            },
+            {
+              "id": "5s",
+              "red": false
+            },
+            {
+              "id": "5s",
+              "red": false
+            }
+          ],
+          "type": "刻子"
+        }
+      ],
+      "janpaiObjectList": [
+        {
+          "id": "8s",
+          "red": false
+        }
+      ],
+      "waitObjectTable": {
+        "RON": [],
+        "CHI": [],
+        "PON": [],
+        "KAN_LIGHT": []
+      }
+    },
+    "winning": "8s",
+    "prevalent": "東",
+    "seat": "東",
+    "method": {
+      "tsumo": false,
+      "name": "ロン"
+    },
+    "lastCopy": false,
+    "expected": [
+      {
+        "point": 2,
+        "englishName": "All Simples",
+        "name": "断幺"
+      },
+      {
+        "point": 6,
+        "englishName": "Melded Hand",
+        "name": "全求人"
+      }
+    ]
+  },
+  {
+    "hand": {
+      "fixedObjectList": [
+        {
+          "dark": false,
+          "janpaiObjectList": [
+            {
+              "id": "東",
+              "red": false
+            },
+            {
+              "id": "東",
+              "red": false
+            },
+            {
+              "id": "東",
+              "red": false
+            }
+          ],
+          "type": "刻子"
+        },
+        {
+          "dark": false,
+          "janpaiObjectList": [
+            {
+              "id": "白",
+              "red": false
+            },
+            {
+              "id": "白",
+              "red": false
+            },
+            {
+              "id": "白",
+              "red": false
+            }
+          ],
+          "type": "刻子"
+        },
+        {
+          "dark": false,
+          "janpaiObjectList": [
+            {
+              "id": "發",
+              "red": false
+            },
+            {
+              "id": "發",
+              "red": false
+            },
+            {
+              "id": "發",
+              "red": false
+            }
+          ],
+          "type": "刻子"
+        }
+      ],
+      "janpaiObjectList": [
+        {
+          "id": "4p",
+          "red": false
+        },
+        {
+          "id": "4p",
+          "red": false
+        },
+        {
+          "id": "南",
+          "red": false
+        },
+        {
+          "id": "南",
+          "red": false
+        }
+      ],
+      "waitObjectTable": {
+        "RON": [],
+        "CHI": [],
+        "PON": [],
+        "KAN_LIGHT": []
+      }
+    },
+    "winning": "南",
+    "prevalent": "東",
+    "seat": "南",
+    "method": {
+      "tsumo": false,
+      "name": "ロン"
+    },
+    "lastCopy": false,
+    "expected": [
+      {
+        "point": 2,
+        "englishName": "Seat Wind",
+        "name": "門風刻"
+      },
+      {
+        "point": 2,
+        "englishName": "Prevalent Wind",
+        "name": "圈風刻"
+      },
+      {
+        "point": 6,
+        "englishName": "Two Dragon Pungs",
+        "name": "双箭刻"
+      },
+      {
+        "point": 6,
+        "englishName": "All Pungs",
+        "name": "碰碰和"
+      },
+      {
+        "point": 6,
+        "englishName": "Half Flush",
+        "name": "混一色"
+      }
+    ]
+  },
+  {
+    "hand": {
+      "fixedObjectList": [
+        {
+          "dark": false,
+          "janpaiObjectList": [
+            {
+              "id": "東",
+              "red": false
+            },
+            {
+              "id": "東",
+              "red": false
+            },
+            {
+              "id": "東",
+              "red": false
+            }
+          ],
+          "type": "刻子"
+        },
+        {
+          "dark": false,
+          "janpaiObjectList": [
+            {
+              "id": "1m",
+              "red": false
+            },
+            {
+              "id": "1m",
+              "red": false
+            },
+            {
+              "id": "1m",
+              "red": false
+            }
+          ],
+          "type": "刻子"
+        },
+        {
+          "dark": false,
+          "janpaiObjectList": [
+            {
+              "id": "2p",
+              "red": false
+            },
+            {
+              "id": "2p",
+              "red": false
+            },
+            {
+              "id": "2p",
+              "red": false
+            }
+          ],
+          "type": "刻子"
+        }
+      ],
+      "janpaiObjectList": [
+        {
+          "id": "2m",
+          "red": false
+        },
+        {
+          "id": "3m",
+          "red": false
+        },
+        {
+          "id": "4s",
+          "red": false
+        },
+        {
+          "id": "4s",
+          "red": false
+        }
+      ],
+      "waitObjectTable": {
+        "RON": [],
+        "CHI": [],
+        "PON": [],
+        "KAN_LIGHT": []
+      }
+    },
+    "winning": "4m",
+    "prevalent": "東",
+    "seat": "東",
+    "method": {
+      "tsumo": false,
+      "name": "ロン"
+    },
+    "lastCopy": false,
+    "expected": [
+      {
+        "point": 2,
+        "englishName": "Prevalent Wind",
+        "name": "圈風刻"
+      },
+      {
+        "point": 2,
+        "englishName": "Seat Wind",
+        "name": "門風刻"
+      },
+      {
+        "point": 1,
+        "englishName": "Pung of Terminals or Honors",
+        "name": "幺九刻"
+      }
+    ]
+  },
+  {
+    "hand": {
+      "fixedObjectList": [
+        {
+          "dark": false,
+          "janpaiObjectList": [
+            {
+              "id": "3s",
+              "red": false
+            },
+            {
+              "id": "4s",
+              "red": false
+            },
+            {
+              "id": "5s",
+              "red": false
+            }
+          ],
+          "type": "順子"
+        }
+      ],
+      "janpaiObjectList": [
+        {
+          "id": "3m",
+          "red": false
+        },
+        {
+          "id": "6m",
+          "red": false
+        },
+        {
+          "id": "8m",
+          "red": false
+        },
+        {
+          "id": "9m",
+          "red": false
+        },
+        {
+          "id": "1p",
+          "red": false
+        },
+        {
+          "id": "4p",
+          "red": false
+        },
+        {
+          "id": "7p",
+          "red": false
+        },
+        {
+          "id": "2s",
+          "red": false
+        },
+        {
+          "id": "5s",
+          "red": false
+        },
+        {
+          "id": "8s",
+          "red": false
+        }
+      ],
+      "waitObjectTable": {
+        "RON": [],
+        "CHI": [],
+        "PON": [],
+        "KAN_LIGHT": []
+      }
+    },
+    "winning": "8m",
+    "prevalent": "東",
+    "seat": "東",
+    "method": {
+      "tsumo": false,
+      "name": "ロン"
+    },
+    "lastCopy": false,
+    "expected": [
+      {
+        "point": 2,
+        "englishName": "All Chows",
+        "name": "平和"
+      },
+      {
+        "point": 12,
+        "englishName": "Knitted Straight",
+        "name": "組合龍"
+      },
+      {
+        "point": 1,
+        "englishName": "Single Wait",
+        "name": "単調将"
+      }
+    ]
+  },
+  {
+    "hand": {
+      "fixedObjectList": [],
+      "janpaiObjectList": [
+        {
+          "id": "3m",
+          "red": false
+        },
+        {
+          "id": "6m",
+          "red": false
+        },
+        {
+          "id": "9m",
+          "red": false
+        },
+        {
+          "id": "1p",
+          "red": false
+        },
+        {
+          "id": "4p",
+          "red": false
+        },
+        {
+          "id": "7p",
+          "red": false
+        },
+        {
+          "id": "2s",
+          "red": false
+        },
+        {
+          "id": "4s",
+          "red": false
+        },
+        {
+          "id": "5s",
+          "red": false
+        },
+        {
+          "id": "6s",
+          "red": false
+        },
+        {
+          "id": "8s",
+          "red": false
+        },
+        {
+          "id": "9s",
+          "red": false
+        },
+        {
+          "id": "9s",
+          "red": false
+        }
+      ],
+      "waitObjectTable": {
+        "RON": [],
+        "CHI": [],
+        "PON": [],
+        "KAN_LIGHT": []
+      }
+    },
+    "winning": "5s",
+    "prevalent": "東",
+    "seat": "東",
+    "method": {
+      "tsumo": false,
+      "name": "ロン"
+    },
+    "lastCopy": false,
+    "expected": [
+      {
+        "point": 2,
+        "englishName": "All Chows",
+        "name": "平和"
+      },
+      {
+        "point": 12,
+        "englishName": "Knitted Straight",
+        "name": "組合龍"
+      },
+      {
+        "point": 2,
+        "englishName": "Concealed Hand",
+        "name": "門前清"
+      }
+    ]
+  },
+  {
+    "hand": {
+      "fixedObjectList": [],
+      "janpaiObjectList": [
+        {
+          "id": "1m",
+          "red": false
+        },
+        {
+          "id": "2m",
+          "red": false
+        },
+        {
+          "id": "3m",
+          "red": false
+        },
+        {
+          "id": "6m",
+          "red": false
+        },
+        {
+          "id": "9m",
+          "red": false
+        },
+        {
+          "id": "1p",
+          "red": false
+        },
+        {
+          "id": "4p",
+          "red": false
+        },
+        {
+          "id": "7p",
+          "red": false
+        },
+        {
+          "id": "2s",
+          "red": false
+        },
+        {
+          "id": "5s",
+          "red": false
+        },
+        {
+          "id": "8s",
+          "red": false
+        },
+        {
+          "id": "9s",
+          "red": false
+        },
+        {
+          "id": "9s",
+          "red": false
+        }
+      ],
+      "waitObjectTable": {
+        "RON": [],
+        "CHI": [],
+        "PON": [],
+        "KAN_LIGHT": []
+      }
+    },
+    "winning": "3m",
+    "prevalent": "東",
+    "seat": "東",
+    "method": {
+      "tsumo": false,
+      "name": "ロン"
+    },
+    "lastCopy": false,
+    "expected": [
+      {
+        "point": 2,
+        "englishName": "All Chows",
+        "name": "平和"
+      },
+      {
+        "point": 12,
+        "englishName": "Knitted Straight",
+        "name": "組合龍"
+      },
+      {
+        "point": 2,
+        "englishName": "Concealed Hand",
+        "name": "門前清"
+      }
+    ]
+  },
+  {
+    "hand": {
+      "fixedObjectList": [],
+      "janpaiObjectList": [
+        {
+          "id": "3m",
+          "red": false
+        },
+        {
+          "id": "6m",
+          "red": false
+        },
+        {
+          "id": "9m",
+          "red": false
+        },
+        {
+          "id": "9m",
+          "red": false
+        },
+        {
+          "id": "1p",
+          "red": false
+        },
+        {
+          "id": "4p",
+          "red": false
+        },
+        {
+          "id": "7p",
+          "red": false
+        },
+        {
+          "id": "2s",
+          "red": false
+        },
+        {
+          "id": "4s",
+          "red": false
+        },
+        {
+          "id": "5s",
+          "red": false
+        },
+        {
+          "id": "5s",
+          "red": false
+        },
+        {
+          "id": "6s",
+          "red": false
+        },
+        {
+          "id": "8s",
+          "red": false
+        }
+      ],
+      "waitObjectTable": {
+        "RON": [],
+        "CHI": [],
+        "PON": [],
+        "KAN_LIGHT": []
+      }
+    },
+    "winning": "9m",
+    "prevalent": "東",
+    "seat": "東",
+    "method": {
+      "tsumo": false,
+      "name": "ロン"
+    },
+    "lastCopy": false,
+    "expected": [
+      {
+        "point": 2,
+        "englishName": "All Chows",
+        "name": "平和"
+      },
+      {
+        "point": 12,
+        "englishName": "Knitted Straight",
+        "name": "組合龍"
+      },
+      {
+        "point": 2,
+        "englishName": "Concealed Hand",
+        "name": "門前清"
+      }
+    ]
+  },
+  {
+    "hand": {
+      "fixedObjectList": [],
+      "janpaiObjectList": [
+        {
+          "id": "2s",
+          "red": false
+        },
+        {
+          "id": "2s",
+          "red": false
+        },
+        {
+          "id": "2s",
+          "red": false
+        },
+        {
+          "id": "2s",
+          "red": false
+        },
+        {
+          "id": "4s",
+          "red": false
+        },
+        {
+          "id": "4s",
+          "red": false
+        },
+        {
+          "id": "6s",
+          "red": false
+        },
+        {
+          "id": "6s",
+          "red": false
+        },
+        {
+          "id": "8s",
+          "red": false
+        },
+        {
+          "id": "8s",
+          "red": false
+        },
+        {
+          "id": "發",
+          "red": false
+        },
+        {
+          "id": "發",
+          "red": false
+        },
+        {
+          "id": "發",
+          "red": false
+        }
+      ],
+      "waitObjectTable": {
+        "RON": [],
+        "CHI": [],
+        "PON": [],
+        "KAN_LIGHT": []
+      }
+    },
+    "winning": "發",
+    "prevalent": "東",
+    "seat": "東",
+    "method": {
+      "tsumo": false,
+      "name": "ロン"
+    },
+    "lastCopy": false,
+    "expected": [
+      {
+        "point": 24,
+        "englishName": "Seven Pairs",
+        "name": "七対"
+      },
+      {
+        "point": 88,
+        "englishName": "All Green",
+        "name": "緑一色"
+      },
+      {
+        "point": 6,
+        "englishName": "Half Flush",
+        "name": "混一色"
+      },
+      {
+        "point": 2,
+        "englishName": "Tile Hog",
+        "name": "四帰一"
+      }
+    ]
+  },
+  {
+    "hand": {
+      "fixedObjectList": [],
+      "janpaiObjectList": [
+        {
+          "id": "2s",
+          "red": false
+        },
+        {
+          "id": "2s",
+          "red": false
+        },
+        {
+          "id": "3s",
+          "red": false
+        },
+        {
+          "id": "3s",
+          "red": false
+        },
+        {
+          "id": "4s",
+          "red": false
+        },
+        {
+          "id": "4s",
+          "red": false
+        },
+        {
+          "id": "6s",
+          "red": false
+        },
+        {
+          "id": "6s",
+          "red": false
+        },
+        {
+          "id": "8s",
+          "red": false
+        },
+        {
+          "id": "8s",
+          "red": false
+        },
+        {
+          "id": "發",
+          "red": false
+        },
+        {
+          "id": "發",
+          "red": false
+        },
+        {
+          "id": "發",
+          "red": false
+        }
+      ],
+      "waitObjectTable": {
+        "RON": [],
+        "CHI": [],
+        "PON": [],
+        "KAN_LIGHT": []
+      }
+    },
+    "winning": "發",
+    "prevalent": "東",
+    "seat": "東",
+    "method": {
+      "tsumo": false,
+      "name": "ロン"
+    },
+    "lastCopy": false,
+    "expected": [
+      {
+        "point": 24,
+        "englishName": "Seven Pairs",
+        "name": "七対"
+      },
+      {
+        "point": 88,
+        "englishName": "All Green",
+        "name": "緑一色"
+      },
+      {
+        "point": 6,
+        "englishName": "Half Flush",
+        "name": "混一色"
+      }
+    ]
+  }
+]

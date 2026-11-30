@@ -1,0 +1,7 @@
+src/lib/vendor/
+tests/vendor/
+static/
+bun.lock
+build/
+tmp/
+.svelte-kit/
