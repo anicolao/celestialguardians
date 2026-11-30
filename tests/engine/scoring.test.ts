@@ -197,3 +197,17 @@ test('reject impossible tile identity, flowers as playable tiles and invalid Ill
   expect(scoreHand({ ...input, illusion: { tile: input.tiles[0], delta: -1 } }).valid).toBe(false);
   expect(scoreHand({ ...input, flowers: 9 }).valid).toBe(false);
 });
+
+test('all fan fixtures map to the pinned edition and printed source pages', async () => {
+  const references = await import('../../docs/scoring-references.json');
+  expect(references.edition).toContain('December 2014');
+  for (const [index, pattern] of catalogue.entries()) {
+    const reference = (references.patterns as Record<string, { fan: number; pages: number[] }>)[
+      pattern.id
+    ];
+    expect(reference.fan).toBe(index + 1);
+    expect(reference.pages).toHaveLength(2);
+    expect(reference.pages[0]).toBeGreaterThanOrEqual(29);
+    expect(reference.pages[1]).toBeLessThanOrEqual(56);
+  }
+});

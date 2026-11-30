@@ -1,6 +1,10 @@
 import { initializeApp, getApps } from 'firebase/app';
 import { getAuth, connectAuthEmulator, signInAnonymously } from 'firebase/auth';
-import { getFirestore, connectFirestoreEmulator } from 'firebase/firestore';
+import {
+  initializeFirestore,
+  connectFirestoreEmulator,
+  type FirestoreSettings,
+} from 'firebase/firestore';
 let connection: ReturnType<typeof connect> | undefined;
 async function connect() {
   const emulator = import.meta.env.VITE_USE_FIREBASE_EMULATORS === 'true';
@@ -21,7 +25,10 @@ async function connect() {
     throw Error('Configure this game’s Firebase connection or start emulator mode. See README.');
   const app = getApps()[0] ?? initializeApp(config),
     auth = getAuth(app),
-    db = getFirestore(app);
+    db = initializeFirestore(app, {
+      experimentalAutoDetectLongPolling: true,
+      useFetchStreams: false,
+    } as FirestoreSettings);
   if (emulator) {
     connectAuthEmulator(auth, 'http://127.0.0.1:19299', { disableWarnings: true });
     connectFirestoreEmulator(db, '127.0.0.1', 18299);

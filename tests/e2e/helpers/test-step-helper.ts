@@ -51,7 +51,7 @@ export class TestStepHelper {
   }
   generateDocs() {
     const content =
-      `# ${this.title}\n\n${this.purpose}\n\nBrowser: ${this.info.project.name}. Platform: ${process.platform}. Rules: prototype-v1.\n\n` +
+      `# ${this.title}\n\n${this.purpose}\n\nViewport: ${this.page.viewportSize()?.width}×${this.page.viewportSize()?.height}. Browser: ${this.info.project.name}. Platform: ${process.platform}. Rules: prototype-v1.\n\n` +
       this.steps
         .map(
           (s, i) =>

@@ -1,0 +1,573 @@
+{
+  "edition": "WMO, second edition, December 2014",
+  "url": "https://mahjongclublausanne.ch/wp-content/uploads/2024/03/Greenbook2021_Chinese-EN.pdf",
+  "patterns": {
+    "BIG_FOUR_WINDS": {
+      "fan": 1,
+      "pages": [
+        29,
+        30
+      ]
+    },
+    "BIG_THREE_DRAGONS": {
+      "fan": 2,
+      "pages": [
+        31,
+        32
+      ]
+    },
+    "NINE_GATES": {
+      "fan": 4,
+      "pages": [
+        31,
+        32
+      ]
+    },
+    "FOUR_KONGS": {
+      "fan": 5,
+      "pages": [
+        31,
+        32
+      ]
+    },
+    "ALL_GREEN": {
+      "fan": 3,
+      "pages": [
+        31,
+        32
+      ]
+    },
+    "SEVEN_SHIFTED_PAIRS": {
+      "fan": 6,
+      "pages": [
+        31,
+        32
+      ]
+    },
+    "THIRTEEN_ORPHANS": {
+      "fan": 7,
+      "pages": [
+        33,
+        34
+      ]
+    },
+    "LITTLE_THREE_DRAGONS": {
+      "fan": 10,
+      "pages": [
+        33,
+        34
+      ]
+    },
+    "ALL_TERMINALS": {
+      "fan": 8,
+      "pages": [
+        33,
+        34
+      ]
+    },
+    "ALL_HONORS": {
+      "fan": 11,
+      "pages": [
+        33,
+        34
+      ]
+    },
+    "LITTLE_FOUR_WINDS": {
+      "fan": 9,
+      "pages": [
+        33,
+        34
+      ]
+    },
+    "FOUR_CONCEALED_PUNGS": {
+      "fan": 12,
+      "pages": [
+        33,
+        34
+      ]
+    },
+    "PURE_TERMINAL_CHOWS": {
+      "fan": 13,
+      "pages": [
+        35,
+        36
+      ]
+    },
+    "FOUR_PURE_SHIFTED_CHOWS": {
+      "fan": 16,
+      "pages": [
+        35,
+        36
+      ]
+    },
+    "QUADRUPLE_CHOW": {
+      "fan": 14,
+      "pages": [
+        35,
+        36
+      ]
+    },
+    "THREE_KONGS": {
+      "fan": 17,
+      "pages": [
+        35,
+        36
+      ]
+    },
+    "FOUR_PURE_SHIFTED_PUNGS": {
+      "fan": 15,
+      "pages": [
+        35,
+        36
+      ]
+    },
+    "ALL_TERMINALS_AND_HONORS": {
+      "fan": 18,
+      "pages": [
+        35,
+        36
+      ]
+    },
+    "SEVEN_PAIRS": {
+      "fan": 19,
+      "pages": [
+        37,
+        38
+      ]
+    },
+    "FULL_FLUSH": {
+      "fan": 22,
+      "pages": [
+        37,
+        38
+      ]
+    },
+    "GREATER_HONORS_AND_KNITTED_TILES": {
+      "fan": 20,
+      "pages": [
+        37,
+        38
+      ]
+    },
+    "PURE_TRIPLE_CHOW": {
+      "fan": 23,
+      "pages": [
+        37,
+        38
+      ]
+    },
+    "ALL_EVEN_PUNGS": {
+      "fan": 21,
+      "pages": [
+        37,
+        38
+      ]
+    },
+    "PURE_SHIFTED_PUNGS": {
+      "fan": 24,
+      "pages": [
+        37,
+        38
+      ]
+    },
+    "UPPER_TILES": {
+      "fan": 25,
+      "pages": [
+        39,
+        40
+      ]
+    },
+    "PURE_STRAIGHT": {
+      "fan": 28,
+      "pages": [
+        39,
+        40
+      ]
+    },
+    "MIDDLE_TILES": {
+      "fan": 26,
+      "pages": [
+        39,
+        40
+      ]
+    },
+    "THREE_SUITED_TERMINAL_CHOWS": {
+      "fan": 29,
+      "pages": [
+        39,
+        40
+      ]
+    },
+    "PURE_SHIFTED_CHOWS": {
+      "fan": 30,
+      "pages": [
+        39,
+        40
+      ]
+    },
+    "LOWER_TILES": {
+      "fan": 27,
+      "pages": [
+        39,
+        40
+      ]
+    },
+    "ALL_FIVES": {
+      "fan": 31,
+      "pages": [
+        41,
+        42
+      ]
+    },
+    "LESSER_HONORS_AND_KNITTED_TILES": {
+      "fan": 34,
+      "pages": [
+        41,
+        42
+      ]
+    },
+    "TRIPLE_PUNG": {
+      "fan": 32,
+      "pages": [
+        41,
+        42
+      ]
+    },
+    "KNITTED_STRAIGHT": {
+      "fan": 35,
+      "pages": [
+        41,
+        42
+      ]
+    },
+    "THREE_CONCEALED_PUNGS": {
+      "fan": 33,
+      "pages": [
+        41,
+        42
+      ]
+    },
+    "UPPER_FOUR": {
+      "fan": 36,
+      "pages": [
+        43,
+        44
+      ]
+    },
+    "MIXED_STRAIGHT": {
+      "fan": 39,
+      "pages": [
+        43,
+        44
+      ]
+    },
+    "REVERSIBLE_TILES": {
+      "fan": 40,
+      "pages": [
+        43,
+        44
+      ]
+    },
+    "LOWER_FOUR": {
+      "fan": 37,
+      "pages": [
+        43,
+        44
+      ]
+    },
+    "BIG_THREE_WINDS": {
+      "fan": 38,
+      "pages": [
+        43,
+        44
+      ]
+    },
+    "MIXED_TRIPLE_CHOW": {
+      "fan": 41,
+      "pages": [
+        43,
+        44
+      ]
+    },
+    "MIXED_SHIFTED_PUNGS": {
+      "fan": 42,
+      "pages": [
+        45,
+        46
+      ]
+    },
+    "OUT_WITH_REPLACEMENT_TILE": {
+      "fan": 46,
+      "pages": [
+        45,
+        46
+      ]
+    },
+    "ROBBING_THE_KONG": {
+      "fan": 47,
+      "pages": [
+        45,
+        46
+      ]
+    },
+    "CHICKEN_HAND": {
+      "fan": 43,
+      "pages": [
+        45,
+        46
+      ]
+    },
+    "TWO_CONCEALED_KONGS": {
+      "fan": 48,
+      "pages": [
+        45,
+        46
+      ]
+    },
+    "LAST_TILE_DRAW": {
+      "fan": 44,
+      "pages": [
+        45,
+        46
+      ]
+    },
+    "ALL_PUNGS": {
+      "fan": 49,
+      "pages": [
+        45,
+        46
+      ]
+    },
+    "LAST_TILE_CLAIM": {
+      "fan": 45,
+      "pages": [
+        45,
+        46
+      ]
+    },
+    "HALF_FLUSH": {
+      "fan": 50,
+      "pages": [
+        47,
+        48
+      ]
+    },
+    "TWO_DRAGON_PUNGS": {
+      "fan": 54,
+      "pages": [
+        47,
+        48
+      ]
+    },
+    "MIXED_SHIFTED_CHOWS": {
+      "fan": 51,
+      "pages": [
+        47,
+        48
+      ]
+    },
+    "OUTSIDE_HAND": {
+      "fan": 55,
+      "pages": [
+        47,
+        48
+      ]
+    },
+    "ALL_TYPES": {
+      "fan": 52,
+      "pages": [
+        47,
+        48
+      ]
+    },
+    "FULLY_CONCEALED_HAND": {
+      "fan": 56,
+      "pages": [
+        47,
+        48
+      ]
+    },
+    "MELDED_HAND": {
+      "fan": 53,
+      "pages": [
+        47,
+        48
+      ]
+    },
+    "TWO_MELDED_KONGS": {
+      "fan": 57,
+      "pages": [
+        49,
+        50
+      ]
+    },
+    "PREVALENT_WIND": {
+      "fan": 60,
+      "pages": [
+        49,
+        50
+      ]
+    },
+    "SEAT_WIND": {
+      "fan": 61,
+      "pages": [
+        49,
+        50
+      ]
+    },
+    "LAST_TILE": {
+      "fan": 58,
+      "pages": [
+        49,
+        50
+      ]
+    },
+    "DRAGON_PUNG": {
+      "fan": 59,
+      "pages": [
+        49,
+        50
+      ]
+    },
+    "CONCEALED_HAND": {
+      "fan": 62,
+      "pages": [
+        49,
+        50
+      ]
+    },
+    "ALL_CHOWS": {
+      "fan": 63,
+      "pages": [
+        51,
+        52
+      ]
+    },
+    "CONCEALED_KONG": {
+      "fan": 67,
+      "pages": [
+        51,
+        52
+      ]
+    },
+    "TILE_HOG": {
+      "fan": 64,
+      "pages": [
+        51,
+        52
+      ]
+    },
+    "ALL_SIMPLES": {
+      "fan": 68,
+      "pages": [
+        51,
+        52
+      ]
+    },
+    "DOUBLE_PUNG": {
+      "fan": 65,
+      "pages": [
+        51,
+        52
+      ]
+    },
+    "PURE_DOUBLE_CHOW": {
+      "fan": 69,
+      "pages": [
+        51,
+        52
+      ]
+    },
+    "MIXED_DOUBLE_CHOW": {
+      "fan": 70,
+      "pages": [
+        51,
+        52
+      ]
+    },
+    "TWO_CONCEALED_PUNGS": {
+      "fan": 66,
+      "pages": [
+        51,
+        52
+      ]
+    },
+    "SHORT_STRAIGHT": {
+      "fan": 71,
+      "pages": [
+        51,
+        52
+      ]
+    },
+    "TWO_TERMINAL_CHOWS": {
+      "fan": 72,
+      "pages": [
+        53,
+        54
+      ]
+    },
+    "NO_HONORS": {
+      "fan": 76,
+      "pages": [
+        53,
+        54
+      ]
+    },
+    "PUNG_OF_TERMINALS_OR_HONORS": {
+      "fan": 73,
+      "pages": [
+        53,
+        54
+      ]
+    },
+    "EDGE_WAIT": {
+      "fan": 77,
+      "pages": [
+        53,
+        54
+      ]
+    },
+    "MELDED_KONG": {
+      "fan": 74,
+      "pages": [
+        53,
+        54
+      ]
+    },
+    "CLOSED_WAIT": {
+      "fan": 78,
+      "pages": [
+        53,
+        54
+      ]
+    },
+    "ONE_VOIDED_SUIT": {
+      "fan": 75,
+      "pages": [
+        53,
+        54
+      ]
+    },
+    "SINGLE_WAIT": {
+      "fan": 79,
+      "pages": [
+        55,
+        56
+      ]
+    },
+    "FLOWER_TILES": {
+      "fan": 81,
+      "pages": [
+        55,
+        56
+      ]
+    },
+    "SELF_DRAWN": {
+      "fan": 80,
+      "pages": [
+        55,
+        56
+      ]
+    }
+  }
+}

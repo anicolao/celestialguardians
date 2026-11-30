@@ -1,3 +1,4 @@
+import { activate } from '../helpers/input';
 import { test, expect, type Page, type BrowserContext } from '@playwright/test';
 import { TestStepHelper } from '../helpers/test-step-helper';
 test('four anonymous humans play all four hands through the table controls', async ({
@@ -8,7 +9,13 @@ test('four anonymous humans play all four hands through the table controls', asy
     pages: Page[] = [],
     errors: string[] = [];
   for (let i = 0; i < 4; i++) {
-    const c = await browser.newContext();
+    const c = await browser.newContext({
+      viewport: { width: 1440, height: 900 },
+      locale: 'en-CA',
+      timezoneId: 'America/Toronto',
+      deviceScaleFactor: 1,
+      reducedMotion: 'reduce',
+    });
     contexts.push(c);
     const p = await c.newPage();
     p.on('pageerror', (e) => errors.push(e.message));
@@ -25,15 +32,18 @@ test('four anonymous humans play all four hands through the table controls', asy
       let n = 0;
       crypto.randomUUID = () => `12345678-1234-4321-8123-${String(++n).padStart(12, '0')}`;
     });
-    await pages[0].goto(`http://127.0.0.1:5199/play/?table=${code}&launch=create&name=Azure`);
+    await pages[0].goto(`http://127.0.0.1:5199/play/?table=${code}&launch=create&name=Azure`, {
+      waitUntil: 'domcontentloaded',
+    });
     await expect(pages[0].getByTestId('seat-count')).toHaveText('1 / 4');
     for (let i = 1; i < 4; i++) {
       await pages[i].goto(
         `http://127.0.0.1:5199/play/?table=${code}&launch=join&name=${['Azure', 'Flame', 'Tiger', 'Tortoise'][i]}`,
+        { waitUntil: 'domcontentloaded' },
       );
       await expect(pages[i].getByTestId('seat-count')).toHaveText(`${i + 1} / 4`);
     }
-    await pages[0].getByRole('button', { name: 'Deal', exact: true }).click();
+    await activate(pages[0].getByRole('button', { name: 'Deal', exact: true }));
     const seen = new Set<number>();
     let steps = 0;
     while (true) {
@@ -74,11 +84,11 @@ test('four anonymous humans play all four hands through the table controls', asy
           texts = snapshot.buttons.map((b) => b.text);
         if (snapshot.busy) continue;
         if (snapshot.buttons.some((b) => b.mystic)) {
-          jobs.push(p.locator('button.mystic-card:enabled').first().click());
+          jobs.push(activate(p.locator('button.mystic-card:enabled').first()));
           continue;
         }
         if (texts.includes('Continue')) {
-          jobs.push(p.getByRole('button', { name: 'Continue', exact: true }).click());
+          jobs.push(activate(p.getByRole('button', { name: 'Continue', exact: true })));
           continue;
         }
         if (snapshot.phase === 'opening' && !snapshot.openingDone) {
@@ -88,23 +98,23 @@ test('four anonymous humans play all four hands through the table controls', asy
                 0,
                 3,
               ))
-                await tile.click();
-              await p.getByRole('button', { name: 'Commit three tiles', exact: true }).click();
+                await activate(tile);
+              await activate(p.getByRole('button', { name: 'Commit three tiles', exact: true }));
             })(),
           );
           continue;
         }
         const win = snapshot.buttons.find((b) => b.text.startsWith('Mahjong'));
         if (win) {
-          jobs.push(p.getByRole('button', { name: win.text, exact: true }).click());
+          jobs.push(activate(p.getByRole('button', { name: win.text, exact: true })));
           continue;
         }
         if (texts.includes('Pass')) {
-          jobs.push(p.getByRole('button', { name: 'Pass', exact: true }).click());
+          jobs.push(activate(p.getByRole('button', { name: 'Pass', exact: true })));
           continue;
         }
         if (texts.includes('Draw')) {
-          jobs.push(p.getByRole('button', { name: 'Draw', exact: true }).click());
+          jobs.push(activate(p.getByRole('button', { name: 'Draw', exact: true })));
           continue;
         }
         if (
@@ -113,14 +123,16 @@ test('four anonymous humans play all four hands through the table controls', asy
         ) {
           jobs.push(
             (async () => {
-              await p.locator('.game-actions .tiles button').first().click();
-              await p.getByRole('button', { name: 'Confirm tile choice', exact: true }).click();
+              await activate(p.locator('.game-actions .tiles button').first());
+              await activate(p.getByRole('button', { name: 'Confirm tile choice', exact: true }));
             })(),
           );
           continue;
         }
         if (snapshot.phase === 'discard' && texts.includes('Discard selected tile')) {
-          jobs.push(p.getByRole('button', { name: 'Discard selected tile', exact: true }).click());
+          jobs.push(
+            activate(p.getByRole('button', { name: 'Discard selected tile', exact: true })),
+          );
           continue;
         }
         if (
@@ -129,14 +141,14 @@ test('four anonymous humans play all four hands through the table controls', asy
         ) {
           jobs.push(
             (async () => {
-              await p.getByTestId('your-hand').getByRole('button').first().click();
-              await p.getByRole('button', { name: 'Discard selected tile', exact: true }).click();
+              await activate(p.getByTestId('your-hand').getByRole('button').first());
+              await activate(p.getByRole('button', { name: 'Discard selected tile', exact: true }));
             })(),
           );
           continue;
         }
         if (texts.includes('Skip exchange'))
-          jobs.push(p.getByRole('button', { name: 'Skip exchange', exact: true }).click());
+          jobs.push(activate(p.getByRole('button', { name: 'Skip exchange', exact: true })));
       }
       if (jobs.length) await Promise.all(jobs);
       else

@@ -221,3 +221,50 @@ test('the final discard claim window resolves before exhaustion; no power turn f
   expect(s.phase).toBe('hand-end');
   expect(s.results[0].winner).toBeNull();
 });
+
+test('an added kong can be robbed before the fourth tile moves, or completed after passes', () => {
+  let origin = fixture(3, 0, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], [], [[20, 20, 20]]);
+  for (let i = 1; i < 4; i++) {
+    origin.wall.push(...origin.players[i].hand);
+    origin.players[i].hand = [];
+  }
+  const desired = [2, 3, 4, 11, 12, 13, 23, 24, 25, 27, 27, 18, 19];
+  for (const f of desired) {
+    const tile = origin.wall.find((t) => face(t) === f)!;
+    origin.wall.splice(origin.wall.indexOf(tile), 1);
+    origin.players[1].hand.push(tile);
+  }
+  for (let i = 2; i < 4; i++) origin.players[i].hand = origin.wall.splice(0, 13);
+  reorderWall(origin, [20]);
+  origin = doA(origin, { type: 'draw' });
+  const fourth = origin.drawn!;
+  origin = doA(origin, { type: 'kong', tiles: [fourth], meld: 0 });
+  expect(origin.claim?.robbing).toBe(true);
+  expect(origin.players[0].melds[0].tiles).toHaveLength(3);
+  expect(origin.players[0].hand).toContain(fourth);
+  for (const robbed of [false, true]) {
+    let s = origin;
+    const window = s.claim!.id,
+      response = robbed
+        ? claimOptions(s, 1).find((r) => r.kind === 'win')!
+        : { kind: 'pass' as const, tiles: [] };
+    expect(response).toBeTruthy();
+    for (const [i, id] of ['b', 'c', 'd'].entries())
+      s = applyCommand(s, id, {
+        type: 'claim',
+        window,
+        response: i === 0 ? response : { kind: 'pass', tiles: [] },
+      });
+    if (robbed) {
+      expect(s.results[0].winner).toBe(1);
+      expect(s.results[0].score!.awards.map((a) => a.name)).toContain('Robbing the Kong');
+      expect(s.players[0].melds[0].tiles).toHaveLength(3);
+      expect(s.players[1].hand).toContain(fourth);
+    } else {
+      expect(s.phase).toBe('discard');
+      expect(s.players[0].melds[0].kind).toBe('kong');
+      expect(s.players[0].melds[0].tiles).toHaveLength(4);
+    }
+    assertInvariants(s);
+  }
+});

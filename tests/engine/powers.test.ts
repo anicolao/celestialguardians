@@ -193,3 +193,22 @@ test('Treasure Hunt stops at the first match; failure returns eight misses then 
   expect(s.phase).toBe('draw-choice');
   expect(s.buffer?.kind).toBe('spring');
 });
+
+test('a claimed Swift Wind discard spends the power and cancels the bonus turn', () => {
+  let s = fixture(3, 10);
+  s = execute(s, { type: 'draw' });
+  s = execute(s, { type: 'discard', tile: s.players[0].hand[0], swift: true });
+  const window = s.claim!.id;
+  const claim = claimOptions(s, 1).find((r) => r.kind === 'pung')!;
+  expect(claim).toBeTruthy();
+  for (const [i, id] of ['b', 'c', 'd'].entries())
+    s = applyCommand(s, id, {
+      type: 'claim',
+      window,
+      response: i === 0 ? claim : { kind: 'pass', tiles: [] },
+    });
+  expect(s.turn).toBe(1);
+  expect(s.players[0].used).toBe(true);
+  expect(s.swift).toBeNull();
+  expect(s.log).toContain('Swift Wind was canceled by a claim.');
+});

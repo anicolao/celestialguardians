@@ -1,5 +1,7 @@
+import { activate } from '../helpers/input';
 import { test, expect } from '@playwright/test';
 import { TestStepHelper } from '../helpers/test-step-helper';
+
 test('catalogue, builder and responsive tile gallery', async ({ page }, testInfo) => {
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
@@ -9,7 +11,7 @@ test('catalogue, builder and responsive tile gallery', async ({ page }, testInfo
     'Browse all 81 patterns, score a canonical hand, and inspect tiles at phone width.',
   );
   try {
-    await page.goto('/reference/');
+    await page.goto('/reference/', { waitUntil: 'domcontentloaded' });
     await tester.step('catalogue', {
       description: 'All 81 patterns are discoverable.',
       verifications: [
@@ -21,8 +23,8 @@ test('catalogue, builder and responsive tile gallery', async ({ page }, testInfo
     });
     await page.getByRole('searchbox', { name: 'Search patterns' }).fill('dragon');
     await expect(page.getByTestId('pattern-count')).not.toHaveText('81 / 81 patterns');
-    await page.goto('/builder/');
-    await page.getByRole('button', { name: 'Nine Gates example' }).click();
+    await page.goto('/builder/', { waitUntil: 'domcontentloaded' });
+    await activate(page.getByRole('button', { name: 'Nine Gates example' }));
     await tester.step('nine-gates', {
       description: 'The shared scorer explains Nine Gates.',
       verifications: [
@@ -37,7 +39,7 @@ test('catalogue, builder and responsive tile gallery', async ({ page }, testInfo
       ],
     });
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto('/gallery/');
+    await page.goto('/gallery/', { waitUntil: 'domcontentloaded' });
     await tester.step('mobile-tiles', {
       description: 'All faces remain visible on a phone.',
       verifications: [

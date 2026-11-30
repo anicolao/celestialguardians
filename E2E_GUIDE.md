@@ -142,3 +142,5 @@ CI must retain revision, seed, rules profile, browser/emulator versions, generat
 The local lab supplements multiplayer acceptance; it never replaces the four-human full-match scenario. Additional fault-injection, touch-device and accessibility cases in the matrix remain required whenever the corresponding behavior changes.
 
 Chromium owns the complete four-human endurance match. Firefox and WebKit run the other functional scenarios, including real anonymous lobby joins and all production power interfaces; they do not repeat the same endurance match in the default cross-browser runner. This is an explicit coverage boundary, not an unexplained skipped test.
+
+The input helper uses focus/Enter for the bundled macOS WebKit driver because its native mouse coordinates are incorrect on the development machine. Chromium, Firefox and Linux WebKit use ordinary clicks; Linux CI covers WebKit pointer behavior. This platform choice is recorded in the development notes and avoids forced clicks or increased condition timeouts.
